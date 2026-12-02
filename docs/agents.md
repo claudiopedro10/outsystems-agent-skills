@@ -341,6 +341,8 @@ não consegue ler arquivos locais, cole as instruções manualmente.
 
 ## Atualizar ou remover
 
+Para atualizar, use o prompt de [Atualizar a instalação](atualizar-instalacao.md).
+
 Atualize a biblioteca baixada, revise as diferenças e copie de novo as skills,
 substituindo as pastas antigas. Atualize também a skill oficial: no clone do
 `outsystems11-mcp`, rode `git pull` e depois

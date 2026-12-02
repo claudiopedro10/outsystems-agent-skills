@@ -221,6 +221,8 @@ mandou. Para ODC, use a documentação e as ferramentas do ODC.
 
 ## Já usa este repositório? Atualize assim
 
+Prompt pronto para o agente atualizar tudo: [Atualizar a instalação](docs/atualizar-instalacao.md).
+
 1. Atualize o Service Studio para a **11.55.99 ou mais recente** (Help > About
    mostra a versão).
 2. Baixe de novo os dois repositórios (`git pull` em cada clone, ou baixe o ZIP
