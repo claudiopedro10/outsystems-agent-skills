@@ -144,6 +144,14 @@ colar o JSON. Colar trechos do chat é a causa mais comum de arquivo quebrado
 | --- | --- | --- |
 | Claude Code | [`.mcp.json`](../.mcp.json) (cópia do arquivo oficial da OutSystems) | `.mcp.json` na raiz |
 | GitHub Copilot no VS Code | [`.vscode/mcp.json`](../.vscode/mcp.json) (cópia do arquivo oficial) | `.vscode/mcp.json` |
+| GitHub Copilot CLI | [`mcp/copilot-cli.mcp-config.json`](../mcp/copilot-cli.mcp-config.json) | Arquivo de MCP do CLI (normalmente `~/.copilot/mcp-config.json`) ou `/mcp add` |
+| Antigravity | [`mcp/antigravity.mcp_config.json`](../mcp/antigravity.mcp_config.json) | `~/.gemini/config/mcp_config.json` (chave `serverUrl`, não `url`) |
+| Cursor | [`.cursor/mcp.json`](../.cursor/mcp.json) | `.cursor/mcp.json` |
+| Kiro | [`.kiro/settings/mcp.json`](../.kiro/settings/mcp.json) | `.kiro/settings/mcp.json` |
+| Codex | [`mcp/codex.config.toml`](../mcp/codex.config.toml) | `~/.codex/config.toml` |
+
+Todos são cópias dos arquivos oficiais da OutSystems. Cada agente usa um
+formato próprio; detalhes por agente na [instalação por agente](agents.md#escolha-a-sua-configuração).
 
 O Claude Code dentro do VS Code continua sendo Claude Code: ele usa `.mcp.json`
 na raiz, não `.vscode/mcp.json`. Salve o arquivo antes de recarregar.
@@ -158,7 +166,7 @@ da skill oficial. Não registre um segundo servidor com outro nome (por exemplo
 `outsystems`) para o mesmo endereço: o agente passa a ver ferramentas
 duplicadas.
 
-- **Outros hosts com MCP (Codex, Gemini CLI, Kimi etc.):** use a configuração de
+- **Outros hosts com MCP (Gemini CLI, Kimi etc.):** use a configuração de
   servidores MCP do host. O [repositório oficial da OutSystems](https://github.com/OutSystems/outsystems11-mcp)
   tem guias de configuração por host. Esses guias são para você, não para o
   agente.

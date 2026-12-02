@@ -10,6 +10,20 @@ fornecedores nem execução de todos os exemplos.
 - [Documentação oficial](https://success.outsystems.com/documentation/): confirme as capacidades da plataforma e da versão aplicáveis.
 - [Get started with OutSystems MCP (O11)](https://success.outsystems.com/documentation/11/outsystems_mcp/get_started_with_outsystems_mcp/): pré-requisitos, servidor local, configuração do agente e verificação.
 - [Repositório oficial OutSystems O11 MCP](https://github.com/OutSystems/outsystems11-mcp): guias de configuração por host e a skill oficial `servicestudio-mcp-oml`, instalada junto com as skills deste repositório como referência das ferramentas MCP e da Model API. As partes que chamam o servidor por shell ou `curl` não devem ser seguidas pelo agente.
+- Guias oficiais por agente, no repositório O11 MCP (`setup-docs/`):
+  [Copilot no VS Code](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/copilot-vscode.md),
+  [Copilot CLI](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/copilot-cli.md),
+  [Antigravity](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/antigravity.md),
+  [Cursor](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/cursor.md),
+  [Kiro](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/kiro.md) e
+  [Codex](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/codex.md).
+  Pastas das skills, arquivo lido em toda conversa e configuração MCP de cada um.
+  Os arquivos de configuração deste repositório (`.mcp.json`, `.vscode/mcp.json`,
+  `.cursor/mcp.json`, `.kiro/settings/mcp.json` e `mcp/`) são cópias dos oficiais,
+  conferidas no commit [`5ded562`](https://github.com/OutSystems/outsystems11-mcp/tree/5ded562)
+  em 2 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
+- [Contratos MCP do Service Studio](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md):
+  ferramentas de cada versão a partir da 11.55.91.
 - [ODC: Use MCP servers](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/build_ai_powered_apps/agentic_apps_in_odc/tools_and_connectors/use_mcp_servers/): consumo de ferramentas MCP externas por apps agênticos do ODC; não é um guia para um agente de código editar aplicações ODC ou O11.
 
 A referência do Architecture Canvas é do O11. Esta biblioteca não presume a

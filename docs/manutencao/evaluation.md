@@ -7,7 +7,7 @@ OutSystems.
 
 ## Verificações estruturais automáticas
 
-Os mantenedores precisam de Python 3.10 ou mais recente. Na raiz do repositório:
+Os mantenedores precisam de Python 3.11 ou mais recente (o teste das configurações MCP usa `tomllib`). Na raiz do repositório:
 
 ```sh
 python -m pip install -r requirements-dev.txt
