@@ -34,9 +34,13 @@ e a skill oficial da OutSystems do repositório
 https://github.com/OutSystems/outsystems11-mcp
 
 1. Baixe os dois repositórios. Copie todas as pastas de skills/ do primeiro e a
-   pasta servicestudio-mcp-oml do segundo para a pasta de skills que você usa
-   neste projeto (por exemplo .claude/skills, .agents/skills, .github/skills ou
-   .gemini/skills). Se já existir uma skill com o mesmo nome, me pergunte antes
+   pasta servicestudio-mcp-oml do segundo para a pasta de skills do agente que
+   VOCÊ é: Claude Code .claude/skills; GitHub Copilot .github/skills; Codex
+   .agents/skills; Cursor .cursor/skills (ou .agents/skills); Kiro
+   .kiro/skills (ou ~/.kiro/skills); Antigravity ~/.gemini/skills (pasta
+   global do usuário, usada pelo IDE e pelo CLI); Gemini CLI .gemini/skills.
+   Cursor e Kiro só leem skills ao abrir uma sessão nova. Se já existir uma
+   skill com o mesmo nome, me pergunte antes
    de sobrescrever. Se você não consegue instalar skills, leia
    skills/outsystems-developer/SKILL.md e siga essas instruções nesta conversa.
    Se você é o GitHub Copilot, copie também o arquivo
@@ -46,8 +50,11 @@ https://github.com/OutSystems/outsystems11-mcp
    acrescente o conteúdo oficial no fim sem apagar o que já está lá e me avise
    se houver regras em conflito.
 
-2. No arquivo de instruções do projeto (AGENTS.md, CLAUDE.md ou o equivalente
-   que você usa), adicione estas regras:
+2. No arquivo de instruções que o seu agente lê em TODA conversa, adicione
+   estas regras: AGENTS.md na raiz do projeto (Codex, Cursor, Kiro,
+   Antigravity e Copilot CLI); CLAUDE.md no Claude Code; no Copilot no VS
+   Code, .github/copilot-instructions.md. Se o arquivo já existir, acrescente
+   sem apagar o que está lá:
    "Para qualquer tarefa OutSystems, use a skill outsystems-developer como
    ponto de entrada. A skill oficial servicestudio-mcp-oml serve só como
    referência de como usar as ferramentas MCP e a Model API; não a use para
@@ -86,13 +93,27 @@ https://github.com/OutSystems/outsystems11-mcp
      Não use .vscode/mcp.json: o Claude Code não lê esse arquivo.
    - Se você é o GitHub Copilot no VS Code: copie
      .vscode/mcp.json do mesmo repositório para .vscode/mcp.json do projeto.
+   - Antigravity: junte o conteúdo de mcp/antigravity.mcp_config.json em
+     ~/.gemini/config/mcp_config.json. A chave é "serverUrl", NÃO "url": com
+     "url" o Antigravity não conecta.
+   - Cursor: copie .cursor/mcp.json para .cursor/mcp.json do projeto.
+   - Kiro: copie .kiro/settings/mcp.json para .kiro/settings/mcp.json do
+     projeto. Use o agente padrão: um agente personalizado (--agent) não
+     carrega skills nem o AGENTS.md.
+   - Codex: junte o conteúdo de mcp/codex.config.toml em ~/.codex/config.toml.
+   - Copilot CLI: junte o conteúdo de mcp/copilot-cli.mcp-config.json no
+     arquivo de MCP do CLI (normalmente ~/.copilot/mcp-config.json).
    - Outro agente: o arquivo de configuração MCP que a documentação dele indica,
      com o servidor "servicestudio".
+   Todos esses arquivos estão no repositório outsystems-agent-skills baixado no
+   passo 1 e são cópias dos arquivos oficiais da OutSystems. Copie ou junte o
+   conteúdo, sem redigitar. Se o endereço da primeira linha for outro, troque
+   só a URL.
    Se o arquivo já existir, acrescente só o servidor "servicestudio" sem apagar
    os outros. Se já houver outro servidor apontando para o mesmo endereço (por
    exemplo "outsystems", de uma instalação anterior), me pergunte antes de
    trocar: dois servidores para o mesmo Service Studio confundem o agente. Salve o arquivo no disco (não deixe só aberto no editor), leia de
-   novo e confira se é um JSON válido e completo. Diga em uma linha qual agente
+   novo e confira se é um JSON (ou TOML, no Codex) válido e completo. Diga em uma linha qual agente
    você é e qual arquivo criou. Se você já tinha ferramentas MCP do Service Studio antes deste
    passo, pule direto para o passo 4. Se não tinha, pare aqui e me peça para
    reiniciar a sessão (ou recarregar o VS Code), aprovar o servidor

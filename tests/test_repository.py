@@ -1,7 +1,9 @@
 """Verificações offline do repositório; não avaliam decisões do agente nem o comportamento do MCP."""
 
+import json
 import re
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -171,6 +173,31 @@ class RepositoryTests(unittest.TestCase):
             for path in root.rglob('*.md'):
                 errors.extend(link_errors(root, path))
         self.assertEqual(errors, [])
+
+    def test_mcp_configs_point_to_servicestudio(self):
+        """Cada arquivo pronto usa o servidor servicestudio e a chave de URL do seu agente."""
+        default_url = 'http://127.0.0.1:41820/mcp'
+        json_configs = {
+            # arquivo: (chave dos servidores, chave da URL)
+            '.mcp.json': ('mcpServers', 'url'),
+            '.vscode/mcp.json': ('servers', 'url'),
+            '.cursor/mcp.json': ('mcpServers', 'url'),
+            '.kiro/settings/mcp.json': ('mcpServers', 'url'),
+            'mcp/copilot-cli.mcp-config.json': ('mcpServers', 'url'),
+            'mcp/antigravity.mcp_config.json': ('mcpServers', 'serverUrl'),
+        }
+        for name, (servers_key, url_key) in json_configs.items():
+            with self.subTest(config=name):
+                data = json.loads((ROOT / name).read_text(encoding='utf-8'))
+                servers = data[servers_key]
+                self.assertEqual(set(servers), {'servicestudio'})
+                self.assertEqual(servers['servicestudio'].get(url_key), default_url)
+                if url_key == 'serverUrl':
+                    self.assertNotIn('url', servers['servicestudio'])
+        with self.subTest(config='mcp/codex.config.toml'):
+            data = tomllib.loads((ROOT / 'mcp/codex.config.toml').read_text(encoding='utf-8'))
+            self.assertEqual(set(data['mcp_servers']), {'servicestudio'})
+            self.assertEqual(data['mcp_servers']['servicestudio']['url'], default_url)
 
     @staticmethod
     def markdown_files():

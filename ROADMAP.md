@@ -8,6 +8,7 @@
 - Acesso ao Service Studio só pelo MCP, sem PowerShell ou terminal.
 - Compatibilidade com o Service Studio a partir da 11.55.91: o agente identifica as ferramentas anunciadas, pede no início os módulos que precisa abertos, lê um módulo por vez e não trava a tarefa inteira pelo que o MCP não confirma.
 - Registro do MCP feito pelo próprio agente no prompt de instalação, com `.mcp.json` na raiz (cópia do arquivo oficial da OutSystems, servidor `servicestudio`) e `.vscode/mcp.json` para o Copilot, ambos iguais aos do repositório oficial.
+- Instalação e configuração MCP para Claude Code, Copilot (VS Code e CLI), Antigravity, Cursor, Kiro e Codex, com arquivos prontos copiados do repositório oficial e teste automático do formato de cada um.
 - Guia de primeiro uso e modelo de pedido reutilizável.
 - Instalação por agente, guia do MCP do Service Studio e uso manual em chat.
 - Exemplos didáticos de investigação do modal de aprovação, leitura de Server Action e arquitetura.

@@ -18,18 +18,30 @@ em [fontes oficiais](manutencao/sources.md); não foram executados em todos os p
 
 ## Escolha a sua configuração
 
-| Aplicativo | Onde colocar as skills | Como conferir |
-| --- | --- | --- |
-| Codex | Pasta `.agents/skills` | Disponível numa nova sessão |
-| GitHub Copilot no VS Code | Pasta `.github/skills` | Pedir para usar a skill no modo agente |
-| Claude Code | Pasta `.claude/skills` | `/outsystems-developer` |
-| Gemini CLI | Pasta `.gemini/skills` | Lista e ativação de skills |
-| Kimi Code | Pasta `.agents/skills` | `/skill:outsystems-developer` |
-| DeepSeek chat | Colar as instruções da skill | Confirmar que recebeu o contexto |
-| Outros chats | Colar ou anexar as instruções | Confirmar que recebeu o arquivo ou texto |
+| Aplicativo | Onde colocar as skills | Arquivo lido em toda conversa | Configuração MCP pronta neste repositório | Como conferir |
+| --- | --- | --- | --- | --- |
+| Claude Code | Pasta `.claude/skills` | `CLAUDE.md` | [`.mcp.json`](../.mcp.json) → raiz do projeto | `/outsystems-developer` |
+| GitHub Copilot no VS Code | Pasta `.github/skills` | `.github/copilot-instructions.md` | [`.vscode/mcp.json`](../.vscode/mcp.json) → `.vscode/mcp.json` | Pedir para usar a skill no modo agente |
+| GitHub Copilot CLI | Pasta do projeto, junto do `AGENTS.md` | `AGENTS.md` (ou `.github/copilot-instructions.md`) | [`mcp/copilot-cli.mcp-config.json`](../mcp/copilot-cli.mcp-config.json) → arquivo de MCP do CLI, ou `/mcp add` | `/mcp` no CLI |
+| Antigravity | Pasta global `~/.gemini/skills` | `AGENTS.md` | [`mcp/antigravity.mcp_config.json`](../mcp/antigravity.mcp_config.json) → `~/.gemini/config/mcp_config.json` (chave `serverUrl`) | `/skills` |
+| Cursor | Pasta `.cursor/skills` ou `.agents/skills` | `AGENTS.md` | [`.cursor/mcp.json`](../.cursor/mcp.json) → `.cursor/mcp.json` | Sessão nova; perguntar quais skills existem |
+| Kiro | Pasta `.kiro/skills` ou `~/.kiro/skills` | `AGENTS.md` | [`.kiro/settings/mcp.json`](../.kiro/settings/mcp.json) → `.kiro/settings/mcp.json` | `/context show` |
+| Codex | Pasta `.agents/skills` | `AGENTS.md` | [`mcp/codex.config.toml`](../mcp/codex.config.toml) → `~/.codex/config.toml` | Disponível numa nova sessão |
+| Gemini CLI | Pasta `.gemini/skills` | `GEMINI.md` | Configuração do próprio Gemini CLI | Lista e ativação de skills |
+| Kimi Code | Pasta `.agents/skills` | Conforme a documentação do Kimi Code | Configuração do próprio Kimi Code | `/skill:outsystems-developer` |
+| DeepSeek chat | Colar as instruções da skill | Não se aplica | Não se aplica | Confirmar que recebeu o contexto |
+| Outros chats | Colar ou anexar as instruções | Não se aplica | Não se aplica | Confirmar que recebeu o arquivo ou texto |
 
-O host usa o endereço e a porta exibidos no seu Service Studio; esta biblioteca
-não conecta nada automaticamente.
+Os arquivos de configuração MCP deste repositório são cópias dos arquivos do
+[repositório oficial da OutSystems](https://github.com/OutSystems/outsystems11-mcp)
+(pasta `mcp/`, `.cursor/` e `.kiro/`). Copie ou junte o conteúdo, sem redigitar:
+cada agente usa um formato diferente. O host usa o endereço e a porta exibidos
+no seu Service Studio; esta biblioteca não conecta nada automaticamente.
+
+**Por que o arquivo lido em toda conversa importa:** a skill é aberta quando o
+agente decide que precisa dela. As regras do MCP (uma leitura por vez, pedir os
+módulos no início, não travar a tarefa) precisam valer desde a primeira chamada,
+por isso também vão no arquivo de instruções sempre ativo.
 
 Em cada pedido, use **Módulo-alvo** para o escopo pretendido e **Módulos
 abertos** só para o acesso verificado pelo MCP. Aplicação e Módulos relacionados
@@ -135,6 +147,12 @@ Use as ferramentas de leitura; informe qualquer falta de acesso. Não edite nem 
 O local pessoal documentado é `~/.agents/skills/`. Aqui, `~` é a pasta do seu
 usuário. Num ambiente remoto, a pasta precisa existir onde o Codex roda.
 
+O Codex lê o `AGENTS.md` do projeto em toda sessão: cole lá o bloco de regras.
+Para o MCP, junte o conteúdo de [`mcp/codex.config.toml`](../mcp/codex.config.toml)
+em `~/.codex/config.toml`, como no
+[guia oficial para o Codex](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/codex.md).
+Um erro de sintaxe TOML impede a conexão.
+
 ## GitHub Copilot no VS Code
 
 Copie as pastas completas das skills para `.github/skills/` no seu repositório
@@ -195,6 +213,71 @@ Confirme a conexão MCP com o Service Studio e o módulo aberto, se disponível.
 Use `gemini skills list --all` para conferir a descoberta. Revise o pedido de
 ativação quando aparecer. O Gemini no navegador não carrega pastas locais; use o
 método manual.
+
+## Antigravity
+
+Segundo o [guia oficial da OutSystems para o Antigravity](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/antigravity.md):
+
+1. **Skills:** copie as pastas para a pasta **global** `~/.gemini/skills/`
+   (usada pelo IDE e pelo CLI), uma pasta por skill:
+   `~/.gemini/skills/outsystems-developer/SKILL.md`. O guia oficial não documenta
+   uma pasta de skills dentro do projeto para o Antigravity.
+2. **Regras sempre ativas:** o Antigravity lê o `AGENTS.md` da raiz do projeto
+   como instrução de sistema. Cole lá o bloco de regras da seção
+   [Baixar a biblioteca](#baixar-a-biblioteca). Ele não lê o `CLAUDE.md`.
+3. **MCP:** junte o conteúdo de
+   [`mcp/antigravity.mcp_config.json`](../mcp/antigravity.mcp_config.json) em
+   `~/.gemini/config/mcp_config.json`, o arquivo único do Antigravity 2.0, do IDE
+   e do CLI. A chave é **`serverUrl`**, não `url`: com `url` o servidor não
+   conecta. Também dá para colar a entrada em **MCP Servers > Manage MCP
+   Servers > View raw config**.
+4. **Conferir:** `/skills` lista `outsystems-developer` e
+   `servicestudio-mcp-oml`, e o servidor `servicestudio` aparece conectado.
+
+## Cursor
+
+Segundo o [guia oficial para o Cursor](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/cursor.md):
+
+1. **Skills:** `.cursor/skills/` ou `.agents/skills/` no projeto (a segunda é a
+   mesma pasta do Codex).
+2. **Regras sempre ativas:** `AGENTS.md` na raiz do projeto.
+3. **MCP:** copie [`.cursor/mcp.json`](../.cursor/mcp.json) para
+   `.cursor/mcp.json` do projeto (ou junte em `~/.cursor/mcp.json`). Abra o
+   Cursor na raiz do projeto: aberto numa pasta acima ou abaixo, ele não encontra
+   o arquivo.
+4. **Sessão nova:** o Cursor só lê as skills ao iniciar uma conversa.
+
+## Kiro
+
+Segundo o [guia oficial para o Kiro](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/kiro.md):
+
+1. **Skills:** `.kiro/skills/` no projeto ou `~/.kiro/skills/` global, sempre
+   como `<nome>/SKILL.md`. A skill do projeto tem prioridade sobre a global.
+2. **Regras sempre ativas:** `AGENTS.md` na raiz, sempre incluído.
+3. **MCP:** copie [`.kiro/settings/mcp.json`](../.kiro/settings/mcp.json) para
+   `.kiro/settings/mcp.json` do projeto (ou junte em
+   `~/.kiro/settings/mcp.json`). Rode o `kiro-cli` da raiz do projeto.
+4. **Use o agente padrão:** um agente personalizado (`--agent`) não carrega
+   skills nem o `AGENTS.md`.
+5. **Conferir:** sessão nova, `/context show` e `/mcp`.
+
+## GitHub Copilot CLI
+
+Segundo o [guia oficial para o Copilot CLI](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/copilot-cli.md):
+
+1. **Regras sempre ativas:** `AGENTS.md` (principal) ou
+   `.github/copilot-instructions.md`, no diretório onde você abre o `copilot`.
+   Mantenha as pastas das skills no mesmo projeto.
+2. **MCP:** `/mcp add` dentro do CLI, ou junte o conteúdo de
+   [`mcp/copilot-cli.mcp-config.json`](../mcp/copilot-cli.mcp-config.json) no
+   arquivo de MCP do CLI (normalmente `~/.copilot/mcp-config.json`).
+3. **Conferir:** `/mcp` mostra `servicestudio` conectado.
+4. É o Copilot CLI agêntico (`copilot`), não a antiga extensão
+   `gh copilot suggest`, que não usa MCP.
+
+Os guias oficiais sugerem `netstat` ou `lsof` quando a porta não responde. Isso
+é para você conferir a porta, não para o agente: ele continua sem usar terminal
+para o MCP.
 
 ## Kimi Code
 
