@@ -47,8 +47,9 @@ https://github.com/OutSystems/outsystems11-mcp
    .github/copilot-instructions.md do repositório oficial para
    .github/copilot-instructions.md deste projeto: ele entra em toda conversa e
    traz as regras oficiais das ferramentas MCP. Se o arquivo já existir,
-   acrescente o conteúdo oficial no fim sem apagar o que já está lá e me avise
-   se houver regras em conflito. O arquivo oficial diz que a skill fica em
+   acrescente o conteúdo oficial no fim sem apagar o que já está lá. Se
+   houver regra em conflito, vale a regra de não usar terminal para o MCP e o
+   fluxo da outsystems-developer; ao terminar, me diga o que juntou. O arquivo oficial diz que a skill fica em
    servicestudio-mcp-oml/ na raiz: logo abaixo do título, acrescente uma linha
    com o caminho real dela neste projeto (por exemplo,
    .github/skills/servicestudio-mcp-oml) e diga que os caminhos
@@ -152,9 +153,11 @@ e aprovar o servidor `servicestudio`. É normal: as ferramentas MCP só aparecem
 depois disso. Responda "continue" e ele termina a instalação.
 
 Confira o arquivo que ele criou: no **Claude Code** é `.mcp.json` na raiz do
-projeto (com `mcpServers`); no **Copilot** é `.vscode/mcp.json` (com `servers`).
-Se o Claude Code criou `.vscode/mcp.json`, copie o [`.mcp.json`](.mcp.json) da
-raiz deste repositório para a raiz do projeto.
+projeto (com `mcpServers`); no **Copilot no VS Code** é `.vscode/mcp.json` (com
+`servers`); no **Antigravity** é `~/.gemini/config/mcp_config.json` (com
+`serverUrl`). Se o Claude Code criou `.vscode/mcp.json`, copie o
+[`.mcp.json`](.mcp.json) da raiz deste repositório para a raiz do projeto. Os
+outros agentes estão na [instalação por agente](docs/agents.md#escolha-a-sua-configuração).
 
 O `.mcp.json` da raiz é cópia do arquivo do
 [repositório oficial](https://github.com/OutSystems/outsystems11-mcp) e usa o
@@ -227,14 +230,23 @@ mandou. Para ODC, use a documentação e as ferramentas do ODC.
 
 Prompt pronto para o agente atualizar tudo: [Atualizar a instalação](docs/atualizar-instalacao.md).
 
-1. Atualize o Service Studio para a **11.55.99 ou mais recente** (Help > About
-   mostra a versão).
-2. Baixe de novo os dois repositórios (`git pull` em cada clone, ou baixe o ZIP
-   de novo).
-3. Copie de novo as pastas `skills/outsystems-*` para a pasta de skills do seu
-   agente (no Claude Code: `.claude/skills/`), substituindo as antigas.
-4. Atualize a skill oficial: no clone do `outsystems11-mcp`, rode
-   `powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Source .`
+Se preferir fazer à mão:
+
+1. Não é preciso trocar o Service Studio: as skills funcionam a partir da
+   11.55.91 (Help > About mostra a versão). Da 11.55.91 à 11.55.98, abra e
+   salve você mesmo os módulos que a tarefa vai ler.
+2. Baixe de novo os dois repositórios (`git pull --ff-only` em cada clone, ou
+   baixe o ZIP de novo).
+3. Copie de novo as pastas `skills/outsystems-*` deste repositório e a pasta
+   `servicestudio-mcp-oml` do oficial para a pasta de skills do seu agente
+   (veja a [tabela por agente](docs/agents.md#escolha-a-sua-configuração)),
+   substituindo as antigas. O script `scripts\install.ps1` do oficial só
+   instala no Claude Code (`~/.claude/skills`); nos outros agentes, copie a
+   pasta.
+4. Troque o bloco de regras OutSystems no arquivo lido em toda conversa
+   (`AGENTS.md`, `CLAUDE.md` ou `.github/copilot-instructions.md`) pelo bloco
+   atual de [docs/agents.md](docs/agents.md#baixar-a-biblioteca). No Copilot no
+   VS Code, copie também o `.github/copilot-instructions.md` oficial.
 5. **O servidor MCP agora se chama `servicestudio`.** No `.mcp.json` do seu
    projeto, troque `"outsystems"` por `"servicestudio"` (ou copie o
    [`.mcp.json`](.mcp.json) deste repositório). Não deixe os dois nomes: o

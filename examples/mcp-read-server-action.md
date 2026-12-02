@@ -9,7 +9,7 @@ ambiente ao fazer o teste.
 Leia somente a Server Action ConsultarDisponibilidadeLivro do módulo BibliotecaDemo_CS.
 Use apenas as ferramentas de leitura anunciadas pelo MCP do Service Studio, com os parâmetros declarados por elas. Se precisar da key do módulo, consulte-a primeiro pelo MCP. Não use PowerShell nem qualquer comando de terminal para testar ou se conectar ao MCP.
 
-Se faltar uma ferramenta necessária, pare e informe qual operação ficou bloqueada. Se uma chamada falhar, pare na primeira falha e informe a ferramenta, os argumentos e o erro retornado, ocultando credenciais e dados sensíveis. Depois me peça para conferir se o MCP Server está ligado no Service Studio e se o endereço registrado está certo.
+Antes de ler, diga em uma linha qual perfil de ferramentas o servidor anuncia (listApps; listOpenModules sem openModule; ou listOpenModules com openModule). Prefira a ferramenta específica de leitura de Server Action. Se faltar uma ferramenta necessária, informe qual operação ficou bloqueada. Se a leitura falhar com "OML not found", repita só ela, uma vez, sozinha. Se uma chamada falhar por conexão, pare na primeira falha e informe a ferramenta, os argumentos e o erro retornado, ocultando credenciais e dados sensíveis. Depois me peça para conferir se o MCP Server está ligado no Service Studio e se o endereço registrado está certo.
 
 Ao concluir a leitura, mostre o nome da ação e um detalhe do fluxo presente no retorno. Se o retorno não contiver o fluxo, informe essa limitação sem inferir o comportamento pelo nome da ação.
 ```
