@@ -7,8 +7,9 @@ registram a conexão. O ODC usa outros recursos; consulte a documentação dele.
 
 ## Antes de começar
 
-- Service Studio 11.55.91 ou mais recente, aberto com o módulo-alvo. Recomendado:
-  11.55.99 ou mais recente (contrato MCP 2, veja abaixo).
+- Service Studio 11.55.91 ou mais recente, aberto com o módulo-alvo. Da
+  11.55.91 à 11.55.98 você abre os módulos; na 11.55.99 ou mais recente
+  (contrato MCP 2) o agente também abre sozinho. Veja a tabela abaixo.
 - Um agente ou host com suporte a MCP, com o acesso de conta necessário.
 - As skills deste repositório e a skill oficial `servicestudio-mcp-oml`
   instaladas no agente. O jeito mais simples é colar o prompt da seção
@@ -87,17 +88,24 @@ Quatro situações parecem erro de conexão, mas não são:
 
 ## Atualizar a skill oficial
 
-A skill oficial muda com frequência. Para atualizar, rode de novo o passo 1 do
-prompt de instalação ou, se você mantém um clone do repositório oficial:
+A skill oficial muda com frequência. O jeito mais simples é o prompt de
+[Atualizar a instalação](atualizar-instalacao.md), que atualiza as skills
+deste repositório e a oficial em qualquer agente.
+
+À mão, no clone do repositório oficial:
 
 ```powershell
 cd <pasta>\outsystems11-mcp
-git pull
-powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Source .
+git pull --ff-only
 ```
 
-O script troca só a pasta `servicestudio-mcp-oml` e não mexe nas skills deste
-repositório. Abra uma sessão nova do agente depois.
+Depois, copie a pasta `servicestudio-mcp-oml` para a pasta de skills do seu
+agente, substituindo a antiga. No **Claude Code**, o script oficial faz isso:
+`powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Source .`. O
+script instala só em `~/.claude/skills`; no Copilot, no Antigravity e nos
+outros agentes, copie a pasta. No Copilot no VS Code, copie também o
+`.github/copilot-instructions.md` oficial. Abra uma sessão nova do agente
+depois.
 
 ## Regra principal: só MCP, nunca terminal
 

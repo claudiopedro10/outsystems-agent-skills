@@ -58,6 +58,12 @@ nunca deve usar PowerShell ou terminal para isso. Se o MCP falhar, ele vai pedir
 para você conferir se o servidor está ligado e se o endereço está certo; veja o
 [guia do MCP](service-studio-mcp.md).
 
+Do Service Studio 11.55.91 ao 11.55.98, o agente não consegue abrir módulos.
+Ele lista no início os módulos que vai precisar e pede de uma vez para você
+abrir e salvar. Para ganhar tempo, abra e salve antes de mandar a demanda o
+módulo-alvo e os produtores que ele usa (por exemplo, o BDDFramework num
+teste BDD).
+
 Sem MCP, mande as evidências à mão. Em problemas de tela, ajudam: entradas do
 Block, eventos e handlers, a ação que inicia o processamento, o caminho de
 conclusão e os valores que controlam o loading e a visibilidade do modal. Em
