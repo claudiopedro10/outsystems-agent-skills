@@ -116,6 +116,11 @@ oficiais das ferramentas MCP (contrato, leituras sequenciais, módulos abertos)
 valem sempre, e não só quando o Copilot decide abrir a skill. Se o arquivo já
 existir, junte o conteúdo em vez de sobrescrever.
 
+O arquivo oficial diz que a skill fica em `servicestudio-mcp-oml/`, na raiz do
+projeto. Se ela estiver em `.github/skills/servicestudio-mcp-oml`, acrescente
+uma linha logo abaixo do título dizendo isso, para o Copilot encontrar as
+referências da skill.
+
 ## Codex
 
 Copie as pastas de `skills/` para `.agents/skills/` no seu projeto:

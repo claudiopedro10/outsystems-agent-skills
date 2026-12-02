@@ -48,7 +48,11 @@ https://github.com/OutSystems/outsystems11-mcp
    .github/copilot-instructions.md deste projeto: ele entra em toda conversa e
    traz as regras oficiais das ferramentas MCP. Se o arquivo já existir,
    acrescente o conteúdo oficial no fim sem apagar o que já está lá e me avise
-   se houver regras em conflito.
+   se houver regras em conflito. O arquivo oficial diz que a skill fica em
+   servicestudio-mcp-oml/ na raiz: logo abaixo do título, acrescente uma linha
+   com o caminho real dela neste projeto (por exemplo,
+   .github/skills/servicestudio-mcp-oml) e diga que os caminhos
+   servicestudio-mcp-oml/ do arquivo se referem a essa pasta.
 
 2. No arquivo de instruções que o seu agente lê em TODA conversa, adicione
    estas regras: AGENTS.md na raiz do projeto (Codex, Cursor, Kiro,
