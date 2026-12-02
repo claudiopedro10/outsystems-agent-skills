@@ -23,17 +23,52 @@ O servidor MCP do Service Studio tem um **número de contrato**, que sobe quando
 ferramentas mudam. A primeira linha das instruções do servidor diz
 `Service Studio <versão>, MCP contract <N>.`; sem essa linha, é o contrato 1.
 
-| Contrato | Service Studio | O que muda para o agente |
-| --- | --- | --- |
-| 1 | 11.55.91 a 11.55.98 | Ferramentas variam por build. As mais antigas listam módulos com `listApps` e não abrem módulos: você abre no Service Studio. |
-| 2 | 11.55.99 ou mais recente | `listOpenModules`, `searchApps`, `openModule` e `closeModule`; escritas dentro de uma sessão de edição (`startOmlEditSession` / `endOmlEditSession`). |
+| Contrato | Service Studio | O servidor anuncia | O que muda para o agente |
+| --- | --- | --- | --- |
+| 1 (antigo) | 11.55.91 até antes do 11.55.98.65437 | `listApps` | Não busca nem abre módulos: você abre no Service Studio. |
+| 1 (posterior) | 11.55.98.65437 até antes do 11.55.99.65452 | `listOpenModules` e `searchApps`, sem `openModule` | Busca, mas não abre módulos: você abre no Service Studio. |
+| 2 | 11.55.99 ou mais recente | `listOpenModules`, `searchApps`, `openModule` e `closeModule` | Abre e fecha módulos; escritas dentro de uma sessão de edição (`startOmlEditSession` / `endOmlEditSession`). |
 
-As skills deste repositório foram revisadas com o contrato 2. Quando o servidor
+Fonte dos builds: `reference/contracts.md` na skill oficial
+([no GitHub](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md)).
+Para saber a sua versão, abra **Help > About** no Service Studio.
+
+As skills deste repositório funcionam a partir da 11.55.91. Antes da primeira
+leitura, o agente diz qual perfil de ferramentas o servidor anuncia e se adapta
+a ele; ele nunca chama uma ferramenta que o servidor não anuncia. Quando o servidor
 fala um contrato mais novo que o da skill oficial instalada, o agente avisa e
 oferece atualizar; ele só atualiza se você concordar. Detalhes: `reference/contracts.md`
 na skill oficial.
 
-Três situações parecem erro de conexão, mas não são:
+### Trabalhando com 11.55.91 a 11.55.98
+
+Nessas versões o agente não abre módulos e, se o servidor não anunciar
+`startOmlEditSession`, toda leitura cria uma cópia temporária nova do módulo.
+Para o agente não travar no meio da tarefa:
+
+1. **Salve os módulos** antes do pedido. Uma aba com `*` tem alterações não
+   salvas e deixa as leituras mais lentas.
+2. **Abra todos os módulos que a tarefa vai ler**, inclusive produtores. Uma
+   referência mostra só a assinatura do elemento: para ver como um bloco do
+   BDDFramework funciona por dentro, o próprio BDDFramework precisa estar
+   aberto. O agente lista esses módulos no início e pede de uma vez.
+3. **Diga no pedido o que só você pode confirmar**, como a versão publicada no
+   Service Center. Use o campo "Confirmações que só eu posso dar" do
+   [modelo de pedido](request-template.md).
+4. **Uma leitura por vez.** O agente não dispara leituras em paralelo; se você
+   vir `OML not found`, peça para ele repetir só aquela leitura.
+5. **Escritas:** a skill oficial não detalha a escrita nessas versões. Faça a
+   primeira escrita num módulo de teste e revise no Service Studio antes de
+   usar em módulos de negócio.
+
+No GitHub Copilot, copie também o `.github/copilot-instructions.md` do
+repositório oficial para o seu projeto, como explica a
+[instalação por agente](agents.md#escolha-a-sua-configuração). Ele entra em
+toda conversa e traz as regras oficiais sobre contratos e leituras.
+
+### Situações que parecem erro de conexão
+
+Quatro situações parecem erro de conexão, mas não são:
 
 - **Pedido de aprovação esperando.** A primeira chamada fica parada até você
   aprovar o pedido na janela do Service Studio, que pode estar atrás de outras
@@ -44,6 +79,11 @@ Três situações parecem erro de conexão, mas não são:
   da sessão de edição.
 - **Tempo esgotado.** `did not respond within` com o Service Studio ocupado
   (diálogo aberto, compilação, módulo carregando).
+- **Consulta malformada.** `runQuery` com `-32602` e `The query is malformed:
+  Schema is not configured correctly to fetch field…` é erro na consulta: ela
+  pediu um campo que nem todo tipo de nó tem (por exemplo, `Label` em Start e
+  End). As skills mandam o agente preferir as ferramentas de leitura
+  específicas e, no `runQuery`, pedir só `Name` com `includeTypeName`.
 
 ## Atualizar a skill oficial
 

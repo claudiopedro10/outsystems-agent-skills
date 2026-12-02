@@ -55,6 +55,11 @@ Evidências disponíveis
 Restrições
 [Diga quais componentes, interfaces e regras devem ser preservados.]
 
+Confirmações que só eu posso dar (opcional)
+[O que o MCP não mostra e você já sabe: versão publicada no Service Center,
+comportamento em execução, módulos que você abriu e salvou. Assim o agente não
+para no fim para perguntar.]
+
 Entrega pedida
 [Peça análise, plano de correção ou alterações autorizadas.]
 [Diga como quer que o resultado seja validado.]
@@ -132,6 +137,7 @@ descreva as responsabilidades reais da aplicação ou library.
 | Passos para reproduzir | Condições iniciais e ações | Torna o problema repetível |
 | Evidências disponíveis | Trechos ou prints identificados | Permite uma análise rastreável |
 | Restrições | Contratos, componentes e regras a preservar | Limita o escopo da mudança |
+| Confirmações que só eu posso dar | Versão publicada, execução, módulos abertos e salvos | Evita que o agente trave por algo que o MCP não mostra |
 | Entrega pedida | Análise, plano ou implementação autorizada | Define o que o assistente deve fazer |
 
 Um identificador sozinho não descreve a implementação. Diga se o elemento é uma
