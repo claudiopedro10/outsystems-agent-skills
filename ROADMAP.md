@@ -6,6 +6,7 @@
 - Documentação e skills em português do Brasil.
 - Prompt de instalação que copia as skills e a skill oficial da OutSystems, confere o MCP e deixa o agente pronto para receber demandas.
 - Acesso ao Service Studio só pelo MCP, sem PowerShell ou terminal.
+- Compatibilidade com o Service Studio a partir da 11.55.91: o agente identifica as ferramentas anunciadas, pede no início os módulos que precisa abertos, lê um módulo por vez e não trava a tarefa inteira pelo que o MCP não confirma.
 - Registro do MCP feito pelo próprio agente no prompt de instalação, com `.mcp.json` na raiz (cópia do arquivo oficial da OutSystems, servidor `servicestudio`) e `.vscode/mcp.json` para o Copilot, ambos iguais aos do repositório oficial.
 - Guia de primeiro uso e modelo de pedido reutilizável.
 - Instalação por agente, guia do MCP do Service Studio e uso manual em chat.

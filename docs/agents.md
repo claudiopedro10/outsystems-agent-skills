@@ -67,7 +67,42 @@ tarefa. Acesse o Service Studio somente pelas ferramentas MCP; nunca use
 PowerShell nem terminal para testar ou se conectar ao MCP. Se a skill oficial e
 as skills outsystems-* entrarem em conflito, vale a regra de não usar terminal e
 o fluxo da outsystems-developer.
+
+MCP do Service Studio (funciona a partir da 11.55.91):
+1. Antes da primeira leitura, veja quais ferramentas o servidor anuncia e diga
+   em uma linha qual é o perfil: listApps (11.55.91 a 11.55.98, sem
+   openModule); listOpenModules sem openModule (11.55.98 build 65437 ou mais
+   recente); ou listOpenModules com openModule (11.55.99 ou mais recente).
+   Nunca chame nem procure uma ferramenta que o servidor não anuncia.
+2. Sem openModule, liste no início todos os módulos que a tarefa vai precisar
+   ler (inclusive produtores, como o BDDFramework) e peça de uma vez para eu
+   abri-los e salvá-los. Linhas com isReference: true não são módulos abertos.
+3. Fora de uma sessão de edição (e sempre, se ela não existir), faça uma
+   leitura MCP por vez. Se falhar com "OML not found" ou "Could not find file
+   '…-in.oml'", repita só essa leitura, sozinha.
+4. Prefira as ferramentas específicas (getServerAction, getScreenTraditional,
+   getWebBlockTraditional, getDataModel etc.). Use runQuery só quando nenhuma
+   servir: em Nodes, peça apenas Name, com executionOptions.includeTypeName:
+   true. Erro -32602 é consulta malformada, não falha de conexão: simplifique
+   ou troque de ferramenta, sem repetir a mesma consulta.
+5. O que o MCP não confirma (versão publicada no Service Center, comportamento
+   em execução, implementação de módulo fechado): pergunte tudo no início,
+   numa única lista. Sem resposta, continue o trabalho reversível que não
+   depende disso, sem publicar, e entregue com as pendências marcadas. Não
+   trave a tarefa inteira por algo que afeta só uma parte.
+6. Escritas: se o servidor não anunciar startOmlEditSession, siga a descrição
+   ao vivo das ferramentas de escrita e não invente o fluxo do contrato 2.
+   Nunca publique sem eu pedir.
 ```
+
+No GitHub Copilot, copie também o arquivo
+[`.github/copilot-instructions.md`](https://github.com/OutSystems/outsystems11-mcp/blob/main/.github/copilot-instructions.md)
+do repositório oficial para `.github/copilot-instructions.md` do seu projeto. O
+[guia oficial do Copilot no VS Code](https://github.com/OutSystems/outsystems11-mcp/blob/main/setup-docs/copilot-vscode.md)
+diz que esse arquivo entra em toda conversa do workspace. Assim as regras
+oficiais das ferramentas MCP (contrato, leituras sequenciais, módulos abertos)
+valem sempre, e não só quando o Copilot decide abrir a skill. Se o arquivo já
+existir, junte o conteúdo em vez de sobrescrever.
 
 ## Codex
 

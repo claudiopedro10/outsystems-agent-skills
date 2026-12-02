@@ -50,9 +50,15 @@ um módulo, consulte-a pelo próprio MCP.
 
 **Versão do servidor (contrato MCP).** A primeira linha das instruções do
 servidor (ou a descrição de `createSessionToken`) diz
-`Service Studio <versão>, MCP contract <N>.`. Estas skills foram revisadas com o
-contrato 2 (Service Studio 11.55.99 ou mais recente); sem essa linha, o
-servidor é do contrato 1 e pode não ter todas as ferramentas. Se o contrato do
+`Service Studio <versão>, MCP contract <N>.`. Estas skills funcionam a partir do
+Service Studio 11.55.91; sem essa linha, o servidor é do contrato 1 e pode
+não ter todas as ferramentas. Antes da primeira leitura, veja quais
+ferramentas o servidor anuncia e diga em uma linha qual é o perfil:
+`listApps` (11.55.91 a 11.55.98 antes do build 65437: sem `searchApps` nem
+`openModule`); `listOpenModules` sem `openModule` (11.55.98 build 65437 ou
+mais recente); ou `listOpenModules` com `openModule` (11.55.99 ou mais
+recente). Nunca chame nem procure uma ferramenta que o servidor não
+anuncia. Detalhes: `reference/contracts.md` na skill oficial. Se o contrato do
 servidor for mais novo que o da skill oficial instalada, avise a pessoa e
 ofereça atualizar a skill oficial; não atualize sem ela concordar. Quando a
 descrição ao vivo de uma ferramenta divergir de uma skill, siga a descrição.
@@ -85,7 +91,17 @@ agente.
 - Fora de uma sessão de edição, faça uma leitura MCP por vez no mesmo
   módulo. Leituras em paralelo logo depois de abrir o módulo ou de ele mudar
   falham com `OML not found` ou `Could not find file '…-in.oml'`. Isso não é
-  falha de conexão: repita sozinha a leitura que falhou.
+  falha de conexão: repita sozinha a leitura que falhou. Se o servidor não
+  anunciar `startOmlEditSession`, toda leitura é desse tipo: nunca leia em
+  paralelo.
+- Para ler um elemento, prefira a ferramenta específica (`getServerAction`,
+  `getScreenTraditional`, `getWebBlockTraditional`, `getDataModel` etc.). Use
+  `runQuery` só quando nenhuma servir. Em `Nodes`, peça apenas `Name`, com
+  `executionOptions.includeTypeName: true`, e leia os detalhes com a
+  ferramenta específica: nem todo nó tem os mesmos campos (Start e End não
+  têm `Label`). O erro `-32602` (`The query is malformed`) é consulta
+  malformada, não falha de conexão: simplifique a consulta ou troque de
+  ferramenta, sem repetir a mesma.
 - Nunca apague, mova ou sobrescreva arquivos que ninguém pediu, nem arquivos
   temporários.
 - Se uma ação for negada ou bloqueada, não repita nem reformule a mesma ação.
@@ -129,7 +145,21 @@ Se o módulo do pedido não estiver aberto e o servidor anunciar `searchApps` e
 `openModule`, abra-o pelo MCP só quando o pedido nomear o módulo; se houver
 mais de um candidato ou nenhum, pergunte e não abra nada. Diga qual módulo
 abriu e feche com `closeModule` o que você abriu ao terminar. Sem essas
-ferramentas, peça para a pessoa abrir o módulo no Service Studio.
+ferramentas, peça para a pessoa abrir o módulo no Service Studio. Nesse caso,
+antes de começar, liste de uma vez todos os módulos que a tarefa vai precisar
+ler, inclusive produtores (como o BDDFramework, para ver um bloco por
+dentro), e peça para a pessoa abri-los e salvá-los. Uma referência no módulo
+consumidor mostra só a assinatura do elemento, não a implementação. Linhas
+com `isReference: true` em `listApps` ou `listOpenModules` não são módulos
+abertos.
+
+**O que o MCP não confirma.** O MCP lê o modelo aberto. Ele não mostra a
+versão publicada (Service Center), o comportamento em execução nem a
+implementação de um módulo fechado. Se a tarefa depender disso, pergunte
+tudo no início, numa única lista. Sem resposta, continue o trabalho
+reversível que não depende da confirmação, sem publicar, e entregue com as
+pendências marcadas e o que cada uma afeta. Não trave a tarefa inteira por
+algo que afeta só uma parte.
 
 Em análises, não escreva, não faça merge, não atualize referências, não
 descarte edições e não publique. Em implementações autorizadas, inspecione
@@ -137,7 +167,10 @@ antes o fluxo afetado e os consumidores e faça a menor mudança justificada.
 Escritas pelo MCP acontecem dentro de uma sessão de edição
 (`startOmlEditSession` e `endOmlEditSession`), como a skill oficial descreve. Se
 já houver uma sessão aberta que você não iniciou, não escreva nela nem a
-encerre: avise a pessoa.
+encerre: avise a pessoa. Se o servidor não anunciar `startOmlEditSession`,
+não invente esse fluxo: siga a descrição ao vivo das ferramentas de escrita
+e, antes da primeira escrita, avise a pessoa que a skill oficial não detalha
+a escrita nessa versão.
 
 **Autoria das alterações.** No Service Studio, qualquer alteração num elemento
 passa a ficar no nome do usuário logado. Pela Model API, os campos de auditoria

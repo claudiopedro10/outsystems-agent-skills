@@ -11,8 +11,10 @@ trabalho e pergunta quando faltar informação.
 
 **Antes de colar o prompt**, deixe o Service Studio pronto:
 
-1. Abra o módulo no Service Studio (versão 11.55.91 ou mais recente; recomendada
-   11.55.99 ou mais recente, que tem o contrato MCP 2).
+1. Abra o módulo no Service Studio (versão 11.55.91 ou mais recente) e salve-o.
+   Da 11.55.91 à 11.55.98 o agente não consegue abrir módulos: abra você mesmo
+   todos os que a tarefa precisar. Na 11.55.99 ou mais recente (contrato MCP 2)
+   ele abre sozinho. Veja [versões do Service Studio](docs/service-studio-mcp.md#versão-do-servidor-o-contrato-mcp).
 2. Ligue o servidor em **Edit > MCP Server** e confira o endereço exibido.
    Normalmente é `http://127.0.0.1:41820/mcp`. Se a porta for outra, troque o
    endereço na primeira linha do prompt.
@@ -37,6 +39,12 @@ https://github.com/OutSystems/outsystems11-mcp
    .gemini/skills). Se já existir uma skill com o mesmo nome, me pergunte antes
    de sobrescrever. Se você não consegue instalar skills, leia
    skills/outsystems-developer/SKILL.md e siga essas instruções nesta conversa.
+   Se você é o GitHub Copilot, copie também o arquivo
+   .github/copilot-instructions.md do repositório oficial para
+   .github/copilot-instructions.md deste projeto: ele entra em toda conversa e
+   traz as regras oficiais das ferramentas MCP. Se o arquivo já existir,
+   acrescente o conteúdo oficial no fim sem apagar o que já está lá e me avise
+   se houver regras em conflito.
 
 2. No arquivo de instruções do projeto (AGENTS.md, CLAUDE.md ou o equivalente
    que você usa), adicione estas regras:
@@ -47,7 +55,24 @@ https://github.com/OutSystems/outsystems11-mcp
    ferramentas MCP; nunca use PowerShell nem terminal para testar ou se
    conectar ao MCP. Se a skill oficial e as skills outsystems-* entrarem em
    conflito, vale a regra de não usar terminal e o fluxo da
-   outsystems-developer."
+   outsystems-developer.
+   MCP do Service Studio (funciona a partir da 11.55.91): antes da primeira
+   leitura, veja quais ferramentas o servidor anuncia e diga em uma linha qual
+   é o perfil (listApps; listOpenModules sem openModule; ou listOpenModules
+   com openModule). Nunca chame nem procure uma ferramenta que ele não
+   anuncia. Sem openModule, liste no início todos os módulos que a tarefa vai
+   precisar ler, inclusive produtores como o BDDFramework, e me peça para
+   abri-los e salvá-los; linhas com isReference: true não são módulos
+   abertos. Fora de uma sessão de edição, faça uma leitura MCP por vez; se uma
+   falhar com 'OML not found', repita só essa, sozinha. Prefira as ferramentas
+   de leitura específicas (getServerAction, getScreenTraditional,
+   getWebBlockTraditional, getDataModel); use runQuery só quando nenhuma
+   servir, pedindo em Nodes apenas Name com includeTypeName. O erro -32602 é
+   consulta malformada, não falha de conexão. O que o MCP não confirma
+   (versão publicada no Service Center, comportamento em execução, módulo
+   fechado) você me pergunta no início, numa única lista; sem resposta,
+   continue o trabalho reversível que não depende disso, sem publicar, e
+   entregue com as pendências marcadas."
 
 3. Registre o MCP do Service Studio neste projeto com o endereço da primeira
    linha. Crie ou atualize o arquivo de configuração MCP do projeto com a sua
@@ -74,7 +99,9 @@ https://github.com/OutSystems/outsystems11-mcp
    "servicestudio" quando aparecer e depois responder "continue".
 
 4. Confirme o acesso ao Service Studio usando somente as ferramentas MCP.
-   Liste os módulos abertos e me diga qual módulo você conseguiu ler. Nunca use
+   Liste os módulos abertos e me diga qual módulo você conseguiu ler e qual
+   perfil de ferramentas o servidor anuncia (listApps; listOpenModules sem
+   openModule; ou listOpenModules com openModule). Nunca use
    PowerShell, terminal, curl, scripts nem varredura de portas para testar ou
    se conectar ao MCP. O terminal só pode ser usado no passo 1, para baixar e
    copiar as skills.
