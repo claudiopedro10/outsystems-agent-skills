@@ -89,7 +89,7 @@ agente.
   precisar ler um arquivo, use a ferramenta de leitura de arquivos, não o
   terminal.
 - Fora de uma sessão de edição, faça uma leitura MCP por vez no mesmo
-  módulo. Leituras em paralelo logo depois de abrir o módulo ou de ele mudar
+  módulo (exceto `getReferrers` e `getDataExposure`). Leituras em paralelo logo depois de abrir o módulo ou de ele mudar
   falham com `OML not found` ou `Could not find file '…-in.oml'`. Isso não é
   falha de conexão: repita sozinha a leitura que falhou. Se o servidor não
   anunciar `startOmlEditSession`, toda leitura é desse tipo: nunca leia em
@@ -102,6 +102,21 @@ agente.
   têm `Label`). O erro `-32602` (`The query is malformed`) é consulta
   malformada, não falha de conexão: simplifique a consulta ou troque de
   ferramenta, sem repetir a mesma.
+- Antes de apagar ou renomear um elemento, use `getReferrers` (`name` e
+  `type`) para ver o que o usa. Resultado vazio cobre só este módulo: um
+  elemento Public ainda pode ser usado por outros módulos. Para auditar o que
+  chega ao navegador, use `getDataExposure` com `includeServerSide: true` e
+  revise à mão toda fonte com `resolutionFailed: true` e toda consulta SQL.
+  Com uma compound key devolvida por uma ferramenta (ação de tela, widget,
+  variável, aggregate ou nó), leia o objeto com `getObjectByCompoundKey`
+  (`objectCompoundKey`); para elementos com ferramenta própria, use essa
+  ferramenta. Nenhuma das três recebe `includeJson`. `getReferrers` e
+  `getDataExposure` leem o módulo aberto no Service Studio, não a cópia da
+  sessão de edição: não veem escritas sem merge, então rode-as antes de editar
+  ou depois do `omlMerge`; elas podem rodar em paralelo. Só existem a partir
+  de alguns builds (`getDataExposure` 11.55.94.65313, `getObjectByCompoundKey`
+  11.55.97.65389, `getReferrers` 11.55.99.65457): sem `getReferrers`, diga que
+  o uso não pôde ser verificado, nunca que nada usa o elemento.
 - Nunca apague, mova ou sobrescreva arquivos que ninguém pediu, nem arquivos
   temporários.
 - Se uma ação for negada ou bloqueada, não repita nem reformule a mesma ação.

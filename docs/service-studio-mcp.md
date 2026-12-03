@@ -30,6 +30,12 @@ ferramentas mudam. A primeira linha das instruções do servidor diz
 | 1 (posterior) | 11.55.98.65437 até antes do 11.55.99.65452 | `listOpenModules` e `searchApps`, sem `openModule` | Busca, mas não abre módulos: você abre no Service Studio. |
 | 2 | 11.55.99 ou mais recente | `listOpenModules`, `searchApps`, `openModule` e `closeModule` | Abre e fecha módulos; escritas dentro de uma sessão de edição (`startOmlEditSession` / `endOmlEditSession`). |
 
+Três ferramentas de leitura dependem do build, dentro desses perfis:
+`getDataExposure` a partir do 11.55.94.65313, `getObjectByCompoundKey` a partir
+do 11.55.97.65389 e `getReferrers` a partir do 11.55.99.65457. Sem
+`getReferrers`, o agente diz que não conseguiu verificar o uso de um elemento,
+nunca que nada o usa.
+
 Fonte dos builds: `reference/contracts.md` na skill oficial
 ([no GitHub](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md)).
 Para saber a sua versão, abra **Help > About** no Service Studio.

@@ -90,13 +90,21 @@ MCP do Service Studio (funciona a partir da 11.55.91):
    ler (inclusive produtores, como o BDDFramework) e peça de uma vez para eu
    abri-los e salvá-los. Linhas com isReference: true não são módulos abertos.
 3. Fora de uma sessão de edição (e sempre, se ela não existir), faça uma
-   leitura MCP por vez. Se falhar com "OML not found" ou "Could not find file
+   leitura MCP por vez (exceto getReferrers e getDataExposure). Se falhar com "OML not found" ou "Could not find file
    '…-in.oml'", repita só essa leitura, sozinha.
 4. Prefira as ferramentas específicas (getServerAction, getScreenTraditional,
    getWebBlockTraditional, getDataModel etc.). Use runQuery só quando nenhuma
    servir: em Nodes, peça apenas Name, com executionOptions.includeTypeName:
    true. Erro -32602 é consulta malformada, não falha de conexão: simplifique
    ou troque de ferramenta, sem repetir a mesma consulta.
+   Antes de apagar ou renomear, use getReferrers; vazio cobre só este módulo
+   (um elemento Public pode ser usado por outros). Para auditar o que chega
+   ao navegador, use getDataExposure com includeServerSide: true. Com uma
+   compound key, use getObjectByCompoundKey. Nenhuma das três recebe
+   includeJson. getReferrers e getDataExposure leem o módulo aberto, não a
+   cópia da sessão de edição: rode-as antes de editar ou depois do omlMerge.
+   Sem getReferrers (antes da 11.55.99.65457), diga que o uso não pôde ser
+   verificado, nunca que nada usa o elemento.
 5. O que o MCP não confirma (versão publicada no Service Center, comportamento
    em execução, implementação de módulo fechado): pergunte tudo no início,
    numa única lista. Sem resposta, continue o trabalho reversível que não
