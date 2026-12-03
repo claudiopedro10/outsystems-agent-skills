@@ -75,12 +75,18 @@ https://github.com/OutSystems/outsystems11-mcp
    anuncia. Sem openModule, liste no início todos os módulos que a tarefa vai
    precisar ler, inclusive produtores como o BDDFramework, e me peça para
    abri-los e salvá-los; linhas com isReference: true não são módulos
-   abertos. Fora de uma sessão de edição, faça uma leitura MCP por vez; se uma
-   falhar com 'OML not found', repita só essa, sozinha. Prefira as ferramentas
+   abertos. Fora de uma sessão de edição, faça uma leitura MCP por vez
+   (exceto getReferrers e getDataExposure); se uma falhar com 'OML not
+   found', repita só essa, sozinha. Prefira as ferramentas
    de leitura específicas (getServerAction, getScreenTraditional,
    getWebBlockTraditional, getDataModel); use runQuery só quando nenhuma
    servir, pedindo em Nodes apenas Name com includeTypeName. O erro -32602 é
-   consulta malformada, não falha de conexão. O que o MCP não confirma
+   consulta malformada, não falha de conexão. Antes de apagar ou renomear,
+   use getReferrers (vazio cobre só este módulo; sem essa ferramenta, diga
+   que o uso não foi verificado); para auditar dados expostos, use
+   getDataExposure com includeServerSide: true. As duas leem o módulo
+   aberto, não a cópia da sessão de edição: rode-as antes de editar ou
+   depois do omlMerge. O que o MCP não confirma
    (versão publicada no Service Center, comportamento em execução, módulo
    fechado) você me pergunta no início, numa única lista; sem resposta,
    continue o trabalho reversível que não depende disso, sem publicar, e
