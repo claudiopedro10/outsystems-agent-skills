@@ -45,7 +45,8 @@ contratos ou fazer mudanças destrutivas.
 
 Acesse o módulo **somente** pelas ferramentas do servidor MCP do Service Studio
 que já estão configuradas no agente. Antes de usar, descubra quais ferramentas
-o servidor anuncia e use os parâmetros que elas declaram. Se precisar da key de
+o servidor anuncia e use os parâmetros que elas declaram e, em toda chamada, também o
+`sessionToken` (veja abaixo). Se precisar da key de
 um módulo, consulte-a pelo próprio MCP.
 
 **Versão do servidor (contrato MCP).** A primeira linha das instruções do
@@ -67,6 +68,20 @@ descrição ao vivo de uma ferramenta divergir de uma skill, siga a descrição.
 (como `createSessionToken`), avise a pessoa para aprovar o pedido na janela do
 Service Studio, que pode estar atrás de outras janelas. Enquanto ela não
 aprovar, a chamada fica esperando: isso não é falha de conexão.
+
+**Token de sessão e formato dos argumentos.** Chame `createSessionToken` (com
+`clientName`) **uma única vez**, no início da conversa, e guarde o token.
+Reaproveite o mesmo token depois de um tempo esgotado ou de uma reconexão; nunca
+peça outro na mesma conversa, porque cada pedido abre outra janela de aprovação
+no Service Studio e fica esperando. Envie `sessionToken` como argumento de
+primeiro nível em **toda** chamada, inclusive em `omlPublish`,
+`omlRefreshReferences` e `getRoleExceptions`, cujo schema não o declara (sem
+ele, a chamada falha com `This tool requires a valid session token`). Se o
+agente não conseguir enviar um parâmetro fora do schema, peça para a pessoa
+publicar ou atualizar as referências pelo Service Studio. Toda ferramenta,
+exceto `listApps` e `listOpenModules`, recebe os argumentos dentro de `input`:
+`{ "input": { … }, "sessionToken": "<token>" }`. `listApps` e
+`listOpenModules` recebem só `{ "sessionToken": "<token>" }`.
 
 Se a skill oficial da OutSystems `servicestudio-mcp-oml` estiver instalada,
 use-a como referência das ferramentas MCP e da Model API, principalmente para
@@ -127,15 +142,33 @@ agente.
   editar. Diga se a mudança proposta resolve o critério; não edite só para
   parecer resolvido.
 
-**Tempo esgotado não é falha de conexão.** Se uma chamada MCP anterior desta
-sessão funcionou (por exemplo, a listagem de módulos) e só uma leitura ou
-escrita estourou o tempo (mensagem como `did not respond within`), não mostre a
-lista de conexão abaixo. Peça para a pessoa conferir se o Service Studio está
-ocupado (janela ou diálogo aberto, publicação ou compilação em andamento,
-módulo carregando ou sem salvar) e repita a mesma chamada **uma vez** quando ela
-confirmar. Se estourar de novo, não insista: informe o elemento que não pôde
-ser lido e peça o trecho necessário (SQL, fluxo ou print) para seguir a
-análise sem essa leitura.
+**Tempo esgotado não é falha de conexão.** `MCP error -32001`,
+`Request timed out` ou `did not respond within` querem dizer que o Service
+Studio não respondeu a tempo, mesmo que tenha sido o `listApps` ou a primeira
+chamada da conversa. Não mostre a lista de conexão abaixo. No primeiro tempo
+esgotado:
+
+1. **Pare.** Não faça outra chamada MCP, não repita a chamada por conta própria
+   e não repita o resumo. Escreva **uma** mensagem curta com a ferramenta que
+   estourou e o que ficou pendente, e peça para a pessoa conferir se o Service
+   Studio está ocupado (janela ou diálogo aberto, como Compare-and-Merge,
+   aprovação ou salvar; publicação ou compilação em andamento; módulo
+   carregando ou sem salvar). Encerre a resposta e espere.
+2. **Escrita pela metade.** Se estourou em `startOmlEditSession`,
+   `applyModelApiCode`, `omlMerge` ou `endOmlEditSession`, a operação pode ter
+   sido concluída no Service Studio mesmo sem resposta; diga isso. Na
+   retomada, use o mesmo token. Se `startOmlEditSession` desta conversa
+   responder `An OML edit session is already started`, essa é a sessão que você
+   tentou abrir: continue nela, sem encerrá-la. Depois de um `applyModelApiCode`
+   sem resposta, leia de novo o elemento (as leituras da sessão mostram as suas
+   aplicações) antes de reaplicar, para não duplicar. Depois de um `omlMerge`
+   sem resposta, pergunte se a janela Compare-and-Merge apareceu ou se a
+   mudança já está no módulo antes de repetir. Nunca descarte (`endOmlEditSession`,
+   `omlReset`) sem a pessoa pedir.
+3. **Uma nova tentativa.** Quando a pessoa confirmar que o Service Studio está
+   livre, repita a mesma chamada **uma vez**. Se estourar de novo, não insista:
+   informe o que ficou pendente e, numa análise, peça o trecho necessário (SQL,
+   fluxo ou print) para seguir sem essa leitura.
 
 Se as ferramentas MCP não estiverem disponíveis ou a conexão falhar, pare na
 primeira falha. Informe a ferramenta, os argumentos e o erro, sem credenciais,

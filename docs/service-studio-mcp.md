@@ -84,8 +84,16 @@ Quatro situações parecem erro de conexão, mas não são:
   falham com `OML not found` ou `Could not find file '…-in.oml'`. Repetir a
   leitura sozinha resolve; as skills mandam o agente ler uma coisa por vez fora
   da sessão de edição.
-- **Tempo esgotado.** `did not respond within` com o Service Studio ocupado
-  (diálogo aberto, compilação, módulo carregando).
+- **Tempo esgotado.** `did not respond within` ou, no GitHub Copilot,
+  `MCP error -32001: Request timed out`, com o Service Studio ocupado (diálogo
+  aberto, Compare-and-Merge, compilação, módulo carregando). Pode acontecer até
+  no `listApps`. As skills mandam o agente parar no primeiro, avisar uma vez e
+  esperar você liberar o Service Studio. Se o tempo esgotou numa escrita (por
+  exemplo, `startOmlEditSession`), a sessão de edição pode ter sido aberta
+  mesmo sem resposta: o agente continua nela em vez de abrir outra.
+- **Token pedido de novo.** Cada `createSessionToken` abre outra janela de
+  aprovação. As skills mandam o agente pedir o token uma vez só e reaproveitá-lo
+  na conversa inteira.
 - **Consulta malformada.** `runQuery` com `-32602` e `The query is malformed:
   Schema is not configured correctly to fetch field…` é erro na consulta: ela
   pediu um campo que nem todo tipo de nó tem (por exemplo, `Label` em Start e
@@ -272,8 +280,9 @@ Se a conexão falhar, confira:
 4. se a conexão foi aprovada no Service Studio;
 5. se o módulo certo está aberto.
 
-Se a listagem de módulos funciona e só uma leitura demora até estourar o tempo
-(`did not respond within 120s`), o problema não é a conexão. Confira se o
+Se uma chamada demora até estourar o tempo (`did not respond within 120s` ou
+`MCP error -32001: Request timed out`), mesmo que seja a listagem de módulos,
+o problema não é a conexão. Confira se o
 Service Studio está ocupado (diálogo aberto, publicação ou compilação em
 andamento, módulo sem salvar) e peça para o agente repetir uma vez. Se
 continuar, mande o trecho (SQL, fluxo ou print) para ele analisar sem essa

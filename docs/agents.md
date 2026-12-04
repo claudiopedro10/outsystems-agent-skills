@@ -113,6 +113,22 @@ MCP do Service Studio (funciona a partir da 11.55.91):
 6. Escritas: se o servidor não anunciar startOmlEditSession, siga a descrição
    ao vivo das ferramentas de escrita e não invente o fluxo do contrato 2.
    Nunca publique sem eu pedir.
+7. Token: chame createSessionToken uma única vez, no início, e reaproveite o
+   mesmo token depois de tempo esgotado ou reconexão; nunca peça outro na
+   mesma conversa. Envie sessionToken em toda chamada, inclusive em
+   omlPublish, omlRefreshReferences e getRoleExceptions, mesmo sem estar no
+   schema. Toda ferramenta, exceto listApps e listOpenModules, recebe os
+   argumentos dentro de input: { "input": { ... }, "sessionToken": "..." }.
+8. Tempo esgotado (MCP error -32001, Request timed out, did not respond
+   within), mesmo no listApps, não é falha de conexão. Pare na primeira vez:
+   nenhuma chamada nova, nenhuma repetição por conta própria e um único aviso
+   curto com a ferramenta e o que ficou pendente; peça para eu conferir se o
+   Service Studio está ocupado (janela aberta, Compare-and-Merge, aprovação,
+   salvar, compilação) e espere. Se estourou numa escrita
+   (startOmlEditSession, applyModelApiCode, omlMerge, endOmlEditSession), ela
+   pode ter sido concluída: na retomada, se startOmlEditSession responder que
+   a sessão já está aberta, continue nela; releia antes de reaplicar; nunca
+   descarte sem eu pedir. Depois que eu confirmar, repita uma vez só.
 ```
 
 No GitHub Copilot, copie também o arquivo
