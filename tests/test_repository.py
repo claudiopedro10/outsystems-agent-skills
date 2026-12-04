@@ -199,6 +199,37 @@ class RepositoryTests(unittest.TestCase):
             self.assertEqual(set(data['mcp_servers']), {'servicestudio'})
             self.assertEqual(data['mcp_servers']['servicestudio']['url'], default_url)
 
+    def test_skills_keep_session_rules_from_official(self):
+        """Regras do oficial que evitam token repetido, chamada sem token e loop no tempo esgotado."""
+        required = [
+            'createSessionToken',
+            '**uma única vez**',
+            'Reaproveite o mesmo token',
+            'omlRefreshReferences',
+            'getRoleExceptions',
+            '"input"',
+            'MCP error -32001',
+            'Request timed out',
+            'An OML edit session is already started',
+            'Nunca descarte',
+        ]
+        for name in sorted(SKILLS):
+            text = (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
+            flat = re.sub(r'\s+', ' ', text)
+            for phrase in required:
+                with self.subTest(skill=name, phrase=phrase):
+                    self.assertIn(phrase, flat)
+
+    def test_always_on_block_has_session_rules(self):
+        flat = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
+        for phrase in ['createSessionToken uma única vez', 'MCP error -32001', 'sessionToken em toda chamada']:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+
+    def test_claude_settings_enable_servicestudio(self):
+        data = json.loads((ROOT / '.claude/settings.json').read_text(encoding='utf-8'))
+        self.assertIn('servicestudio', data.get('enabledMcpjsonServers', []))
+
     @staticmethod
     def markdown_files():
         return [*ROOT.glob('*.md'), * (ROOT / 'docs').rglob('*.md'),
