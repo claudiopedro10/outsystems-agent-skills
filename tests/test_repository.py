@@ -220,6 +220,15 @@ class RepositoryTests(unittest.TestCase):
                 with self.subTest(skill=name, phrase=phrase):
                     self.assertIn(phrase, flat)
 
+    def test_skills_keep_audit_and_secret_rules_from_official(self):
+        """Regras do contrato 3: quem alterou via runQuery e propriedades de site secretas."""
+        required = ['LastModifiedBy', 'lastChangedBy', 'Is secret', 'Service Center', 'contrato 3']
+        for name in sorted(SKILLS):
+            flat = re.sub(r'\s+', ' ', (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8'))
+            for phrase in required:
+                with self.subTest(skill=name, phrase=phrase):
+                    self.assertIn(phrase, flat)
+
     def test_always_on_block_has_session_rules(self):
         flat = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
         for phrase in ['createSessionToken uma única vez', 'MCP error -32001', 'sessionToken em toda chamada']:

@@ -9,7 +9,7 @@ registram a conexão. O ODC usa outros recursos; consulte a documentação dele.
 
 - Service Studio 11.55.91 ou mais recente, aberto com o módulo-alvo. Da
   11.55.91 à 11.55.98 você abre os módulos; na 11.55.99 ou mais recente
-  (contrato MCP 2) o agente também abre sozinho. Veja a tabela abaixo.
+  (contrato MCP 2 ou mais novo) o agente também abre sozinho. Veja a tabela abaixo.
 - Um agente ou host com suporte a MCP, com o acesso de conta necessário.
 - As skills deste repositório e a skill oficial `servicestudio-mcp-oml`
   instaladas no agente. O jeito mais simples é colar o prompt da seção
@@ -29,6 +29,7 @@ ferramentas mudam. A primeira linha das instruções do servidor diz
 | 1 (antigo) | 11.55.91 até antes do 11.55.98.65437 | `listApps` | Não busca nem abre módulos: você abre no Service Studio. |
 | 1 (posterior) | 11.55.98.65437 até antes do 11.55.99.65452 | `listOpenModules` e `searchApps`, sem `openModule` | Busca, mas não abre módulos: você abre no Service Studio. |
 | 2 | 11.55.99 ou mais recente | `listOpenModules`, `searchApps`, `openModule` e `closeModule` | Abre e fecha módulos; escritas dentro de uma sessão de edição (`startOmlEditSession` / `endOmlEditSession`). |
+| 3 | A próxima versão do Service Studio (a versão será acrescentada quando for lançada) | As mesmas ferramentas do contrato 2 | Propriedades de site secretas: a leitura omite o valor padrão e o `omlMerge` nunca o aplica; o valor é definido no Service Center. No contrato 2 ou 1, a leitura devolve esse valor: nunca o repasse. |
 
 Três ferramentas de leitura dependem do build, dentro desses perfis:
 `getDataExposure` a partir do 11.55.94.65313, `getObjectByCompoundKey` a partir

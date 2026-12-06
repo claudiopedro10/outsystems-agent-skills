@@ -52,6 +52,10 @@ anuncia. Detalhes: `reference/contracts.md` na skill oficial. Se o contrato do
 servidor for mais novo que o da skill oficial instalada, avise a pessoa e
 ofereça atualizar a skill oficial; não atualize sem ela concordar. Quando a
 descrição ao vivo de uma ferramenta divergir de uma skill, siga a descrição.
+O contrato 3 (a próxima versão do Service Studio) muda só as propriedades de
+site secretas, tratadas abaixo; nos contratos 1 e 2 a leitura ainda devolve o
+valor padrão de uma propriedade secreta: nunca o leia em voz alta, imprima nem
+repasse.
 
 **Aprovação no Service Studio.** Antes da primeira chamada que pede aprovação
 (como `createSessionToken`), avise a pessoa para aprovar o pedido na janela do
@@ -106,6 +110,24 @@ agente.
   têm `Label`). O erro `-32602` (`The query is malformed`) é consulta
   malformada, não falha de conexão: simplifique a consulta ou troque de
   ferramenta, sem repetir a mesma.
+- Para saber quem criou ou alterou um elemento e quando, as ferramentas
+  específicas omitem esses campos: use `runQuery` com `CreatedBy`,
+  `LastModifiedBy` e `LastModifiedDate`, por exemplo
+  `Root { WebFlows { Nodes { ... on WebScreen { Name LastModifiedBy LastModifiedDate } } } }`
+  (`MobileFlows` / `MobileScreen` em Reactive e Mobile; `Root { ServerActions { Name LastModifiedBy } }`).
+  Em `Nodes`, sempre por fragmento: selecionar `Name` direto falha em nós sem
+  `Name`. São nomes de usuário curtos e datas sem fuso; `null` ou
+  `0001-01-01T00:00:00` significa não registrado. Não responda com o
+  `lastChangedBy` do `searchApps`: é quem enviou a última versão do módulo, não
+  quem mudou o elemento.
+- Propriedades de site secretas (contrato 3): a leitura não mostra o valor
+  padrão e o `omlMerge` nunca aplica o que você definir: ele devolve
+  `merged: true` e a `message` cita a propriedade. Diga que o valor é definido
+  no Service Center; nunca desmarque Is secret para defini-lo. Se você marcar
+  uma propriedade como Secret, o merge remove o valor padrão e a `message`
+  avisa: diga isso. Se o `reason` do `omlPublish` disser que uma propriedade
+  secreta ainda tem Default Value, peça que a pessoa o remova no Service
+  Studio; não mude Is secret por conta própria.
 - Antes de apagar ou renomear um elemento, use `getReferrers` (`name` e
   `type`) para ver o que o usa. Resultado vazio cobre só este módulo: um
   elemento Public ainda pode ser usado por outros módulos. Para auditar o que

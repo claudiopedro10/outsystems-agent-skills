@@ -105,13 +105,20 @@ MCP do Service Studio (funciona a partir da 11.55.91):
    cópia da sessão de edição: rode-as antes de editar ou depois do omlMerge.
    Sem getReferrers (antes da 11.55.99.65457), diga que o uso não pôde ser
    verificado, nunca que nada usa o elemento.
+   Quem criou ou alterou um elemento: só o runQuery devolve CreatedBy,
+   LastModifiedBy e LastModifiedDate (em Nodes, por fragmento: ... on
+   WebScreen { Name LastModifiedBy }); nunca use o lastChangedBy do
+   searchApps. Propriedade de site secreta (contrato 3): a leitura omite o
+   valor padrão e o omlMerge nunca o aplica (devolve merged: true e cita a
+   propriedade na message): diga que o valor é definido no Service Center e
+   nunca desmarque Is secret para defini-lo.
 5. O que o MCP não confirma (versão publicada no Service Center, comportamento
    em execução, implementação de módulo fechado): pergunte tudo no início,
    numa única lista. Sem resposta, continue o trabalho reversível que não
    depende disso, sem publicar, e entregue com as pendências marcadas. Não
    trave a tarefa inteira por algo que afeta só uma parte.
 6. Escritas: se o servidor não anunciar startOmlEditSession, siga a descrição
-   ao vivo das ferramentas de escrita e não invente o fluxo do contrato 2.
+   ao vivo das ferramentas de escrita e não invente o fluxo do contrato 2 ou 3.
    Nunca publique sem eu pedir.
 7. Token: chame createSessionToken uma única vez, no início, e reaproveite o
    mesmo token depois de tempo esgotado ou reconexão; nunca peça outro na
