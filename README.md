@@ -13,7 +13,7 @@ trabalho e pergunta quando faltar informação.
 
 1. Abra o módulo no Service Studio (versão 11.55.91 ou mais recente) e salve-o.
    Da 11.55.91 à 11.55.98 o agente não consegue abrir módulos: abra você mesmo
-   todos os que a tarefa precisar. Na 11.55.99 ou mais recente (contrato MCP 2)
+   todos os que a tarefa precisar. Na 11.55.99 ou mais recente (contrato MCP 2 ou mais novo)
    ele abre sozinho. Veja [versões do Service Studio](docs/service-studio-mcp.md#versão-do-servidor-o-contrato-mcp).
 2. Ligue o servidor em **Edit > MCP Server** e confira o endereço exibido.
    Normalmente é `http://127.0.0.1:41820/mcp`. Se a porta for outra, troque o
@@ -86,7 +86,11 @@ https://github.com/OutSystems/outsystems11-mcp
    que o uso não foi verificado); para auditar dados expostos, use
    getDataExposure com includeServerSide: true. As duas leem o módulo
    aberto, não a cópia da sessão de edição: rode-as antes de editar ou
-   depois do omlMerge. O que o MCP não confirma
+   depois do omlMerge. Quem alterou um elemento: só o runQuery devolve
+   LastModifiedBy e LastModifiedDate (em Nodes, por fragmento), nunca o
+   lastChangedBy do searchApps. Propriedade de site secreta (contrato 3): a
+   leitura omite o valor padrão e o omlMerge nunca o aplica; diga que o valor
+   é definido no Service Center e nunca desmarque Is secret. O que o MCP não confirma
    (versão publicada no Service Center, comportamento em execução, módulo
    fechado) você me pergunta no início, numa única lista; sem resposta,
    continue o trabalho reversível que não depende disso, sem publicar, e

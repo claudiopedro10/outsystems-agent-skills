@@ -20,8 +20,8 @@ fornecedores nem execução de todos os exemplos.
   Pastas das skills, arquivo lido em toda conversa e configuração MCP de cada um.
   Os arquivos de configuração deste repositório (`.mcp.json`, `.vscode/mcp.json`,
   `.cursor/mcp.json`, `.kiro/settings/mcp.json` e `mcp/`) são cópias dos oficiais,
-  conferidas no commit [`1aafdcb`](https://github.com/OutSystems/outsystems11-mcp/tree/1aafdcb)
-  em 3 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
+  conferidas no commit [`7b4936f`](https://github.com/OutSystems/outsystems11-mcp/tree/7b4936f)
+  em 6 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
 - [Contratos MCP do Service Studio](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md):
   ferramentas de cada versão a partir da 11.55.91.
 - [ODC: Use MCP servers](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/build_ai_powered_apps/agentic_apps_in_odc/tools_and_connectors/use_mcp_servers/): consumo de ferramentas MCP externas por apps agênticos do ODC; não é um guia para um agente de código editar aplicações ODC ou O11.
@@ -60,5 +60,8 @@ sessão de edição, leituras uma por vez fora da sessão e aviso de aprovação
 `.mcp.json` da raiz deste repositório passou a ser cópia do arquivo oficial. Em 3/12/2026, com o commit
 [`1aafdcb`](https://github.com/OutSystems/outsystems11-mcp/tree/1aafdcb), as skills passaram a
 orientar `getReferrers`, `getDataExposure` e `getObjectByCompoundKey` (leitura do módulo
-aberto, builds mínimos e limites de cada uma). Veja as auditorias de
+aberto, builds mínimos e limites de cada uma). Em 6/12/2026, com o commit
+[`7b4936f`](https://github.com/OutSystems/outsystems11-mcp/tree/7b4936f), as skills passaram a
+cobrir o contrato MCP 3 (propriedades de site secretas) e a leitura de quem alterou um elemento
+pelo `runQuery`. Veja as auditorias de
 [6/11](audits/2026-11-06.md) e [24/11](audits/2026-11-24.md).
