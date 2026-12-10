@@ -1,6 +1,6 @@
 ---
 name: outsystems-enduser
-description: "Revisão especializada de interface OutSystems: Screens, Blocks, jornadas do usuário, estados de tela (loading, vazio, erro), eventos entre Block e Screen pai e quem é dono de cada estado. Use quando o pedido for explicitamente revisar um fluxo de tela ou uma jornada. Considera o tipo de aplicação e adapta para ODC. Para bugs, refatorações e funcionalidades do dia a dia, use outsystems-developer, que aciona esta skill quando precisa."
+description: "Revisão especializada de interface OutSystems: Screens, Blocks, jornadas do usuário, estados de tela (loading, vazio, erro), eventos entre Block e Screen pai e quem é dono de cada estado. Use quando o pedido for explicitamente revisar um fluxo de tela ou uma jornada. Considera o tipo de aplicação e adapta para ODC. Aparência, tema, CSS e blocos da OutSystems UI em apps Reactive Web ficam com outsystems-frontend. Para bugs, refatorações e funcionalidades do dia a dia, use outsystems-developer, que aciona esta skill quando precisa."
 ---
 
 # End User

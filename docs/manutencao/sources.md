@@ -24,6 +24,22 @@ fornecedores nem execução de todos os exemplos.
   em 6 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
 - [Contratos MCP do Service Studio](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md):
   ferramentas de cada versão a partir da 11.55.91.
+- [OutSystems UI (repositório oficial)](https://github.com/OutSystems/outsystems-ui), licença BSD-3:
+  o [guia de migração de CSS para o novo tema](https://github.com/OutSystems/outsystems-ui/blob/dev/THEME-MIGRATION-GUIDE.md)
+  e o [catálogo para IA](https://github.com/OutSystems/outsystems-ui/tree/dev/docs-ai) apoiam a skill
+  `outsystems-frontend` (tema Classic ou novo, variáveis, classes utilitárias e acessibilidade).
+  Conferidos no commit `e9ac4b5` em 10/12/2026. A skill `frontend-design` desse repositório
+  é uma cópia da skill genérica da Anthropic e não foi usada: as orientações dela (fontes e
+  layouts fora do padrão) conflitam com o tema da OutSystems UI.
+- Referências de UI da skill oficial O11 MCP (licença MIT, commit `7b4936f`):
+  [osui-verified-blocks.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/osui-verified-blocks.md)
+  e [styleguide-ui-patterns.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/styleguide-ui-patterns.md),
+  além das regras de edição do Style Sheet do tema no `SKILL.md` oficial.
+- [Design-to-app (outsystems-mcp)](https://github.com/OutSystems/outsystems-mcp/tree/main/design-to-app), licença MIT,
+  commit `03e8984`: só para ODC e Mentor, por isso não é instalado; os guias de colisões de tema e
+  de estilos padrão serviram de base para a skill `outsystems-frontend`.
+- [Anúncio da OutSystems UI 3.0](https://www.outsystems.com/forums/discussion/107205/announcing-outsystems-ui-3-0/)
+  no fórum oficial: tema novo para O11 e ODC, tema Classic mantido para apps existentes.
 - [ODC: Use MCP servers](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/build_ai_powered_apps/agentic_apps_in_odc/tools_and_connectors/use_mcp_servers/): consumo de ferramentas MCP externas por apps agênticos do ODC; não é um guia para um agente de código editar aplicações ODC ou O11.
 
 A referência do Architecture Canvas é do O11. Esta biblioteca não presume a

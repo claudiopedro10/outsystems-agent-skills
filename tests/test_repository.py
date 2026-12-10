@@ -14,7 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {
     "outsystems-architecture", "outsystems-core", "outsystems-developer", "outsystems-enduser",
-    "outsystems-foundation", "outsystems-security", "outsystems-troubleshooting",
+    "outsystems-foundation", "outsystems-frontend", "outsystems-security", "outsystems-troubleshooting",
 }
 
 
@@ -270,6 +270,27 @@ class RepositoryTests(unittest.TestCase):
                 self.assertIn(phrase, reference)
         usage = (ROOT / 'docs/usage.md').read_text(encoding='utf-8')
         self.assertIn('Fluxo bagunçado: pedir para reorganizar', usage)
+
+    def test_frontend_keeps_scope_theme_and_style_guide_rules(self):
+        """Front-end: só Reactive, tema descoberto antes de estilizar, Style Guide perguntado sem citar empresas."""
+        root = ROOT / 'skills/outsystems-frontend'
+        skill = re.sub(r'\s+', ' ', (root / 'SKILL.md').read_text(encoding='utf-8'))
+        for phrase in ['Só `Reactive` e `ReactiveLibrary` estão no escopo', 'Classic ou novo tema (3.0)',
+                       'não cite nomes de empresas, clientes ou marcas', 'mesmo fluxo da `outsystems-developer`',
+                       'CSS novo vai no Style Sheet do tema do módulo', 'Não use terminal, `curl` nem scripts']:
+            with self.subTest(arquivo='SKILL.md', phrase=phrase):
+                self.assertIn(phrase, skill)
+        theme = re.sub(r'\s+', ' ', (root / 'references/tema-classic-e-novo.md').read_text(encoding='utf-8'))
+        for phrase in ["getPropertyValue('--shadow-m')", 'Vocabulário que funciona nos dois temas',
+                       '`--token-*` sempre com valor reserva', '`--color-neutral-0` não é branco']:
+            with self.subTest(arquivo='tema-classic-e-novo.md', phrase=phrase):
+                self.assertIn(phrase, theme)
+        css = re.sub(r'\s+', ' ', (root / 'references/css-tema-e-acessibilidade.md').read_text(encoding='utf-8'))
+        for phrase in ['`main-content`, `sidebar`', '.app-tema-inicio { }', '`.layout.blank`', 'WCAG AA']:
+            with self.subTest(arquivo='css-tema-e-acessibilidade.md', phrase=phrase):
+                self.assertIn(phrase, css)
+        developer = (ROOT / 'skills/outsystems-developer/SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('`outsystems-frontend` |', developer)
 
     def test_always_on_block_has_session_rules(self):
         flat = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))

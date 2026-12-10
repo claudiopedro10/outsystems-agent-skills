@@ -483,6 +483,7 @@ estiver instalada, consulte-a mantendo a mesma tarefa, restrições e evidência
 | Pista na evidência | Verificação | Skill especialista |
 | --- | --- | --- |
 | A tela fica em loading, o modal não fecha ou um evento se perde | Rastrear o dono do estado na Screen/Block e o handler de conclusão | `outsystems-enduser` |
+| Envolve aparência, layout, tema, CSS ou blocos da OutSystems UI num módulo Reactive Web | Descobrir o tema (Classic ou novo) e o Style Guide antes de estilizar | `outsystems-frontend` |
 | Envolve uma regra de negócio ou entidade | Localizar o dono da regra e inspecionar os consumidores | `outsystems-core` |
 | Uma chamada externa falha ou se repete | Verificar o contrato do adaptador, erros e efeitos de retry | `outsystems-foundation` |
 | A mudança cruza módulos ou cria um ciclo | Rastrear referências reais entre provedores e consumidores | `outsystems-architecture` |
