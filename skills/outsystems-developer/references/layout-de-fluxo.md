@@ -141,7 +141,7 @@ eSpace => {
         foreach (var n in state.Keys)
             foreach (var e in Succ(n))
                 if (state.ContainsKey(e.t) && !back.Contains((n, e.t))) preds[e.t].Add((n, e.dc, e.dr));
-        // Continuação do For Each abaixo de todo o corpo do laço (DevMode LAYOUT-01): o corpo são os
+        // Continuação do For Each abaixo de todo o corpo do laço: o corpo são os
         // nós que saem do ciclo e voltam ao For Each.
         var after = state.Keys.ToDictionary(n => n, n => new List<OutSystems.Model.Logic.Nodes.IActionNode>());
         foreach (var be in back.Where(b => b.Item2 is OutSystems.Model.Logic.Nodes.IForEachNode && state.ContainsKey(b.Item2)).ToList()) {
