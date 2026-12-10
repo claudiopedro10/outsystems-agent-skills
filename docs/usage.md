@@ -109,6 +109,31 @@ Uma explicação confiante não é prova. No exemplo do modal, confirme que a
 aprovação conclui, o loading para, o modal fecha e o resumo atualiza. Em caso de
 falha, confirme que o modal continua aberto com um erro acionável.
 
+## Fluxo bagunçado: pedir para reorganizar
+
+Se um fluxo ficou com nós sobrepostos, ramos empilhados numa coluna só ou linhas
+cruzando o caminho principal, peça só a reorganização do layout. O agente mexe
+apenas nas posições, confere que as ligações continuam as mesmas e mostra a
+conferência antes e depois do merge:
+
+```text
+Módulo: Pedidos_CS
+Action: ImportarPlanilha (Server Action)
+O que fazer: reorganizar o layout do fluxo. Está com nós sobrepostos, ramos
+empilhados numa coluna só e linhas cruzando o caminho principal.
+Não mudar a lógica: só as posições dos nós. Use a passada completa de layout
+da skill e me mostre a conferência (sobreposições, setas subindo e handler na
+faixa principal) antes e depois do merge.
+```
+
+Troque o módulo e a action pelos seus. Para várias actions, liste todas: o agente
+faz uma por vez. O layout manual que existia é substituído pelo padrão do Service
+Studio: o exception handler fica na linha do Start, à direita do fluxo, e os
+comentários ficam colados ao nó que explicam, à esquerda da coluna principal ou
+acima do handler. Numa
+action alterada, o agente também completa os comentários até o mínimo da skill
+(de 1 a 10, conforme o tamanho do fluxo), com linhas de até 50 caracteres.
+
 ## Perguntas úteis de acompanhamento
 
 ```text

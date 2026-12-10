@@ -229,6 +229,48 @@ class RepositoryTests(unittest.TestCase):
                 with self.subTest(skill=name, phrase=phrase):
                     self.assertIn(phrase, flat)
 
+    def test_skills_install_official_skill_from_the_right_place(self):
+        """Skill oficial ausente: instalar só do repositório oficial, nunca de endereço inventado."""
+        required = ['Se a skill oficial não estiver instalada', 'https://github.com/OutSystems/outsystems11-mcp',
+                    'nunca use outro endereço nem invente um', 'do projeto e fora do repositório', 'mostre o erro real']
+        for name in sorted(SKILLS):
+            flat = re.sub(r'\s+', ' ', (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8'))
+            for phrase in required:
+                with self.subTest(skill=name, phrase=phrase):
+                    self.assertIn(phrase, flat)
+        agents = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
+        for phrase in ['9. Skill oficial ausente', 'DeepSeek Harness (dsh)', '- insert:', 'mcp__servicestudio__createSessionToken']:
+            with self.subTest(arquivo='agents.md', phrase=phrase):
+                self.assertIn(phrase, agents)
+
+    def test_developer_keeps_flow_layout_rules(self):
+        """Layout de fluxo: passada por último, handler posicionado antes da cadeia, conferência e reorganização."""
+        skill = re.sub(r'\s+', ' ', (ROOT / 'skills/outsystems-developer/SKILL.md').read_text(encoding='utf-8'))
+        for phrase in [
+            'Layout dos fluxos (obrigatório antes do merge)',
+            'references/layout-de-fluxo.md',
+            'em cima do Start',
+            'última escrita antes do merge',
+            'Primeiro posicione o handler',
+            'Reorganizar um fluxo bagunçado',
+            'só muda posições',
+            'Comentários nas actions',
+            'Nenhuma linha passa de 50 caracteres',
+            'mais de 20 | 10',
+            'à esquerda da coluna principal',
+            'explicando os ramos no próprio comentário da decisão',
+        ]:
+            with self.subTest(arquivo='SKILL.md', phrase=phrase):
+                self.assertIn(phrase, skill)
+        reference = (ROOT / 'skills/outsystems-developer/references/layout-de-fluxo.md').read_text(encoding='utf-8')
+        for phrase in ['LAYOUT-CHECK failed', 'as ligações mudaram', 'PROBE:sobreposicoes=',
+                       'handlerNaFaixaPrincipal', 'screen.ScreenActions', 'IExceptionHandlerNode',
+                       'cruzamentos=', 'comentariosMinimo', 'string Quebrar', 'CreateConnector(alvo)']:
+            with self.subTest(arquivo='layout-de-fluxo.md', phrase=phrase):
+                self.assertIn(phrase, reference)
+        usage = (ROOT / 'docs/usage.md').read_text(encoding='utf-8')
+        self.assertIn('Fluxo bagunçado: pedir para reorganizar', usage)
+
     def test_always_on_block_has_session_rules(self):
         flat = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
         for phrase in ['createSessionToken uma única vez', 'MCP error -32001', 'sessionToken em toda chamada']:

@@ -29,6 +29,7 @@ em [fontes oficiais](manutencao/sources.md); não foram executados em todos os p
 | Codex | Pasta `.agents/skills` | `AGENTS.md` | [`mcp/codex.config.toml`](../mcp/codex.config.toml) → `~/.codex/config.toml` | Disponível numa nova sessão |
 | Gemini CLI | Pasta `.gemini/skills` | `GEMINI.md` | Configuração do próprio Gemini CLI | Lista e ativação de skills |
 | Kimi Code | Pasta `.agents/skills` | Conforme a documentação do Kimi Code | Configuração do próprio Kimi Code | `/skill:outsystems-developer` |
+| DeepSeek Harness (dsh) | Pasta `.agents/skills` ou `~/.dsh/skills` | `AGENTS.md` | Bloco `insert` no `cordis.patch.yml` do perfil ([ver seção](#deepseek-harness-dsh)) | Conversa nova com as ferramentas `mcp__servicestudio__*` |
 | DeepSeek chat | Colar as instruções da skill | Não se aplica | Não se aplica | Confirmar que recebeu o contexto |
 | Outros chats | Colar ou anexar as instruções | Não se aplica | Não se aplica | Confirmar que recebeu o arquivo ou texto |
 
@@ -136,6 +137,11 @@ MCP do Service Studio (funciona a partir da 11.55.91):
    pode ter sido concluída: na retomada, se startOmlEditSession responder que
    a sessão já está aberta, continue nela; releia antes de reaplicar; nunca
    descarte sem eu pedir. Depois que eu confirmar, repita uma vez só.
+9. Skill oficial ausente (servicestudio-mcp-oml): instale sozinho, clonando
+   https://github.com/OutSystems/outsystems11-mcp numa pasta fora do projeto e
+   copiando a pasta servicestudio-mcp-oml para a pasta de skills. Nunca use
+   outro endereço. Sem conseguir clonar, siga sem ela e mostre o erro real das
+   chamadas da Model API que falharem.
 ```
 
 No GitHub Copilot, copie também o arquivo
@@ -162,6 +168,8 @@ seu-projeto/
     skills/
       outsystems-developer/
         SKILL.md
+        references/
+          layout-de-fluxo.md
       outsystems-core/
         SKILL.md
       ...
@@ -335,15 +343,62 @@ Adicione a plataforma, o contexto e as evidências. Se a sua versão for
 diferente, consulte a documentação oficial de descoberta. No Kimi chat, use o
 método manual.
 
-## DeepSeek
+## DeepSeek chat
 
-O método documentado aqui para o DeepSeek chat é o **uso manual**. Cole o
+Para o DeepSeek chat no navegador, o método documentado é o **uso manual**. Cole o
 `SKILL.md` escolhido na conversa e depois mande o pedido.
 
 Esse método não precisa de chave de API. Se você usa um modelo DeepSeek por
 outro cliente ou pela API, o acesso a arquivos e o carregamento de skills
-dependem desse cliente. Esta biblioteca não oferece integração nem instalador
-para a API do DeepSeek.
+dependem desse cliente. Para o agente DeepSeek Harness, veja a
+[seção dele](#deepseek-harness-dsh).
+
+## DeepSeek Harness (dsh)
+
+O DeepSeek Harness é o agente do DeepSeek com app desktop e web. Segundo a
+[documentação de skills dele](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md),
+ele procura skills em `.agents/skills` na raiz do projeto (a pasta mais próxima
+que tem `.git`) e em `~/.dsh/skills`, e percebe uma skill nova sem reiniciar.
+
+1. **Skills:** copie as pastas de `skills/` e a pasta `servicestudio-mcp-oml`
+   do oficial para `.agents/skills/` do projeto de trabalho, ou para
+   `~/.dsh/skills/` se quiser em todos os projetos. Abra no DeepSeek o projeto de
+   trabalho, não a pasta deste repositório: aqui as skills ficam em `skills/`,
+   onde o DeepSeek não procura, e a skill oficial não vem junto.
+2. **Regras sempre ativas:** grave o bloco da seção
+   [Baixar a biblioteca](#baixar-a-biblioteca) no `AGENTS.md` da raiz do
+   projeto. Numa conversa nova, pergunte quais regras do MCP ele segue para
+   confirmar que o arquivo foi lido.
+3. **MCP:** o servidor entra como um plugin `@deepseek-ai/dsh-mcp-client`
+   dentro de um bloco `insert` no arquivo de patch do perfil:
+   `~/.dsh/profiles/desktop/cordis.patch.yml` no app desktop, ou
+   `~/.dsh/profiles/web/cordis.patch.yml` no navegador. Acrescente no fim do
+   arquivo, sem mexer nas outras entradas:
+
+   ```yaml
+   - insert:
+       - id: mcp-servicestudio
+         name: "@deepseek-ai/dsh-mcp-client"
+         config:
+           serverName: servicestudio
+           transport: streamable-http
+           url: http://127.0.0.1:41820/mcp
+           toolCallTimeoutMs: 180000
+   ```
+
+   - **Não ponha a entrada solta no topo do arquivo, sem o `insert`.** Ali, cada
+     entrada só ajusta um plugin que já existe, procurado pelo `id`. Como
+     `mcp-servicestudio` não existe, o servidor nunca é montado e a janela de
+     aprovação nunca aparece no Service Studio.
+   - `toolCallTimeoutMs: 180000` dá tempo de aprovar a janela no Service Studio
+     (o padrão é 60 segundos).
+   - Use o endereço e a porta exibidos no seu Service Studio.
+   - Um plugin novo só entra depois de reiniciar o app. Feche o DeepSeek por
+     completo, abra de novo e comece uma conversa nova.
+4. **Conferir:** na conversa nova, as ferramentas aparecem como
+   `mcp__servicestudio__createSessionToken`, `mcp__servicestudio__getServerAction`
+   e assim por diante. Quando o agente chamar o `createSessionToken`, aprove a
+   janela no Service Studio, que pode abrir atrás de outras janelas.
 
 ## Método manual: ChatGPT, Gemini web, Kimi chat e outros assistentes
 
