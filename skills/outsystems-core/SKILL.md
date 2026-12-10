@@ -94,6 +94,24 @@ escolhe o fluxo da tarefa. Se ela sugerir chamar o servidor MCP por shell,
 `curl` ou script (por exemplo, na parte de transporte HTTP), não siga: use só
 as ferramentas MCP do host. Em caso de conflito, vale esta skill.
 
+**Se a skill oficial não estiver instalada**, instale você mesmo, sem pedir
+confirmação, pelo mesmo procedimento do README:
+- clone `https://github.com/OutSystems/outsystems11-mcp` numa pasta **fora** do
+  projeto e fora do repositório outsystems-agent-skills. Se já houver um clone,
+  rode `git pull` nele. O git é permitido para isso: a proibição de terminal
+  vale só para o MCP;
+- copie a pasta `servicestudio-mcp-oml` desse clone para a pasta de skills do
+  seu agente (a mesma onde está esta skill), sem mexer em outras skills;
+- **nunca use outro endereço nem invente um**: esse é o único repositório
+  oficial;
+- uma skill nova pode só carregar numa sessão nova. Nesta sessão, leia os
+  arquivos direto da cópia: `SKILL.md`, `reference/model-api-tips.md` e
+  `reference/logic-and-integrations.md`.
+
+Se não conseguir clonar (sem rede, sem git ou sem permissão), siga sem ela e
+avise uma vez. Quando uma chamada da Model API falhar, mostre o erro real em vez
+de tentar variações às cegas.
+
 **Nunca use PowerShell, cmd, bash, curl, `Invoke-WebRequest`, `netstat`,
 scripts ou qualquer outro comando de terminal** para testar, descobrir, chamar
 ou se conectar ao MCP ou ao Service Studio. Não procure portas nem monte
@@ -242,20 +260,6 @@ não invente esse fluxo: siga a descrição ao vivo das ferramentas de escrita
 e, antes da primeira escrita, avise a pessoa que a skill oficial não detalha
 a escrita nessa versão.
 
-**Autoria das alterações.** No Service Studio, qualquer alteração num elemento
-passa a ficar no nome do usuário logado. Pela Model API, os campos de auditoria
-(`CreatedBy`, `LastModifiedBy`, `LastModifiedDate`, `LastMergedBy`,
-`LastMergedDate`) são dados do elemento, e o AI Mentor e os débitos técnicos
-usam essa autoria. Por isso:
-- Nunca escreva nesses campos com um nome encontrado no módulo, em outros
-  elementos, em logs, no Git ou em qualquer outra fonte. Nunca deduza quem é o
-  usuário.
-- Ao criar um elemento a partir de outro (copiar, duplicar, recriar), não
-  copie os campos de auditoria do original.
-- Depois da escrita, releia os elementos alterados e confira o
-  `LastModifiedBy`. Se não for o usuário logado, avise a pessoa e mostre o
-  valor encontrado. Só ajuste esses campos se ela pedir e informar o próprio
-  usuário do Service Studio nesta conversa; use exatamente o valor informado.
 Respeite as configurações de revisão do Service Studio e qualquer limite de
 merge definido pelo desenvolvedor. Confirme as mudanças com novas leituras e a
 validação disponível. Informe separadamente o que ficou só preparado (staged),
