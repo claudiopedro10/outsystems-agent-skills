@@ -207,6 +207,7 @@ um especialista. Você também pode pedir um diretamente.
 | Integrações externas, contratos, timeouts e retries | [Foundation](skills/outsystems-foundation/SKILL.md) |
 | Entidades, regras de negócio e serviços de domínio | [Core](skills/outsystems-core/SKILL.md) |
 | Screens, Blocks, jornadas e estados de tela | [End User](skills/outsystems-enduser/SKILL.md) |
+| Aparência de apps Reactive Web: tema, CSS, OutSystems UI, responsividade | [Front-end](skills/outsystems-frontend/SKILL.md) |
 | Dependências e ciclos entre módulos | [Arquitetura](skills/outsystems-architecture/SKILL.md) |
 | Investigação aprofundada com logs e várias hipóteses | [Investigação aprofundada](skills/outsystems-troubleshooting/SKILL.md) |
 | Autenticação, autorização e dados sensíveis | [Segurança](skills/outsystems-security/SKILL.md) |
@@ -286,7 +287,7 @@ Para manter o repositório:
 
 ## Status do projeto
 
-Uma skill de entrada e seis especialistas que podem ser instalados
+Uma skill de entrada e sete especialistas que podem ser instalados
 separadamente, usados junto com a skill oficial da OutSystems, com testes
 automáticos de estrutura. Os testes cobrem metadados,
 links e empacotamento; eles não provam as decisões do modelo nem o
