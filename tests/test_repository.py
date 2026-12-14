@@ -292,6 +292,15 @@ class RepositoryTests(unittest.TestCase):
         developer = (ROOT / 'skills/outsystems-developer/SKILL.md').read_text(encoding='utf-8')
         self.assertIn('`outsystems-frontend` |', developer)
 
+    def test_architecture_warns_about_moving_modules_with_data(self):
+        skill = (ROOT / 'skills/outsystems-architecture/SKILL.md').read_text(encoding='utf-8')
+        ref = (ROOT / 'skills/outsystems-architecture/references/mover-modulo-com-dados.md').read_text(encoding='utf-8')
+        core = (ROOT / 'skills/outsystems-core/SKILL.md').read_text(encoding='utf-8')
+        self.assertIn('references/mover-modulo-com-dados.md', skill)
+        for text in ('Move to', 'Clone', 'recortar e colar', 'rollback', 'Comunidade', 'Parceiro'):
+            self.assertIn(text, ref)
+        self.assertIn('tabelas novas e vazias', core)
+
     def test_always_on_block_has_session_rules(self):
         flat = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
         for phrase in ['createSessionToken uma única vez', 'MCP error -32001', 'sessionToken em toda chamada']:

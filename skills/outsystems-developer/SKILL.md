@@ -486,7 +486,7 @@ estiver instalada, consulte-a mantendo a mesma tarefa, restrições e evidência
 | Envolve aparência, layout, tema, CSS ou blocos da OutSystems UI num módulo Reactive Web | Descobrir o tema (Classic ou novo) e o Style Guide antes de estilizar | `outsystems-frontend` |
 | Envolve uma regra de negócio ou entidade | Localizar o dono da regra e inspecionar os consumidores | `outsystems-core` |
 | Uma chamada externa falha ou se repete | Verificar o contrato do adaptador, erros e efeitos de retry | `outsystems-foundation` |
-| A mudança cruza módulos ou cria um ciclo | Rastrear referências reais entre provedores e consumidores | `outsystems-architecture` |
+| A mudança cruza módulos, cria um ciclo ou move módulo/entidade com dados | Rastrear referências reais e, se houver entidades, seguir o roteiro de mover sem perder dados | `outsystems-architecture` |
 | Envolve acesso ou dados sensíveis | Verificar permissões no servidor e o que cada chamador pode ver | `outsystems-security` |
 | O sintoma continua com várias causas plausíveis | Comparar hipóteses com um trace ou uma leitura que as diferencie | `outsystems-troubleshooting` |
 

@@ -36,7 +36,9 @@ provam responsabilidade.
 
 **Proposta:** identifique o elemento que ERP_IS consome de Orders_UI. Se for um
 contrato de dados, avalie movê-lo para o dono adequado e atualizar os
-consumidores. Se for uma notificação visual, devolva um resultado técnico e
+consumidores. Se o elemento for uma entidade, não copie, recorte nem clone:
+isso cria tabelas novas e vazias. Prefira o Move to do módulo inteiro ou
+manter a entidade e mover a lógica, com plano de dados aprovado pelo dev. Se for uma notificação visual, devolva um resultado técnico e
 deixe a interface decidir a apresentação. Entenda a semântica antes de mover um
 fluxo inteiro.
 
