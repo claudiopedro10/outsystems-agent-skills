@@ -275,6 +275,7 @@ ser feitas.
 3. Rastreie consumidores e provedores. Procure ciclos e dependências de camadas inferiores para End User. Avalie dependências entre módulos da mesma camada pela responsabilidade e pelo acoplamento.
 4. Não imponha uma única cadeia de consumo para todo cenário. Avalie o contrato e o contexto antes de chamar uma dependência de inadequada.
 5. Proponha a menor mudança coerente e avalie consumidores, contratos e dados. Use migração incremental quando for preciso manter a compatibilidade.
+   Antes de propor tirar um módulo de uma aplicação ou mover entidades, leia [mover módulo com dados](references/mover-modulo-com-dados.md). Mover módulo com entidades nunca é "código 0": use só o Move to do módulo inteiro, nunca copiar e colar, recortar e colar ou clonar, e conduza o dev no plano de dados.
 6. No ODC, descreva a organização real de aplicações/libraries e verifique limites e mecanismos na documentação correspondente.
 
 ## Entrega
