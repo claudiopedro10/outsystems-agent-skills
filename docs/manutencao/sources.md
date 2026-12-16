@@ -42,6 +42,20 @@ fornecedores nem execução de todos os exemplos.
 - [Anúncio da OutSystems UI 3.0](https://www.outsystems.com/forums/discussion/107205/announcing-outsystems-ui-3-0/)
   no fórum oficial: tema novo para O11 e ODC, tema Classic mantido para apps existentes.
 - [ODC: Use MCP servers](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/build_ai_powered_apps/agentic_apps_in_odc/tools_and_connectors/use_mcp_servers/): consumo de ferramentas MCP externas por apps agênticos do ODC; não é um guia para um agente de código editar aplicações ODC ou O11.
+- Regras de camada (A1–A9) e prontidão O11 -> ODC em [camadas-e-odc.md](../../skills/outsystems-architecture/references/camadas-e-odc.md) (conferidas em 03/12/2026; páginas ODC de timers e portfolios reconfirmadas em 16/12/2026):
+  [Validating your application architecture (O11)](https://success.outsystems.com/documentation/11/app_architecture/designing_the_architecture_of_your_outsystems_applications/validating_your_application_architecture/),
+  [Applying the Architecture Canvas to applications (O11)](https://success.outsystems.com/Support/Enterprise_Customers/Maintenance_and_Operations/Designing_the_Architecture_of_Your_OutSystems_Applications/Application_composition/Applying_the_Architecture_Canvas_to_applications),
+  [Domain Driven Design with OutSystems (O11)](https://success.outsystems.com/documentation/11/app_architecture/outsystems_domain_driven_architecture/domain_driven_design_with_outsystems/),
+  [Understand strong and weak dependencies (O11)](https://success.outsystems.com/documentation/11/building_apps/reusing_and_refactoring/understand_strong_and_weak_dependencies/),
+  [OutSystems 11 to ODC conversion patterns](https://success.outsystems.com/documentation/11/outsystems_11_to_odc_conversion/o11_to_odc_conversion_patterns/)
+  ([Server Action entre apps](https://success.outsystems.com/documentation/11/outsystems_11_to_odc_conversion/o11_to_odc_conversion_patterns/asset_consuming_an_odc_application_server_action/) e
+  [Delete Rule entre apps](https://success.outsystems.com/documentation/11/outsystems_11_to_odc_conversion/o11_to_odc_conversion_patterns/unsupported_delete_rule_to_an_entity_from_another_app/)),
+  [ODC for O11 developers](https://success.outsystems.com/documentation/outsystems_developer_cloud/odc_for_o11_developers/),
+  [Best practices for asset portfolios in ODC](https://success.outsystems.com/documentation/outsystems_developer_cloud/managing_outsystems_platform_and_apps/asset_portfolios/best_practices_for_asset_portfolios_in_odc/),
+  [Building a well-architected app (ODC)](https://success.outsystems.com/documentation/outsystems_developer_cloud/app_architecture/building_a_well_architected_app/),
+  [About event-driven architecture (ODC)](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/about_event_driven_architecture/),
+  [Relationships between entities (ODC)](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/data_management/data_modeling/relationships_between_entities/) e
+  [Best practices for data management (ODC)](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/data_management/best_practices_for_data_management/).
 
 A referência do Architecture Canvas é do O11. Esta biblioteca não presume a
 mesma organização nem os mesmos mecanismos no ODC. Cite a documentação do ODC
