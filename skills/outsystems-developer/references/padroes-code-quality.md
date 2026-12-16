@@ -49,7 +49,8 @@ painel do Code Quality depois do publish.
    - **Preexistente em elemento tocado:** alinhar com o responsável se corrige
      agora ou registra exceção;
    - **Preexistente em elemento não tocado:** informar à parte como melhoria
-     futura, sem misturar no escopo atual.
+     futura, sem misturar no escopo atual. Exceção: actions não públicas e
+     referências sem uso podem ser removidas em todo o módulo.
 5. **Conferência pós-publicação:** oriente o desenvolvedor a conferir no painel
    do Code Quality que a análise cobre o módulo, o ambiente e a versão
    publicada. Para padrões marcados com `(probes 4.0+)`, a ausência de alerta só

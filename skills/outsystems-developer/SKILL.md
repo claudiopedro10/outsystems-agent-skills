@@ -479,11 +479,11 @@ ODC, use a documentação correspondente do ODC.
   - divida fluxos longos em sub-actions coesas (referência prática: acima de 20
     nós de lógica em Server/Service Action ou 15 em Client/Screen Action,
     preservando a fronteira de transação);
-  - nos elementos criados ou alterados na tarefa, remova código desabilitado,
-    comentários marcados como `Is Reminder = Yes`, condições fixas
-    inalcançáveis, duplicação, variáveis/parâmetros sem uso e ações/referências
-    sem uso (conferindo com `getReferrers`). O que for preexistente em elemento
-    não tocado, só informe. Nunca remova elemento Public sem confirmação do
+  - remova código desabilitado, comentários marcados como `Is Reminder = Yes`,
+    condições fixas inalcançáveis, duplicação, variáveis/parâmetros sem uso e
+    ações/referências sem uso (conferindo com `getReferrers`). Actions e
+    referências sem uso podem ser removidas em todo o módulo, sem se limitar ao
+    escopo da tarefa. Nunca remova elemento Public sem confirmação do
     desenvolvedor: `getReferrers` cobre só o módulo aberto e não vê os
     consumidores em outros módulos.
 - **Arquitetura:**
