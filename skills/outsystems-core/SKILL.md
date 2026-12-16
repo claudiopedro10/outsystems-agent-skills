@@ -203,8 +203,10 @@ esgotado:
    sem resposta, leia de novo o elemento (as leituras da sessão mostram as suas
    aplicações) antes de reaplicar, para não duplicar. Depois de um `omlMerge`
    sem resposta, pergunte se a janela Compare-and-Merge apareceu ou se a
-   mudança já está no módulo antes de repetir. Nunca descarte (`endOmlEditSession`,
-   `omlReset`) sem a pessoa pedir.
+   mudança já está no módulo antes de repetir. O Claude Code encerra uma chamada
+   que fica 300 s sem resposta: uma revisão mais longa no Compare-and-Merge perde
+   a resposta, mas o merge entra se a pessoa aceitar, então pergunte se ela
+   aceitou. Nunca descarte (`endOmlEditSession`, `omlReset`) sem a pessoa pedir.
 3. **Uma nova tentativa.** Quando a pessoa confirmar que o Service Studio está
    livre, repita a mesma chamada **uma vez**. Se estourar de novo, não insista:
    informe o que ficou pendente e, numa análise, peça o trecho necessário (SQL,

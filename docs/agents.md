@@ -136,7 +136,9 @@ MCP do Service Studio (funciona a partir da 11.55.91):
    (startOmlEditSession, applyModelApiCode, omlMerge, endOmlEditSession), ela
    pode ter sido concluída: na retomada, se startOmlEditSession responder que
    a sessão já está aberta, continue nela; releia antes de reaplicar; nunca
-   descarte sem eu pedir. Depois que eu confirmar, repita uma vez só.
+   descarte sem eu pedir. Se um omlMerge ficou sem resposta (no Claude Code,
+   uma revisão com mais de 300 s), pergunte se eu aceitei o merge antes de
+   repetir. Depois que eu confirmar, repita uma vez só.
 9. Skill oficial ausente (servicestudio-mcp-oml): instale sozinho, clonando
    https://github.com/OutSystems/outsystems11-mcp numa pasta fora do projeto e
    copiando a pasta servicestudio-mcp-oml para a pasta de skills. Nunca use

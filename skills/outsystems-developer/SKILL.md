@@ -192,8 +192,10 @@ esgotado:
    sem resposta, leia de novo o elemento (as leituras da sessão mostram as suas
    aplicações) antes de reaplicar, para não duplicar. Depois de um `omlMerge`
    sem resposta, pergunte se a janela Compare-and-Merge apareceu ou se a
-   mudança já está no módulo antes de repetir. Nunca descarte (`endOmlEditSession`,
-   `omlReset`) sem a pessoa pedir.
+   mudança já está no módulo antes de repetir. O Claude Code encerra uma chamada
+   que fica 300 s sem resposta: uma revisão mais longa no Compare-and-Merge perde
+   a resposta, mas o merge entra se a pessoa aceitar, então pergunte se ela
+   aceitou. Nunca descarte (`endOmlEditSession`, `omlReset`) sem a pessoa pedir.
 3. **Uma nova tentativa.** Quando a pessoa confirmar que o Service Studio está
    livre, repita a mesma chamada **uma vez**. Se estourar de novo, não insista:
    informe o que ficou pendente e, numa análise, peça o trecho necessário (SQL,
@@ -250,9 +252,12 @@ pronto**: não faça `omlMerge` com ele assim. Esta seção vale mesmo que a ski
 oficial diga outra coisa. O código pronto está em
 [references/layout-de-fluxo.md](references/layout-de-fluxo.md).
 
-**Nunca deixe um nó sem posição.** Um nó criado sem posição fica na posição
-padrão, **em cima do Start**. O "Action Flow auto arrange" que o Service Studio
-registra no log não posiciona nós ligados pela Model API.
+**Nunca deixe um nó sem posição.** Um nó criado sem posição cai numa posição
+padrão fixa, e não perto do nó que ele segue: pode ficar **em cima do Start** ou
+de outros nós. O "Action Flow auto arrange" do Service Studio não organiza o
+fluxo: nas versões atuais ele roda antes de salvar e só desfaz colisões
+(empilha em coluna, fora da ordem do fluxo e sem abrir os ramos); nas anteriores,
+nada dele ficava salvo. A passada e a conferência continuam obrigatórias.
 
 **Action criada nesta tarefa.** Crie todos os nós primeiro, inclusive os
 exception handlers e a cadeia deles (Assign, End próprio), e os comentários
@@ -274,7 +279,10 @@ medidos na referência:
 passada completa sem pedido.
 - Para inserir entre dois nós, desloque uma linha para baixo os nós da linha de
   inserção para baixo e use a vaga (receita oficial "Inserting into an existing
-  flow").
+  flow"). Abra a vaga e posicione o nó no mesmo `applyModelApiCode` que o cria:
+  um nó novo salvo em cima ou colado em outro faz o auto arrange empurrar os nós
+  do desenvolvedor para baixo, e eles aparecem como alterados no
+  Compare-and-Merge.
 - Para criar um exception handler, use o trecho 2 da referência. **Primeiro
   posicione o handler** na linha do Start, duas colunas (2 × 1828) à direita do
   nó mais à direita. Só depois crie a cadeia com `ConnectedBelow` a partir dele,
