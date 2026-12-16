@@ -228,6 +228,7 @@ ferramentas MCP e a Model API, principalmente ao escrever no modelo.
   Confira as mudanças no Compare and Merge do Service Studio antes de aceitar:
   a escrita pelo MCP ainda é Beta.
 - Pergunta só o que muda o resultado.
+- Evita padrões do Code Quality (AI Mentor) desde o desenho e não usa valores fixos (números mágicos) sem origem: prefere Site Property, Static Entity ou parâmetro e pergunta antes.
 - Não publica sem você pedir.
 
 ## Sem MCP
