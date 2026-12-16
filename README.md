@@ -211,6 +211,7 @@ um especialista. Você também pode pedir um diretamente.
 | Dependências e ciclos entre módulos | [Arquitetura](skills/outsystems-architecture/SKILL.md) |
 | Investigação aprofundada com logs e várias hipóteses | [Investigação aprofundada](skills/outsystems-troubleshooting/SKILL.md) |
 | Autenticação, autorização e dados sensíveis | [Segurança](skills/outsystems-security/SKILL.md) |
+| Escrita e revisão de Advanced SQL e Aggregates: estrutura, desempenho e segurança | [SQL e DBA](skills/outsystems-sql-dba/SKILL.md) |
 
 A skill oficial da OutSystems, `servicestudio-mcp-oml`, é instalada junto pelo
 prompt. Ela não escolhe o fluxo: serve de referência para o agente usar as
@@ -287,7 +288,7 @@ Para manter o repositório:
 
 ## Status do projeto
 
-Uma skill de entrada e sete especialistas que podem ser instalados
+Uma skill de entrada e oito especialistas que podem ser instalados
 separadamente, usados junto com a skill oficial da OutSystems, com testes
 automáticos de estrutura. Os testes cobrem metadados,
 links e empacotamento; eles não provam as decisões do modelo nem o

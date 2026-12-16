@@ -496,6 +496,7 @@ estiver instalada, consulte-a mantendo a mesma tarefa, restrições e evidência
 | Uma chamada externa falha ou se repete | Verificar o contrato do adaptador, erros e efeitos de retry | `outsystems-foundation` |
 | A mudança cruza módulos, cria um ciclo ou move módulo/entidade com dados | Rastrear referências reais e, se houver entidades, seguir o roteiro de mover sem perder dados | `outsystems-architecture` |
 | Envolve acesso ou dados sensíveis | Verificar permissões no servidor e o que cada chamador pode ver | `outsystems-security` |
+| Cria ou altera Advanced SQL, ou uma consulta ficou lenta | Revisar estrutura, parâmetros, valores fixos e uso de índice antes do merge | `outsystems-sql-dba` |
 | O sintoma continua com várias causas plausíveis | Comparar hipóteses com um trace ou uma leitura que as diferencie | `outsystems-troubleshooting` |
 
 ## Trabalhar com evidências
