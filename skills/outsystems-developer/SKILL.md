@@ -394,6 +394,106 @@ da skill e me mostre a conferência (sobreposições, setas subindo e handler na
 faixa principal) antes e depois do merge.
 ```
 
+## Qualidade de código (Code Quality) e valores fixos
+
+Estas regras valem ao desenhar, criar, refatorar ou revisar lógica, consultas,
+telas, timers e propriedades. Elas complementam o layout dos fluxos e os
+comentários.
+
+### Regra do valor fixo (número mágico)
+
+Todo valor literal numérico ou texto comparado em expressão (condição, filtro
+de Aggregate, `Assign`, argumento, `Max. Records`, `AddMinutes`/`AddDays`,
+`Substr`, timeout ou limite), **exceto `0` e `1`**, precisa ter origem clara na
+especificação ou decisão explícita do responsável. Sem essa origem, é um
+**achado**.
+
+- **Prefira origem nomeada:** `Site Property`, `Static Entity`, parâmetro com
+  nome claro ou função de biblioteca. Um comentário explicando o número **não**
+  substitui a origem.
+- **Constante, deslocamento (offset) ou limite sem decisão:** **pare e pergunte**
+  ao responsável antes de usar o valor, mostrando as opções e a recomendação.
+  Enquanto não houver resposta, não grave o valor no código e registre a
+  pendência na entrega.
+- **Pedido explícito não recebe margem por conta própria:** se o responsável
+  pediu para usar uma função ou propriedade específica (por exemplo, um limite
+  de tempo retornado por uma biblioteca), não adicione deslocamento, margem ou
+  arredondamento (como `+ 2` minutos) sem nova autorização explícita: explique
+  o risco e pergunte antes.
+- **Em revisões**, liste os valores fixos encontrados (elemento, nó ou
+  expressão, valor e origem ou pendência), cobrindo também textos fixos
+  comparados em condição/filtro, limites em propriedades do modelo (como
+  timeout de timer, `Length` e agenda) e literais em `Advanced SQL` e filtros
+  de `Aggregate`.
+
+### Padrões do Code Quality (AI Mentor, O11)
+
+Os padrões oficiais do Code Quality (antigo AI Mentor Studio) são **critério de
+desenho e aceite**, não apenas conferência tardia. O inventário completo dos 68
+padrões oficiais do O11, com como verificar cada um pelo MCP ou após publicar,
+está em [padrões do Code Quality (O11)](references/padroes-code-quality.md). No
+ODC, use a documentação correspondente do ODC.
+
+- **Não troque um risco por um padrão oficial:** uma alternativa que foge de um
+  risco caindo em um padrão oficial (por exemplo, encadear dois Aggregates
+  dependentes para evitar um `OR` num join) não é aceita automaticamente como
+  "mal menor". Liste as alternativas — incluindo a recomendação oficial do
+  padrão —, diga qual padrão cada uma dispara e escolha uma que não dispare
+  nenhum. Se nenhuma atender, peça decisão explícita do responsável com escopo
+  (módulo, elemento, achado, justificativa e quando reavaliar) antes de editar.
+- **Desempenho:**
+  - defina `Max. Records` em `Aggregate` (evite *Unlimited records in
+    Aggregate*; quando a regra exigir retornar tudo sem limite artificial,
+    confirme com o responsável e documente na `Description`);
+  - não coloque `Aggregate`, `Advanced SQL` ou Entity Action dentro de
+    `For Each` (busque antes do laço, use join ou grave em lote; confira
+    também sub-actions chamadas dentro do laço);
+  - evite sequência de Aggregates conectados (*Sequence of connected
+    Aggregates*): monte a tabela de dependência de dados entre as consultas da
+    action (seguindo `Assign`, variável local, sub-action e ramos `If`/`Switch`)
+    e, ao propor consolidar consultas, entregue a prova de equivalência
+    (cardinalidade em joins 1:N, nulos/`LEFT JOIN`, filtros efetivos e
+    ordenação) mais os cenários funcionais de borda;
+  - teste lista vazia com `List.Empty`, nunca com `List.Count`;
+  - nunca altere `Site Property` em tempo de execução (*Site property update*):
+    confira todo `Assign` com destino `Site.*` e use entidade para estado
+    mutável;
+  - em timers longos, use timeout lógico, commit parcial (checkpoint) e `Wake`;
+  - em telas Reactive/Mobile, evite chamadas ao servidor em `On Initialize`,
+    `On Ready`, `On Render` e `On After Fetch`, concentre chamadas numa única
+    Server Action ou Data Action por Client/Screen Action e evite CSS/JS inline.
+- **Segurança:**
+  - mantenha `Expand Inline = No` em `Advanced SQL` (só use inline com
+    `EncodeSql`/`BuildSafe_InClauseIntegerList` e justificativa);
+  - obtenha `GetUserId()` sempre no servidor, nunca recebido do cliente nem em
+    parâmetro de Block;
+  - evite roles `Anonymous` e `Registered` em telas que exigem autorização
+    específica e revalide no servidor todo dado vindo do cliente;
+  - torne invisível (`Visible = False`) um botão que o usuário não pode usar,
+    em vez de apenas desabilitá-lo;
+  - marque `Is Secret = Yes` em toda `Site Property` com valor sensível.
+- **Manutenção:**
+  - preencha `Description` em elementos públicos e seus parâmetros, e indique
+    `[commit transaction]` ou `[abort transaction]` na `Description` de action
+    pública que controla transação;
+  - divida fluxos longos em sub-actions coesas (referência prática: acima de 20
+    nós de lógica em Server/Service Action ou 15 em Client/Screen Action,
+    preservando a fronteira de transação);
+  - remova código desabilitado, comentários marcados como `Is Reminder = Yes`,
+    condições fixas inalcançáveis, duplicação, variáveis/parâmetros sem uso e
+    ações/referências sem uso (conferindo com `getReferrers`).
+- **Arquitetura:**
+  - classifique módulos na camada certa no Discovery, evite ciclos, não deixe
+    `Foundation` consumir `Core`, não coloque telas de usuário final em módulos
+    `Core`/`Foundation` e exponha entidades públicas como `Expose Read-Only = Yes`.
+- **Limites do MCP e conferência pós-publicação:** o MCP lê o modelo aberto,
+  não o resultado do Code Quality (que analisa o código publicado). Separe
+  sempre o que foi **verificado no modelo** do que depende do painel do Code
+  Quality após publicar (como módulos monolíticos, duplicação ou ViewState),
+  mantendo esses itens como **pendentes** até o desenvolvedor conferir o painel
+  (módulo, ambiente, versão publicada e versão das probes, especialmente para
+  padrões `probes 4.0+`). Nunca informe um item não verificado como aprovado.
+
 ## Prints em pedidos do dia a dia
 
 Trate um print como evidência da tarefa atual. Aceite uma imagem colada e uma
@@ -465,7 +565,9 @@ desenvolvedor. Sem suporte a delegação, faça a mesma investigação diretamen
    intencional.
 
 Para organizar só o layout de um fluxo, siga
-[Reorganizar um fluxo bagunçado](#reorganizar-um-fluxo-bagunçado).
+[Reorganizar um fluxo bagunçado](#reorganizar-um-fluxo-bagunçado). Para evitar
+introduzir padrões do Code Quality ou valores fixos sem origem na refatoração,
+aplique [Qualidade de código (Code Quality) e valores fixos](#qualidade-de-código-code-quality-e-valores-fixos).
 
 ## Implementar
 
@@ -480,7 +582,8 @@ Para organizar só o layout de um fluxo, siga
    sucesso e um caso relevante de negação, limite ou falha. Use Dado/Quando/Então
    e a ferramenta de testes do projeto quando isso deixar a regra observável mais
    clara. Informe quais critérios passaram, falharam ou ainda precisam ser
-   executados.
+   executados. Aplique [Qualidade de código (Code Quality) e valores fixos](#qualidade-de-código-code-quality-e-valores-fixos)
+   já no desenho e antes do merge.
 
 ## Acionar especialistas durante a tarefa
 
