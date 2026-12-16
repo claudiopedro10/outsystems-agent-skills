@@ -331,8 +331,9 @@ abaixo e registre cada item como atendido, achado ou não verificado.
    "Inefficient query count").
 8. `DISTINCT` só quando a duplicata é esperada e explicada; prefira corrigir
    o join.
-9. Max. Records vem do requisito: lista em tela usa o limite de exibição;
-   carga completa sem limite no requisito fica sem limite artificial.
+9. Defina Max. Records a partir do requisito: lista em tela usa o limite de
+   exibição. Quando a regra exigir retornar tudo sem limite artificial,
+   confirme com o responsável e documente na `Description`.
 10. Sem `WITH (NOLOCK)` sem decisão registrada (leitura suja).
 
 ### 4. Segurança
