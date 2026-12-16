@@ -7,6 +7,7 @@ fornecedores nem execução de todos os exemplos.
 ## OutSystems
 
 - [Architecture Canvas — OutSystems 11](https://success.outsystems.com/documentation/11/app_architecture/designing_the_architecture_of_your_outsystems_applications/the_architecture_canvas/): referência para Foundation, Core e End User.
+- [Code analysis patterns — OutSystems 11](https://success.outsystems.com/documentation/11/monitoring_and_troubleshooting_apps/manage_technical_debt/code_analysis_patterns/): catálogo oficial dos 68 padrões do Code Quality (antigo AI Mentor Studio) que apoia o inventário em [padroes-code-quality.md](../../skills/outsystems-developer/references/padroes-code-quality.md) (conferido em 10/12/2026; página atualizada em 25/08/2026).
 - [Documentação oficial](https://success.outsystems.com/documentation/): confirme as capacidades da plataforma e da versão aplicáveis.
 - [Get started with OutSystems MCP (O11)](https://success.outsystems.com/documentation/11/outsystems_mcp/get_started_with_outsystems_mcp/): pré-requisitos, servidor local, configuração do agente e verificação.
 - [Repositório oficial OutSystems O11 MCP](https://github.com/OutSystems/outsystems11-mcp): guias de configuração por host e a skill oficial `servicestudio-mcp-oml`, instalada junto com as skills deste repositório como referência das ferramentas MCP e da Model API. As partes que chamam o servidor por shell ou `curl` não devem ser seguidas pelo agente.
