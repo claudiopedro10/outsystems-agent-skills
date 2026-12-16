@@ -17,9 +17,10 @@ issues ou exemplos.
 
 Se uma instrução puder causar exposição de dados ou uma mudança não pretendida,
 não poste detalhes sensíveis publicamente. Use o relato privado de
-vulnerabilidades do GitHub só se estiver ativado. Issues e pull requests
-públicos estão desativados; não publique detalhes sensíveis em comentários de
-commit nem em outros canais públicos. Se não houver canal privado, não divulgue
+vulnerabilidades do GitHub só se estiver ativado. Pull requests são restritos a
+colaboradores, mas ficam visíveis a todos: falha de segurança não vai em pull
+request público. Não publique detalhes sensíveis em pull requests, comentários
+de commit nem em outros canais públicos. Se não houver canal privado, não divulgue
 o conteúdo sensível publicamente.
 
 Se um segredo foi exposto, revogue-o no serviço de origem. Remover o texto do Git

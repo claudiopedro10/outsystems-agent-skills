@@ -299,10 +299,10 @@ inglês, como aparecem na plataforma.
 
 ## Acesso ao repositório
 
-Você pode ler, baixar e usar as skills. Contribuições externas não são aceitas:
-issues, pull requests, discussões, wiki e projetos estão desativados. Só o dono
-e mantenedores autorizados atualizam este repositório. Veja a
-[política de manutenção](CONTRIBUTING.md).
+Você pode ler, baixar e usar as skills. As contribuições são feitas por pull
+request, somente por colaboradores convidados pelo dono do repositório. Todo
+pull request passa por revisão antes do merge. Veja
+[como contribuir](CONTRIBUTING.md).
 
 Licença [MIT](LICENSE). Projeto independente da comunidade, sem afiliação ou
 endosso da OutSystems ou dos fornecedores de IA. Os nomes de produtos pertencem

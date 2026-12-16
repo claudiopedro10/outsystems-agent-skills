@@ -2,13 +2,19 @@
 
 Este repositório é público para que as pessoas leiam, baixem e usem as skills.
 
-Contribuições externas não são aceitas. Issues, pull requests, discussões, wiki
-e projetos estão desativados. Só o dono e mantenedores autorizados podem
-atualizar o repositório original ou publicar mudanças oficiais.
-
-Ser público não dá acesso de escrita a este repositório. O GitHub pode permitir
-que visitantes criem forks ou cópias locais independentes; isso não dá
+As contribuições são feitas por pull request, somente por colaboradores
+convidados pelo dono do repositório. Ser público não dá acesso de escrita: o
+GitHub pode permitir forks ou cópias locais independentes, mas isso não dá
 permissão para alterar o repositório original.
+
+## Como contribuir
+
+1. Crie uma branch a partir da `main` atualizada. Não faça push direto na `main`.
+2. Faça uma mudança focada, um assunto por pull request.
+3. Rode `python3 -m unittest discover -s tests` e confira que os testes passam.
+4. Abra o pull request explicando o que mudou, por quê e como você verificou.
+5. Aguarde a revisão. Mudanças em configuração de MCP, no prompt de instalação,
+   em regras de segurança, nos testes ou em `.github/` são decididas pelo dono.
 
 ## Orientações para mantenedores
 
