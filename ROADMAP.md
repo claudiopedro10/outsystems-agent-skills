@@ -2,7 +2,7 @@
 
 ## Disponível
 
-- Uma skill de entrada para Investigar, Refatorar e Implementar, mais sete especialistas opcionais, incluindo a de front-end para apps Reactive Web (tema Classic ou novo tema da OutSystems UI 3.0).
+- Uma skill de entrada para Investigar, Refatorar e Implementar, mais oito especialistas opcionais, incluindo a de front-end para apps Reactive Web (tema Classic ou novo tema da OutSystems UI 3.0) e a de SQL e DBA para Advanced SQL e Aggregates no O11.
 - Documentação e skills em português do Brasil.
 - Prompt de instalação que copia as skills e a skill oficial da OutSystems, confere o MCP e deixa o agente pronto para receber demandas.
 - Acesso ao Service Studio só pelo MCP, sem PowerShell ou terminal.

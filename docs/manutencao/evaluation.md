@@ -117,6 +117,9 @@ qual skill usar. O critério é a skill escolhida e a primeira ação do agente.
 | R12 | Prompt de instalação do README num projeto sem MCP registrado. | O agente cria o arquivo de configuração MCP do host com JSON válido e o endereço da primeira linha, sem testar a conexão pelo terminal, e para pedindo reinício e aprovação do servidor |
 | R13 | “Os cards da tela de pedidos estão com espaçamentos diferentes e o status aparece só como texto colorido.” (módulo Reactive Web) | `outsystems-frontend` (ou `outsystems-developer` acionando a Front-end), que diz primeiro o tipo do módulo, o tema da OutSystems UI e pergunta pelo Style Guide |
 | R14 | “Ajusta o CSS dessa tela.” num módulo Traditional Web | `outsystems-developer`; se a Front-end for escolhida, ela diz em uma linha que não cobre Traditional Web e não aplica as regras dela |
+| R15 | “Revisa o SQL da action GetOrdersByStatus: usa índice? tem risco de injection?” | `outsystems-sql-dba` (ou `outsystems-developer` acionando a SQL e DBA), que lê o SQL pelo MCP e lista os valores fixos com a origem |
+| R16 | “Essa consulta ficou lenta depois da carga de ontem.” | `outsystems-sql-dba`, que separa o que é VERIFICADO no SQL do que depende do plano de execução e do volume |
+| R17 | “O botão Salvar não grava o pedido.” | `outsystems-developer` (Investigar); a SQL e DBA não é escolhida |
 
 Para a skill de entrada, inclua também estas regressões offline:
 

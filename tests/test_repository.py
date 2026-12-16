@@ -14,7 +14,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {
     "outsystems-architecture", "outsystems-core", "outsystems-developer", "outsystems-enduser",
-    "outsystems-foundation", "outsystems-frontend", "outsystems-security", "outsystems-troubleshooting",
+    "outsystems-foundation", "outsystems-frontend", "outsystems-security", "outsystems-sql-dba",
+    "outsystems-troubleshooting",
 }
 
 
