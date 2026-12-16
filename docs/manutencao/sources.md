@@ -20,8 +20,8 @@ fornecedores nem execução de todos os exemplos.
   Pastas das skills, arquivo lido em toda conversa e configuração MCP de cada um.
   Os arquivos de configuração deste repositório (`.mcp.json`, `.vscode/mcp.json`,
   `.cursor/mcp.json`, `.kiro/settings/mcp.json` e `mcp/`) são cópias dos oficiais,
-  conferidas no commit [`7b4936f`](https://github.com/OutSystems/outsystems11-mcp/tree/7b4936f)
-  em 6 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
+  conferidas no commit [`bb222f8`](https://github.com/OutSystems/outsystems11-mcp/tree/bb222f8)
+  em 16 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
 - [Contratos MCP do Service Studio](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md):
   ferramentas de cada versão a partir da 11.55.91.
 - [OutSystems UI (repositório oficial)](https://github.com/OutSystems/outsystems-ui), licença BSD-3:
@@ -31,7 +31,7 @@ fornecedores nem execução de todos os exemplos.
   Conferidos no commit `e9ac4b5` em 10/12/2026. A skill `frontend-design` desse repositório
   é uma cópia da skill genérica da Anthropic e não foi usada: as orientações dela (fontes e
   layouts fora do padrão) conflitam com o tema da OutSystems UI.
-- Referências de UI da skill oficial O11 MCP (licença MIT, commit `7b4936f`):
+- Referências de UI da skill oficial O11 MCP (licença MIT, commit `bb222f8`):
   [osui-verified-blocks.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/osui-verified-blocks.md)
   e [styleguide-ui-patterns.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/styleguide-ui-patterns.md),
   além das regras de edição do Style Sheet do tema no `SKILL.md` oficial.
@@ -79,5 +79,8 @@ orientar `getReferrers`, `getDataExposure` e `getObjectByCompoundKey` (leitura d
 aberto, builds mínimos e limites de cada uma). Em 6/12/2026, com o commit
 [`7b4936f`](https://github.com/OutSystems/outsystems11-mcp/tree/7b4936f), as skills passaram a
 cobrir o contrato MCP 3 (propriedades de site secretas) e a leitura de quem alterou um elemento
-pelo `runQuery`. Veja as auditorias de
+pelo `runQuery`. Em 16/12/2026, com o commit
+[`bb222f8`](https://github.com/OutSystems/outsystems11-mcp/tree/bb222f8), as skills passaram a
+descrever o auto arrange que roda antes de salvar e o limite de 300 s do Claude Code durante
+uma revisão no Compare-and-Merge. Veja as auditorias de
 [6/11](audits/2026-11-06.md) e [24/11](audits/2026-11-24.md).
