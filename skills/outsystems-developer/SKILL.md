@@ -479,9 +479,13 @@ ODC, use a documentação correspondente do ODC.
   - divida fluxos longos em sub-actions coesas (referência prática: acima de 20
     nós de lógica em Server/Service Action ou 15 em Client/Screen Action,
     preservando a fronteira de transação);
-  - remova código desabilitado, comentários marcados como `Is Reminder = Yes`,
-    condições fixas inalcançáveis, duplicação, variáveis/parâmetros sem uso e
-    ações/referências sem uso (conferindo com `getReferrers`).
+  - nos elementos criados ou alterados na tarefa, remova código desabilitado,
+    comentários marcados como `Is Reminder = Yes`, condições fixas
+    inalcançáveis, duplicação, variáveis/parâmetros sem uso e ações/referências
+    sem uso (conferindo com `getReferrers`). O que for preexistente em elemento
+    não tocado, só informe. Nunca remova elemento Public sem confirmação do
+    desenvolvedor: `getReferrers` cobre só o módulo aberto e não vê os
+    consumidores em outros módulos.
 - **Arquitetura:**
   - classifique módulos na camada certa no Discovery, evite ciclos, não deixe
     `Foundation` consumir `Core`, não coloque telas de usuário final em módulos
