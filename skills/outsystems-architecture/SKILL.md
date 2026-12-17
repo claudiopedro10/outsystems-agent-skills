@@ -312,6 +312,18 @@ conhecidos. Responda no idioma do desenvolvedor (padrão: português do Brasil).
 Proponha ações dentro do escopo do pedido. Esta skill não concede acesso nem
 autoriza edições ou publicações fora do pedido.
 
+## Entregável opcional: diagrama de arquitetura (draw.io)
+
+Não é obrigatório. Produza um arquivo `.drawio` **somente quando a pessoa pedir**
+um desenho de arquitetura.
+
+Quando produzir, siga o [padrão de diagrama draw.io](references/diagrama-drawio.md)
+e adapte diretamente o [modelo XML draw.io](references/modelo-arquitetura.drawio)
+(sem script externo e sem alterar cores, fontes ou medidas por conta própria).
+Coloque no diagrama apenas fatos **VERIFICADO** (marque elementos novos como
+`(proposto)`), sem dados pessoais nem credenciais, e recomende a conferência
+visual no draw.io antes de exportar PNG/SVG.
+
 ## Exemplo de pedido
 
 No O11, confirme primeiro a conexão MCP com o Service Studio e o módulo-alvo
