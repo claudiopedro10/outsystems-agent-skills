@@ -1,6 +1,6 @@
 # Fontes e manutenção
 
-Data de revisão da documentação: **6 de novembro de 2026**. Estes links apoiam
+Data de revisão da documentação: **17 de dezembro de 2026**. Estes links apoiam
 conceitos da plataforma e locais de configuração. Eles não implicam endosso dos
 fornecedores nem execução de todos os exemplos.
 
@@ -21,18 +21,18 @@ fornecedores nem execução de todos os exemplos.
   Pastas das skills, arquivo lido em toda conversa e configuração MCP de cada um.
   Os arquivos de configuração deste repositório (`.mcp.json`, `.vscode/mcp.json`,
   `.cursor/mcp.json`, `.kiro/settings/mcp.json` e `mcp/`) são cópias dos oficiais,
-  conferidas no commit [`bb222f8`](https://github.com/OutSystems/outsystems11-mcp/tree/bb222f8)
-  em 16 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
+  conferidas no commit [`599c9cb`](https://github.com/OutSystems/outsystems11-mcp/tree/599c9cb)
+  em 17 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
 - [Contratos MCP do Service Studio](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md):
   ferramentas de cada versão a partir da 11.55.91.
 - [OutSystems UI (repositório oficial)](https://github.com/OutSystems/outsystems-ui), licença BSD-3:
   o [guia de migração de CSS para o novo tema](https://github.com/OutSystems/outsystems-ui/blob/dev/THEME-MIGRATION-GUIDE.md)
   e o [catálogo para IA](https://github.com/OutSystems/outsystems-ui/tree/dev/docs-ai) apoiam a skill
   `outsystems-frontend` (tema Classic ou novo, variáveis, classes utilitárias e acessibilidade).
-  Conferidos no commit `e9ac4b5` em 10/12/2026. A skill `frontend-design` desse repositório
+  Conferidos no commit `f05281b` em 17/12/2026. A skill `frontend-design` desse repositório
   é uma cópia da skill genérica da Anthropic e não foi usada: as orientações dela (fontes e
   layouts fora do padrão) conflitam com o tema da OutSystems UI.
-- Referências de UI da skill oficial O11 MCP (licença MIT, commit `bb222f8`):
+- Referências de UI da skill oficial O11 MCP (licença MIT, commit `599c9cb`):
   [osui-verified-blocks.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/osui-verified-blocks.md)
   e [styleguide-ui-patterns.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/styleguide-ui-patterns.md),
   além das regras de edição do Style Sheet do tema no `SKILL.md` oficial.
@@ -83,5 +83,7 @@ cobrir o contrato MCP 3 (propriedades de site secretas) e a leitura de quem alte
 pelo `runQuery`. Em 16/12/2026, com o commit
 [`bb222f8`](https://github.com/OutSystems/outsystems11-mcp/tree/bb222f8), as skills passaram a
 descrever o auto arrange que roda antes de salvar e o limite de 300 s do Claude Code durante
-uma revisão no Compare-and-Merge. Veja as auditorias de
+uma revisão no Compare-and-Merge. Em 17/12/2026, com o commit
+[`599c9cb`](https://github.com/OutSystems/outsystems11-mcp/tree/599c9cb), as skills passaram a
+orientar o subconjunto de C# aceito pelo `applyModelApiCode` no contrato MCP 6. Veja as auditorias de
 [6/11](audits/2026-11-06.md) e [24/11](audits/2026-11-24.md).

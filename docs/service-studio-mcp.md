@@ -29,7 +29,10 @@ ferramentas mudam. A primeira linha das instruções do servidor diz
 | 1 (antigo) | 11.55.91 até antes do 11.55.98.65437 | `listApps` | Não busca nem abre módulos: você abre no Service Studio. |
 | 1 (posterior) | 11.55.98.65437 até antes do 11.55.99.65452 | `listOpenModules` e `searchApps`, sem `openModule` | Busca, mas não abre módulos: você abre no Service Studio. |
 | 2 | 11.55.99 ou mais recente | `listOpenModules`, `searchApps`, `openModule` e `closeModule` | Abre e fecha módulos; escritas dentro de uma sessão de edição (`startOmlEditSession` / `endOmlEditSession`). |
-| 3 | A próxima versão do Service Studio (a versão será acrescentada quando for lançada) | As mesmas ferramentas do contrato 2 | Propriedades de site secretas: a leitura omite o valor padrão e o `omlMerge` nunca o aplica; o valor é definido no Service Center. No contrato 2 ou 1, a leitura devolve esse valor: nunca o repasse. |
+| 3 | Uma versão posterior à 11.55.99 (número não informado pela fonte oficial) | As mesmas ferramentas do contrato 2 | Propriedades de site secretas: a leitura omite o valor padrão e o `omlMerge` nunca o aplica; o valor é definido no Service Center. No contrato 2 ou 1, a leitura devolve esse valor: nunca o repasse. |
+| 4 | Uma versão posterior (número ainda não informado pela fonte oficial) | A lista ao vivo do servidor; contratos posteriores acrescentam ferramentas | Sem regra nova específica para as skills: o agente confere a lista de ferramentas antes de usar uma. |
+| 5 | 11.55.102 é a primeira que informa o contrato 5 | A lista ao vivo do servidor | Sem regra nova específica para as skills: o agente confere a lista de ferramentas antes de usar uma. |
+| 6 | Uma versão posterior (a fonte oficial ainda não informa o número) | A lista ao vivo do servidor | O `applyModelApiCode` rejeita, antes de compilar, C# fora de um subconjunto (`restrictionErrors:`): `foreach` é o único laço; sem `try`/`catch`, função local, lambda em variável ou `string.Format`. Código escrito assim roda também nas versões anteriores. |
 
 Três ferramentas de leitura dependem do build, dentro desses perfis:
 `getDataExposure` a partir do 11.55.94.65313, `getObjectByCompoundKey` a partir

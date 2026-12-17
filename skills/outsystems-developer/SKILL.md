@@ -52,10 +52,15 @@ anuncia. Detalhes: `reference/contracts.md` na skill oficial. Se o contrato do
 servidor for mais novo que o da skill oficial instalada, avise a pessoa e
 ofereça atualizar a skill oficial; não atualize sem ela concordar. Quando a
 descrição ao vivo de uma ferramenta divergir de uma skill, siga a descrição.
-O contrato 3 (a próxima versão do Service Studio) muda só as propriedades de
-site secretas, tratadas abaixo; nos contratos 1 e 2 a leitura ainda devolve o
-valor padrão de uma propriedade secreta: nunca o leia em voz alta, imprima nem
-repasse.
+O contrato 3 muda as propriedades de site secretas, tratadas abaixo; nos
+contratos 1 e 2 a leitura ainda devolve o valor padrão de uma propriedade
+secreta: nunca o leia em voz alta, imprima nem repasse. O contrato 6 passa a
+rejeitar, antes de compilar, C# fora de um subconjunto no `applyModelApiCode`
+(`Script validation failed` com `restrictionErrors:`; não é falha de conexão).
+Em qualquer versão, escreva o código já assim: `foreach` como único laço (sem
+`for`, `while` ou `do`), sem `try`/`catch`, função local, lambda guardada em
+variável ou chamada estática como `string.Format` (use interpolação). A lista
+completa está no § 1.1 da skill oficial.
 
 **Aprovação no Service Studio.** Antes da primeira chamada que pede aprovação
 (como `createSessionToken`), avise a pessoa para aprovar o pedido na janela do
