@@ -230,6 +230,14 @@ class RepositoryTests(unittest.TestCase):
                 with self.subTest(skill=name, phrase=phrase):
                     self.assertIn(phrase, flat)
 
+    def test_skills_keep_csharp_subset_rule_from_official(self):
+        """Contrato 6: o applyModelApiCode rejeita C# fora do subconjunto."""
+        for name in sorted(SKILLS):
+            flat = re.sub(r'\s+', ' ', (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8'))
+            for phrase in ['contrato 6', 'restrictionErrors', '`foreach` como único laço']:
+                with self.subTest(skill=name, phrase=phrase):
+                    self.assertIn(phrase, flat)
+
     def test_skills_install_official_skill_from_the_right_place(self):
         """Skill oficial ausente: instalar só do repositório oficial, nunca de endereço inventado."""
         required = ['Se a skill oficial não estiver instalada', 'https://github.com/OutSystems/outsystems11-mcp',

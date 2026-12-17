@@ -90,7 +90,10 @@ https://github.com/OutSystems/outsystems11-mcp
    LastModifiedBy e LastModifiedDate (em Nodes, por fragmento), nunca o
    lastChangedBy do searchApps. Propriedade de site secreta (contrato 3): a
    leitura omite o valor padrão e o omlMerge nunca o aplica; diga que o valor
-   é definido no Service Center e nunca desmarque Is secret. O que o MCP não confirma
+   é definido no Service Center e nunca desmarque Is secret. No
+   applyModelApiCode, escreva C# simples: foreach como único laço, sem
+   try/catch, função local, lambda em variável ou string.Format (o contrato 6
+   rejeita o resto com restrictionErrors). O que o MCP não confirma
    (versão publicada no Service Center, comportamento em execução, módulo
    fechado) você me pergunta no início, numa única lista; sem resposta,
    continue o trabalho reversível que não depende disso, sem publicar, e

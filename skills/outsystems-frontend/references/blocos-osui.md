@@ -66,6 +66,17 @@ registros dessa entidade. Para a cor por linha, passe um `If(...)` no input.
 - **Catálogo com filtros:** `ColumnsSmallRight` com a `Gallery` de
   `CardSectioned` e a `Pagination` numa coluna, e `Search` e filtros na outra.
 
+## Lista do Dropdown atrás de um overlay
+
+A lista aberta do `Dropdown` é renderizada no `body`, com `z-index` inline 251,
+suficiente na escala de camadas do Classic. No tema novo os overlays ficam mais
+alto e podiam cobrir a lista; a OutSystems UI corrigiu isso na branch `dev`
+(16/12/2026), levando a lista à camada `--layer-global-instant-interaction`. Se o
+app define `zIndex` por `SetProviderConfigs`, o componente põe a classe
+`has--custom-z-index` e o valor do app é mantido. Ao investigar esse sintoma,
+confira a versão da OutSystems UI do app e se existe um `zIndex` customizado
+antes de escrever CSS.
+
 ## Estados na tela
 
 - Carregando: `If not GetX.IsDataFetched`.
@@ -89,4 +100,4 @@ Fontes: [osui-verified-blocks.md](https://github.com/OutSystems/outsystems11-mcp
 e [styleguide-ui-patterns.md](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/styleguide-ui-patterns.md)
 (repositório oficial outsystems11-mcp, licença MIT, commit `7b4936f`), e o
 [catálogo da OutSystems UI para IA](https://github.com/OutSystems/outsystems-ui/tree/dev/docs-ai)
-(licença BSD-3), conferidos em 10/12/2026.
+(licença BSD-3, commit `f05281b`), conferidos em 17/12/2026.

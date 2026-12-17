@@ -5,6 +5,16 @@ da skill. Rode cada trecho com `applyModelApiCode`, dentro da sessão de ediçã
 Os tipos vão escritos por extenso, como na skill oficial, porque o sandbox do
 MCP rejeita reflexão e imports fora da Model API.
 
+**Contrato MCP 6.** Os trechos 1, 3 e 4 usam funções locais e, em alguns casos,
+`for`, `while` ou `Enumerable.Range`, que o contrato 6 rejeita com
+`restrictionErrors:`. Se o servidor anuncia o contrato 6 ou mais novo, não os
+envie como estão: no trecho 1, parta do `examples/LayoutActionFlow.cs` atual da
+skill oficial (já reescrito para o subconjunto, sem os ajustes desta
+referência); nos trechos 3 e 4, reescreva com `foreach`, uma `List` como pilha e
+os helpers em linha, mantendo as mesmas conferências e regras de posição. O
+trecho 2 não usa essas construções. Até o contrato 5, os trechos rodam como
+estão.
+
 Em todos os trechos, **troque só a linha da action**. As formas aceitas são:
 
 ```csharp

@@ -119,7 +119,11 @@ MCP do Service Studio (funciona a partir da 11.55.91):
    depende disso, sem publicar, e entregue com as pendências marcadas. Não
    trave a tarefa inteira por algo que afeta só uma parte.
 6. Escritas: se o servidor não anunciar startOmlEditSession, siga a descrição
-   ao vivo das ferramentas de escrita e não invente o fluxo do contrato 2 ou 3.
+   ao vivo das ferramentas de escrita e não invente o fluxo do contrato 2 ou
+   mais novo. No applyModelApiCode, escreva C# simples: foreach como único
+   laço, sem for/while/do, try/catch, função local, lambda em variável ou
+   string.Format (use interpolação). O contrato 6 rejeita o resto com
+   restrictionErrors, que não é falha de conexão.
    Nunca publique sem eu pedir.
 7. Token: chame createSessionToken uma única vez, no início, e reaproveite o
    mesmo token depois de tempo esgotado ou reconexão; nunca peça outro na
