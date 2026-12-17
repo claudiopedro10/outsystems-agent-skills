@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile pages="1">
+  <diagram id="p1" name="Fluxo de execução (RunSampleBatch)">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" background="#F8FAFC" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Barra de título (1600 x 900, margem 20 px) -->
+        <mxCell id="p1-title" parent="1" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontFamily=Segoe UI;fontSize=15;align=left;spacingLeft=20;" value="&lt;b style=&quot;font-size:21px&quot;&gt;SampleApp    /    Fluxo de execução — RunSampleBatch&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#CBD5E1&quot;&gt;Um lote por execução  •  Validação e saída  •  Notificação ao concluir     |     Agendamento (exemplo fictício): seg–sex 00:30 ou Run Now&lt;/span&gt;" vertex="1">
+          <mxGeometry x="20" y="16" width="1560" height="70" as="geometry"/>
+        </mxCell>
+
+        <!-- Raia 0: orchestration (Timers, BPT, módulos TM / dono do fluxo) -->
+        <mxCell id="p1-l0" parent="1" style="swimlane;horizontal=1;startSize=34;fillColor=#EFF6FF;swimlaneFillColor=#FFFFFF;strokeColor=#93C5FD;fontColor=#1E40AF;strokeWidth=1.5;fontStyle=1;fontSize=15;fontFamily=Segoe UI;rounded=1;arcSize=6;align=left;spacingLeft=16;collapsible=0;" value="Sample_TM   —   Orquestração do lote" vertex="1">
+          <mxGeometry x="20" y="100" width="1560" height="184" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c0" parent="p1-l0" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;1. CheckRunAllowed&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Confere Site Property de habilitação do Timer&lt;br&gt;• Verifica se há lote recente em Running&lt;br&gt;• Registra aviso e encerra se desligado ou ocupado&lt;/div&gt;" vertex="1">
+          <mxGeometry x="20" y="50" width="278" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c0e" parent="p1-l0" source="p1-l0c0" target="p1-l0c1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c1" parent="p1-l0" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;2. OpenBatchRun&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Fecha lotes travados antes de abrir novo&lt;br&gt;• Grava BatchRun com status Running (commit)&lt;br&gt;• Para em Error se configuração estiver vazia&lt;/div&gt;" vertex="1">
+          <mxGeometry x="330" y="50" width="278" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c1e" parent="p1-l0" source="p1-l0c1" target="p1-l0c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c2" parent="p1-l0" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;3. ProcessAndNotify&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Executa as etapas de negócio em ordem&lt;br&gt;• Registra itens processados em Sample_CS&lt;br&gt;• Chama envio de resumo pelo serviço externo&lt;/div&gt;" vertex="1">
+          <mxGeometry x="641" y="50" width="278" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c2e" parent="p1-l0" source="p1-l0c2" target="p1-l0c3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c3" parent="p1-l0" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.8;fontColor=#14532D;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;4. CompleteBatchRun&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Atualiza BatchRun para Success&lt;br&gt;• Confirma vínculos e fila de notificação&lt;br&gt;• Despacho externo inicia após o commit&lt;/div&gt;" vertex="1">
+          <mxGeometry x="951" y="50" width="278" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l0c4" parent="p1-l0" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#7F1D1D;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;E1. HandleBatchError&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Reverte gravações da transação atual&lt;br&gt;• Aciona compensação para arquivos já salvos&lt;br&gt;• Grava BatchRun em Error (commit próprio)&lt;/div&gt;" vertex="1">
+          <mxGeometry x="1262" y="50" width="278" height="118" as="geometry"/>
+        </mxCell>
+
+        <!-- Raia 1: logic (módulos BL / regras de negócio Core) -->
+        <mxCell id="p1-l1" parent="1" style="swimlane;horizontal=1;startSize=34;fillColor=#F0FDF4;swimlaneFillColor=#FFFFFF;strokeColor=#6EE7B7;fontColor=#065F46;strokeWidth=1.5;fontStyle=1;fontSize=15;fontFamily=Segoe UI;rounded=1;arcSize=6;align=left;spacingLeft=16;collapsible=0;" value="Sample_BL   —   Regras de negócio e preparo" vertex="1">
+          <mxGeometry x="20" y="298" width="1560" height="184" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l1c0" parent="p1-l1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7AB;strokeWidth=1.8;fontColor=#14532D;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;B1. PreparePayload&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Lê registros elegíveis com filtros explícitos&lt;br&gt;• Descarta linhas incompletas com motivo no log&lt;br&gt;• Monta lista tipada para a etapa seguinte&lt;/div&gt;" vertex="1">
+          <mxGeometry x="20" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l1c0e" parent="p1-l1" source="p1-l1c0" target="p1-l1c1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l1c1" parent="p1-l1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7AB;strokeWidth=1.8;fontColor=#14532D;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;B2. BuildOutput&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Aplica regras de validação do domínio&lt;br&gt;• Gera saída estruturada conforme o contrato&lt;br&gt;• Mantém saída determinística para o mesmo lote&lt;/div&gt;" vertex="1">
+          <mxGeometry x="537" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l1c1e" parent="p1-l1" source="p1-l1c1" target="p1-l1c2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l1c2" parent="p1-l1" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6EE7AB;strokeWidth=1.8;fontColor=#14532D;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;B3. PersistSummary&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Grava resumo e contadores via Sample_CS&lt;br&gt;• Atualiza marco de itens já sincronizados&lt;br&gt;• Garante reprocessamento seguro após falha&lt;/div&gt;" vertex="1">
+          <mxGeometry x="1055" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+
+        <!-- Raia 2: data (módulos CS / entidades e Static Entities) -->
+        <mxCell id="p1-l2" parent="1" style="swimlane;horizontal=1;startSize=34;fillColor=#F5F3FF;swimlaneFillColor=#FFFFFF;strokeColor=#C4B5FD;fontColor=#5B21B6;strokeWidth=1.5;fontStyle=1;fontSize=15;fontFamily=Segoe UI;rounded=1;arcSize=6;align=left;spacingLeft=16;collapsible=0;" value="Sample_CS   —   Entidades e histórico do lote" vertex="1">
+          <mxGeometry x="20" y="496" width="1560" height="184" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l2c0" parent="p1-l2" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6A7E8;strokeWidth=1.8;fontColor=#373066;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;C1. BatchRun&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Um cabeçalho por execução, criado em Running&lt;br&gt;• Static Entity BatchStatus: Running, Success, Error&lt;br&gt;• Chave principal para rastrear tempos e falhas&lt;/div&gt;" vertex="1">
+          <mxGeometry x="20" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l2c1" parent="p1-l2" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6A7E8;strokeWidth=1.8;fontColor=#373066;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;C2. BatchRunItem&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Uma linha por item gerado dentro do lote&lt;br&gt;• Relaciona BatchRunId, tipo e identificador externo&lt;br&gt;• Guarda RowCount e marcador de carga inicial&lt;/div&gt;" vertex="1">
+          <mxGeometry x="537" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l2c2" parent="p1-l2" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B6A7E8;strokeWidth=1.8;fontColor=#373066;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;C3. SyncCheckpoint&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Registra último estado exportado por entidade&lt;br&gt;• Permite detectar inclusões, mudanças e remoções&lt;br&gt;• Participa do rollback se falhar antes do commit&lt;/div&gt;" vertex="1">
+          <mxGeometry x="1055" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+
+        <!-- Raia 3: service (Foundation, integrações, bibliotecas e e-mail) -->
+        <mxCell id="p1-l3" parent="1" style="swimlane;horizontal=1;startSize=34;fillColor=#F1F5F9;swimlaneFillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#334155;strokeWidth=1.5;fontStyle=1;fontSize=15;fontFamily=Segoe UI;rounded=1;arcSize=6;align=left;spacingLeft=16;collapsible=0;" value="Sample_IS   +   Sample_Email   —   Armazenamento e envio" vertex="1">
+          <mxGeometry x="20" y="694" width="1560" height="184" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l3c0" parent="p1-l3" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1.8;fontColor=#1E293B;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;D1. Storage_Save&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Grava arquivo em transação independente&lt;br&gt;• Usa BatchRunId como referência de origem&lt;br&gt;• Aceita conteúdo vazio quando RowCount for zero&lt;/div&gt;" vertex="1">
+          <mxGeometry x="20" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l3c1" parent="p1-l3" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1.8;fontColor=#1E293B;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;D2. Notification_Send&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Busca arquivos salvos pelos identificadores&lt;br&gt;• Enfileira envio só com anexos completos&lt;br&gt;• Entrega conferida à parte no Service Center&lt;/div&gt;" vertex="1">
+          <mxGeometry x="537" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="p1-l3c2" parent="p1-l3" style="rounded=1;arcSize=15;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.8;fontColor=#7F1D1D;align=left;spacingLeft=14;spacingRight=6;verticalAlign=middle;fontFamily=Segoe UI;fontSize=14;" value="&lt;b style=&quot;font-size:16px&quot;&gt;E2. Storage_Delete&lt;/b&gt;&lt;div style=&quot;line-height:1.75;margin-top:4px&quot;&gt;• Compensação acionada pelo ID já persistido&lt;br&gt;• Registra falha de limpeza e alerta o suporte&lt;br&gt;• Preserva lotes já concluídos em Success&lt;/div&gt;" vertex="1">
+          <mxGeometry x="1055" y="50" width="485" height="118" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
