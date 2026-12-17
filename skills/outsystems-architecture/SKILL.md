@@ -278,12 +278,24 @@ ser feitas.
 ## Procedimento
 
 1. Levante os módulos/aplicações reais, responsabilidades, elementos públicos e dependências observadas.
-2. No O11, use Foundation para capacidades técnicas, Core para conceitos e serviços de negócio e End User para jornadas e interfaces. Classifique pelo conteúdo, não por nomes ou sufixos.
-3. Rastreie consumidores e provedores. Procure ciclos e dependências de camadas inferiores para End User. Avalie dependências entre módulos da mesma camada pela responsabilidade e pelo acoplamento.
-4. Não imponha uma única cadeia de consumo para todo cenário. Avalie o contrato e o contexto antes de chamar uma dependência de inadequada.
+2. No O11, aplique as regras de camada **A1–A9** de [regras de camada e prontidão para ODC](references/camadas-e-odc.md): use Foundation para capacidades técnicas agnósticas de negócio, Core para conceitos e serviços de negócio e End User para jornadas e interfaces (e Orchestration acima de End User quando o modelo usar 4 camadas). Classifique pelo conteúdo real, não por nomes ou sufixos.
+3. Rastreie consumidores e provedores (entre módulos e entre aplicações). Procure ciclos, consumo de Core por Foundation, referências de camadas inferiores para End User, referências laterais entre módulos End User, telas em módulos Core/Foundation e entidades públicas sem `Expose Read-Only = Yes`. Avalie dependências laterais em Core/Foundation pela responsabilidade e pelo acoplamento.
+4. Não imponha uma única cadeia de consumo para todo cenário. Entre domínios distintos, prefira acoplamento fraco (entidades públicas somente leitura e `Service Actions`, lembrando que `Service Action` executa em transação própria). Avalie o contrato e o contexto antes de chamar uma dependência de inadequada.
 5. Proponha a menor mudança coerente e avalie consumidores, contratos e dados. Use migração incremental quando for preciso manter a compatibilidade.
    Antes de propor tirar um módulo de uma aplicação ou mover entidades, leia [mover módulo com dados](references/mover-modulo-com-dados.md). Mover módulo com entidades nunca é "código 0": use só o Move to do módulo inteiro, nunca copiar e colar, recortar e colar ou clonar, e conduza o dev no plano de dados.
-6. No ODC, descreva a organização real de aplicações/libraries e verifique limites e mecanismos na documentação correspondente.
+6. Para ODC ou desenhos O11 com visão de migração para ODC, consulte [regras de camada e prontidão para ODC](references/camadas-e-odc.md): descreva a organização real de Apps/Libraries/Portfolios e sinalize bloqueios de conversão ainda no O11 (`Public Server Action` consumida por outra aplicação, `Delete Rule` diferente de `Ignore` entre aplicações, entidades públicas editáveis, JOIN entre domínios e limites de portfolio/transação).
+
+## Regras de camada (A1–A9) e prontidão para ODC
+
+Use o catálogo completo e as fontes oficiais em [regras de camada e prontidão para ODC](references/camadas-e-odc.md). Resumo operacional:
+
+- **Camadas e direção no O11 (A1, A2, A9):** sem referências para cima (`Foundation` não consome `Core` nem `End User`; `Core` não consome `End User`), sem referências laterais entre módulos `End User`, sem ciclos entre módulos ou aplicações, sem telas de usuário final em `Core`/`Foundation`, entidades públicas com `Expose Read-Only = Yes` e módulo classificado na camada certa no Discovery. Indicadores de módulo monolítico, subcamadas e acoplamento entre times dependem do painel do Code Quality publicado (evidência externa).
+- **Acoplamento e transações (A3, A4):** entre domínios, prefira entidades somente leitura + `Service Actions` (com `Structures` em vez de entidades nos parâmetros). `Public Server Action` é dependência forte na mesma transação; `Service Action` é dependência fraca em transação própria (gravações distribuídas exigem ordem cuidadosa ou compensação explícita, nunca rollback automático).
+- **Prontidão para ODC (A5–A8):**
+  - no ODC, um App **não consome Server Action de outro App** — apenas de `Library`; converta lógica entre aplicações para `Service Action` ainda no O11 ou mova utilitários sem estado para `Library`;
+  - chaves estrangeiras para entidades de outro App no ODC aceitam apenas `Delete Rule = Ignore`; ajuste já no O11 e proteja integridade na lógica;
+  - mapeie Apps a contextos delimitados (um dono de negócio por App); `Service Actions` e entidades compartilháveis de Apps valem apenas dentro do mesmo portfolio (respeitando *sharing rules*; entre portfolios, usar `Library` sem estado ou REST); para integração assíncrona entre Apps, prever `Events`;
+  - considere desde o desenho o isolamento de banco por App, a separação de binários/textos grandes, `Settings` para configuração estática e Timers agendados em UTC (intervalos a partir de 5 min) com checkpoint/retomada.
 
 ## Entrega
 
@@ -291,7 +303,7 @@ Ajuste a resposta à tarefa. Em implementação, informe as mudanças reais, o
 impacto, a evidência de verificação e o que ficou pendente; em análise, entregue
 a recomendação sem dar a entender que ela foi aplicada.
 
-Inventário classificado, grafo de dependências em texto, achados com evidência, proposta incremental e verificações de compatibilidade.
+Inventário classificado, grafo de dependências em texto, achados com evidência, proposta incremental e verificações de compatibilidade. Quando a tarefa criar módulos, reorganizar camadas ou avaliar migração futura, inclua uma tabela de alocação (`elemento -> módulo/camada -> motivo`) e um bloco curto de **Independência e prontidão para ODC** separando o que já está desacoplado do que ainda gera acoplamento.
 
 Relacione os achados à evidência inspecionada. Cite a documentação oficial
 quando houver; nunca invente links ou números de linha. Explique termos pouco
