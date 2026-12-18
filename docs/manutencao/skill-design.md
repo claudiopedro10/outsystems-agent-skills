@@ -1,7 +1,22 @@
 # Estrutura e qualidade das skills
 
-Cada skill é uma pasta independente com um arquivo `SKILL.md`. O cabeçalho YAML
-tem um nome em minúsculas com hífens e uma descrição focada.
+Cada skill é uma pasta com um arquivo `SKILL.md`. O cabeçalho YAML tem um nome
+em minúsculas com hífens e uma descrição focada.
+
+## Uma regra num lugar só
+
+- As regras comuns a todas as skills ficam em
+  `skills/outsystems-developer/references/`: contexto e entrega, MCP (leitura e
+  edição), layout e comentários, Code Quality e valor fixo, BDD, prints.
+- Cada especialista tem só a sua especialidade e uma tabela curta "Antes de
+  começar" que aponta para essas referências. As skills são instaladas juntas.
+- O `AGENTS.md` da raiz é o único arquivo de regras sempre ativas e escolhe a
+  skill pelo pedido. `CLAUDE.md` e `.github/copilot-instructions.md` só apontam
+  para ele.
+- Os docs explicam para pessoas e apontam para as skills; não repetem regras do
+  agente. O teste de duplicidade falha se um parágrafo longo se repetir.
+- Material que só vale em parte das tarefas vai para uma referência lida sob
+  demanda, para o agente gastar menos tokens.
 
 ## Conteúdo
 
@@ -12,16 +27,16 @@ tem um nome em minúsculas com hífens e uma descrição focada.
 - Entregas esperadas.
 - Um pedido de exemplo.
 
-As skills precisam funcionar sem depender de outros documentos do repositório.
-Material de apoio extenso vai na pasta `references/` da própria skill, com link
-a partir do `SKILL.md` quando necessário.
+Material de apoio extenso vai na pasta `references/` da skill, com link a
+partir do `SKILL.md`, dizendo quando ler.
 
 ## Descrições e roteamento
 
 O agente escolhe a skill pela descrição do cabeçalho. Por isso:
 
-- `outsystems-developer` é a porta de entrada padrão e a descrição dela diz que
-  vale para **qualquer** tarefa OutSystems;
+- `outsystems-developer` é a porta de entrada para bug, refatoração,
+  funcionalidade e camada desconhecida; pedidos claramente especializados vão
+  direto ao especialista (tabela do `AGENTS.md`);
 - cada especialista diz em qual assunto atua e termina dizendo que bugs,
   refatorações e funcionalidades do dia a dia vão para `outsystems-developer`;
 - duas descrições não devem disputar o mesmo pedido comum. Confira os
@@ -35,7 +50,7 @@ colocar as instruções, trazer um pedido realista e dizer como avaliar a
 resposta. Esse material didático fica na documentação; as instruções das skills
 continuam focadas no comportamento do agente.
 
-Use o [modelo de pedido](../request-template.md) nos exemplos. Separe o sintoma
+Use o [modelo de pedido](../usage.md#como-escrever-um-pedido) nos exemplos. Separe o sintoma
 observável da causa suspeita. Preserve os identificadores fornecidos pelo
 usuário e marque exemplos sintéticos como tais.
 
@@ -60,10 +75,9 @@ alguém a escolher, usar, avaliar ou melhorar uma skill.
 - Não autoriza mudanças nem publicações fora do pedido.
 - Tem uma descrição que a diferencia das outras skills.
 
-As orientações comuns de segurança e de conexão ficam dentro de cada skill,
-porque é possível instalar ou colar uma pasta sozinha. Não crie uma referência
-obrigatória para o repositório inteiro nem um segundo fluxo de aprovação que
-duplique essas orientações. O texto comum deve continuar curto.
+As orientações comuns de segurança e de conexão ficam uma vez só, nas
+referências da `outsystems-developer`. Não crie um segundo fluxo de aprovação
+que duplique essas orientações. O texto comum deve continuar curto.
 
 ## Maturidade
 
@@ -73,5 +87,4 @@ cenário, evidências sanitizadas, resultado observado e limitações. Verifica�
 estruturais não provam que cada recomendação está correta.
 
 Veja a [avaliação](evaluation.md) para as verificações estruturais e os casos de
-comportamento, e as auditorias de [6/11/2026](audits/2026-11-06.md) e
-[24/11/2026](audits/2026-11-24.md) para a evidência por trás das mudanças.
+comportamento.

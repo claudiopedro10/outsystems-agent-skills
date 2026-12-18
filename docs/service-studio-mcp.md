@@ -11,9 +11,9 @@ registram a conexão. O ODC usa outros recursos; consulte a documentação dele.
   11.55.91 à 11.55.98 você abre os módulos; na 11.55.99 ou mais recente
   (contrato MCP 2 ou mais novo) o agente também abre sozinho. Veja a tabela abaixo.
 - Um agente ou host com suporte a MCP, com o acesso de conta necessário.
-- As skills deste repositório e a skill oficial `servicestudio-mcp-oml`
-  instaladas no agente. O jeito mais simples é colar o prompt da seção
-  [Como começar](../README.md#como-começar) do README, que instala as duas.
+- As skills deste repositório prontas no agente (clone ou instalação, veja o
+  [README](../README.md)). A skill oficial `servicestudio-mcp-oml` o agente
+  instala sozinho.
 
 Os requisitos de versão e a configuração estão em
 [Get started with OutSystems MCP](https://success.outsystems.com/documentation/11/outsystems_mcp/get_started_with_outsystems_mcp/).
@@ -44,12 +44,9 @@ Fonte dos builds: `reference/contracts.md` na skill oficial
 ([no GitHub](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md)).
 Para saber a sua versão, abra **Help > About** no Service Studio.
 
-As skills deste repositório funcionam a partir da 11.55.91. Antes da primeira
+As skills deste repositório funcionam a partir da 11.55.91: antes da primeira
 leitura, o agente diz qual perfil de ferramentas o servidor anuncia e se adapta
-a ele; ele nunca chama uma ferramenta que o servidor não anuncia. Quando o servidor
-fala um contrato mais novo que o da skill oficial instalada, o agente avisa e
-oferece atualizar; ele só atualiza se você concordar. Detalhes: `reference/contracts.md`
-na skill oficial.
+a ele.
 
 ### Trabalhando com 11.55.91 a 11.55.98
 
@@ -65,21 +62,16 @@ Para o agente não travar no meio da tarefa:
    aberto. O agente lista esses módulos no início e pede de uma vez.
 3. **Diga no pedido o que só você pode confirmar**, como a versão publicada no
    Service Center. Use o campo "Confirmações que só eu posso dar" do
-   [modelo de pedido](request-template.md).
+   [modelo de pedido](usage.md#como-escrever-um-pedido).
 4. **Uma leitura por vez.** O agente não dispara leituras em paralelo; se você
    vir `OML not found`, peça para ele repetir só aquela leitura.
 5. **Escritas:** a skill oficial não detalha a escrita nessas versões. Faça a
    primeira escrita num módulo de teste e revise no Service Studio antes de
    usar em módulos de negócio.
 
-No GitHub Copilot, copie também o `.github/copilot-instructions.md` do
-repositório oficial para o seu projeto, como explica a
-[instalação por agente](agents.md#escolha-a-sua-configuração). Ele entra em
-toda conversa e traz as regras oficiais sobre contratos e leituras.
-
 ### Situações que parecem erro de conexão
 
-Quatro situações parecem erro de conexão, mas não são:
+Estas situações parecem erro de conexão, mas não são:
 
 - **Pedido de aprovação esperando.** A primeira chamada fica parada até você
   aprovar o pedido na janela do Service Studio, que pode estar atrás de outras
@@ -104,40 +96,14 @@ Quatro situações parecem erro de conexão, mas não são:
   End). As skills mandam o agente preferir as ferramentas de leitura
   específicas e, no `runQuery`, pedir só `Name` com `includeTypeName`.
 
-## Atualizar a skill oficial
-
-A skill oficial muda com frequência. O jeito mais simples é o prompt de
-[Atualizar a instalação](atualizar-instalacao.md), que atualiza as skills
-deste repositório e a oficial em qualquer agente.
-
-À mão, no clone do repositório oficial:
-
-```powershell
-cd <pasta>\outsystems11-mcp
-git pull --ff-only
-```
-
-Depois, copie a pasta `servicestudio-mcp-oml` para a pasta de skills do seu
-agente, substituindo a antiga. No **Claude Code**, o script oficial faz isso:
-`powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Source .`. O
-script instala só em `~/.claude/skills`; no Copilot, no Antigravity e nos
-outros agentes, copie a pasta. No Copilot no VS Code, copie também o
-`.github/copilot-instructions.md` oficial. Abra uma sessão nova do agente
-depois.
-
-## Regra principal: só MCP, nunca terminal
+## Só MCP, nunca terminal
 
 O agente acessa o Service Studio **somente** pelas ferramentas MCP registradas
-nele. Ele nunca deve usar PowerShell, cmd, bash, curl, `Invoke-WebRequest`,
-`netstat`, scripts ou varredura de portas para testar, descobrir ou se conectar
-ao MCP. Se as ferramentas MCP não funcionarem, ele para e pede para você
-conferir o Service Studio. Essa regra já está em todas as skills.
-
-A skill oficial da OutSystems é a referência das ferramentas e da Model API,
+nele; se elas não funcionarem, ele para e pede para você conferir o Service
+Studio. A skill oficial da OutSystems é a referência das ferramentas e da Model API,
 mas parte do material dela mostra como chamar o servidor por shell e `curl`
 (transporte HTTP), e os guias de setup sugerem `netstat` para achar a porta.
-As skills deste repositório e a regra do AGENTS.md mandam o agente **não**
-seguir essas partes: em conflito, vale a regra de não usar terminal.
+As skills deste repositório mandam o agente **não** seguir essas partes.
 
 ## 1. Ligar o servidor
 
@@ -156,49 +122,17 @@ também a configuração do agente.
 
 ## 2. Registrar o endereço no agente
 
-O jeito mais simples é deixar o agente fazer isso: o prompt da seção
-[Como começar](../README.md#como-começar) traz o endereço na primeira linha e
-manda o agente criar o arquivo de configuração com o JSON certo. Na primeira
-vez, ele para e pede para você reiniciar a sessão e aprovar o servidor; depois
-responda "continue".
-
-Se preferir registrar à mão, **copie o arquivo pronto** em vez de digitar ou
-colar o JSON. Colar trechos do chat é a causa mais comum de arquivo quebrado
-(falta o começo `{"mcpServers": {...` e o agente não encontra o servidor).
-
-| Agente | Arquivo pronto neste repositório | Onde colocar no projeto |
-| --- | --- | --- |
-| Claude Code | [`.mcp.json`](../.mcp.json) (cópia do arquivo oficial da OutSystems) | `.mcp.json` na raiz |
-| GitHub Copilot no VS Code | [`.vscode/mcp.json`](../.vscode/mcp.json) (cópia do arquivo oficial) | `.vscode/mcp.json` |
-| GitHub Copilot CLI | [`mcp/copilot-cli.mcp-config.json`](../mcp/copilot-cli.mcp-config.json) | Arquivo de MCP do CLI (normalmente `~/.copilot/mcp-config.json`) ou `/mcp add` |
-| Antigravity | [`mcp/antigravity.mcp_config.json`](../mcp/antigravity.mcp_config.json) | `~/.gemini/config/mcp_config.json` (chave `serverUrl`, não `url`) |
-| Cursor | [`.cursor/mcp.json`](../.cursor/mcp.json) | `.cursor/mcp.json` |
-| Kiro | [`.kiro/settings/mcp.json`](../.kiro/settings/mcp.json) | `.kiro/settings/mcp.json` |
-| Codex | [`mcp/codex.config.toml`](../mcp/codex.config.toml) | `~/.codex/config.toml` |
-
-Todos são cópias dos arquivos oficiais da OutSystems. Cada agente usa um
-formato próprio; detalhes por agente na [instalação por agente](agents.md#escolha-a-sua-configuração).
-
-O Claude Code dentro do VS Code continua sendo Claude Code: ele usa `.mcp.json`
-na raiz, não `.vscode/mcp.json`. Salve o arquivo antes de recarregar.
-
-Se a porta no Service Studio não for `41820`, troque só o número no `url`.
-Depois recarregue o agente (no VS Code: **Developer: Reload Window**) e aprove o
-servidor `servicestudio`. No Claude Code, `/mcp` deve mostrar `servicestudio`
-como **Connected**.
-
-O nome `servicestudio` é o mesmo do repositório oficial e das mensagens de erro
-da skill oficial. Não registre um segundo servidor com outro nome (por exemplo
-`outsystems`) para o mesmo endereço: o agente passa a ver ferramentas
-duplicadas.
+No clone deste repositório, Claude Code, Copilot no VS Code, Cursor e Kiro já
+encontram o servidor `servicestudio`. Nos outros casos, use o arquivo pronto do
+seu agente na [instalação por agente](agents.md#escolha-a-sua-configuração):
+copie o arquivo em vez de digitar ou colar o JSON, porque colar trechos do chat
+é a causa mais comum de arquivo quebrado. Se a porta no Service Studio não for
+`41820`, troque só o número na URL. Depois recarregue o agente (no VS Code:
+**Developer: Reload Window**) e aprove o servidor `servicestudio`.
 
 - **Outros hosts com MCP (Gemini CLI, Kimi etc.):** use a configuração de
-  servidores MCP do host. O [repositório oficial da OutSystems](https://github.com/OutSystems/outsystems11-mcp)
-  tem guias de configuração por host. Esses guias são para você, não para o
-  agente.
-- **DeepSeek, ChatGPT ou outra interface:** o suporte depende do cliente, da
-  versão e da conta, não só do nome do modelo. Confira se o cliente consegue se
-  conectar a um servidor MCP.
+  servidores MCP do host; o [repositório oficial da OutSystems](https://github.com/OutSystems/outsystems11-mcp)
+  tem guias por host.
 - **Chat sem MCP:** cole as instruções da skill e envie evidências sanitizadas.
   O chat não consegue inspecionar o módulo aberto.
 
@@ -223,24 +157,11 @@ identificação. Não altere, não faça merge e não publique nada.
 4. Confira o nome e o conteúdo informados com o que aparece no Service Studio.
    Uma resposta genérica ou a simples afirmação de que as ferramentas existem
    não prova que o módulo foi lido.
-5. Mande a sua demanda. A skill [outsystems-developer](../skills/outsystems-developer/SKILL.md)
-   escolhe o fluxo. Use o [modelo de pedido](request-template.md) se quiser dar
-   mais contexto.
+5. Mande a sua demanda. Veja [como escrever um pedido](usage.md#como-escrever-um-pedido)
+   se quiser dar mais contexto.
 
 Para testar a leitura de uma Server Action específica, use o
 [exemplo de leitura pelo MCP](../examples/mcp-read-server-action.md).
-
-## Identidade do módulo e acesso
-
-No [modelo de pedido](request-template.md), separe o módulo-alvo dos módulos
-abertos verificados, da aplicação e dos módulos relacionados. Um inventário
-pode incluir referências carregadas; isso não prova que cada provedor esteja
-aberto ou legível. Confirme cada módulo necessário para a tarefa.
-
-Quando as ferramentas identificam módulos só pelo nome, pode não ser possível
-distinguir ambientes. Se a identidade estiver ambígua, o agente deve confirmar
-o alvo com você antes de uma operação dependente. Não deduza o ambiente por um
-nome ou sufixo.
 
 ## Permissões e problemas
 
@@ -250,29 +171,19 @@ Compare and Merge manual deixa você revisar as mudanças. Não mude essas
 configurações para pular a revisão. Na documentação oficial, a leitura é GA e a
 escrita no modelo é Beta. Confira as capacidades da versão instalada.
 
-Uma edição pode existir primeiro só num modelo preparado (staged). Em edições
-autorizadas, o agente deve conferir o resultado do merge, ler de novo os
-elementos afetados e as mensagens de validação e informar separadamente o que
-ficou preparado, o que entrou no módulo, o que foi publicado e o que foi testado
-em execução. Merge não publica, e validação do modelo não prova comportamento
-em execução. Publique só com autorização explícita.
+Merge não publica, e validação do modelo não prova comportamento em execução.
 
 Se a conexão falhar, confira:
 
 1. se o servidor está **Running** no Service Studio;
 2. se o arquivo de configuração MCP é um JSON completo (compare com os
-   [arquivos prontos](#2-registrar-o-endereço-no-agente)) e usa a mesma porta exibida;
+   [arquivos prontos](agents.md#escolha-a-sua-configuração)) e usa a mesma porta exibida;
 3. se o agente tem suporte a MCP;
 4. se a conexão foi aprovada no Service Studio;
 5. se o módulo certo está aberto.
 
-Se uma chamada demora até estourar o tempo (`did not respond within 120s` ou
-`MCP error -32001: Request timed out`), mesmo que seja a listagem de módulos,
-o problema não é a conexão. Confira se o
-Service Studio está ocupado (diálogo aberto, publicação ou compilação em
-andamento, módulo sem salvar) e peça para o agente repetir uma vez. Se
-continuar, mande o trecho (SQL, fluxo ou print) para ele analisar sem essa
-leitura.
+Tempo esgotado não é falha de conexão: veja
+[situações que parecem erro de conexão](#situações-que-parecem-erro-de-conexão).
 
 O agente não deve tentar diagnosticar a conexão pelo terminal. Se o MCP
 continuar indisponível, peça uma análise manual com prints ou trechos

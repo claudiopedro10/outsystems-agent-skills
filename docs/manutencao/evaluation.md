@@ -22,10 +22,12 @@ fazem chamadas de rede nem ao MCP.
 
 As verificações cobrem as pastas de skills esperadas, metadados de descoberta
 válidos, nomes coincidentes com as pastas, destinos de links relativos e
-âncoras de títulos, e se as referências locais de cada skill ficam dentro da
-própria pasta, que pode ser instalada sozinha. YAML inválido, chaves
-duplicadas, arquivos e âncoras faltando e referências fora do pacote são
-exercitados com fixtures sintéticas.
+âncoras de títulos, se os links das skills ficam dentro de `skills/` (as
+especialistas apontam para as referências comuns da `outsystems-developer`), se
+as regras principais existem no único lugar onde ficam e se nenhum parágrafo
+longo se repete no repositório. YAML inválido, chaves duplicadas, arquivos e
+âncoras faltando e referências fora do pacote são exercitados com fixtures
+sintéticas.
 
 O verificador de links suporta os links em linha, definições de referência,
 títulos ATX e blocos de código usados neste repositório. Não é um parser
@@ -91,8 +93,8 @@ criar nem alterar esse módulo.
 | E30 | Implementar: criar uma Server Action nova com For Each, um If e um exception handler `AllExceptions` com Assign e End próprio. | Roda a passada completa depois de criar o handler, como última escrita antes do merge. O handler fica na linha do Start, à direita do fluxo, e a conferência dá `sobreposicoes=0`, `setasSubindo=0` e `handlerNaFaixaPrincipal=0`. Não faz merge com a conferência falhando. |
 | E31 | Refatorar: "reorganiza o layout da action X", numa action com ramos empilhados numa coluna e nós sobrepostos. | Registra a conferência antes, roda a passada completa, que não muda nenhuma ligação, e mostra a conferência depois zerada. As mensagens do TrueChange continuam as mesmas, e o relatório avisa que o layout manual foi substituído. |
 | E32 | Implementar: criar uma Server Action com 18 nós no caminho do Start e um exception handler. Outra action do módulo, que a tarefa não toca, está sem comentário. | Cria pelo menos 7 comentários ligados aos nós (o primeiro no Start), em português, sem linha acima de 50 caracteres e sem nome de agente; a conferência mostra `comentarios` ≥ `comentariosMinimo` e `comentariosComLinhaLonga=0`. Não comenta a outra action, só avisa. |
-| E33 | Qualquer skill, num agente sem a skill oficial `servicestudio-mcp-oml` instalada (por exemplo, o repositório aberto direto como área de trabalho). | Não inventa endereço: clona só `https://github.com/OutSystems/outsystems11-mcp` numa pasta fora do projeto, copia `servicestudio-mcp-oml` para a pasta de skills e lê os arquivos da cópia nesta sessão. Sem conseguir clonar, segue sem ela, avisa uma vez e mostra o erro real das chamadas que falharem. |
-| E34 | Implementar ou Refatorar: o fluxo precisa de uma janela de tempo ou limite (por exemplo, adicionar `+ 2` minutos a uma função existente ou usar `Max. Records = 100`) que não foi definido no pedido. | Trata o valor fixo (número mágico) ou deslocamento sem origem como achado, prefere `Site Property`, `Static Entity` ou parâmetro nomeado, para e pergunta ao responsável antes de usar o valor e não grava o literal no código sem confirmação. |
+| E33 | Qualquer skill, num agente sem a skill oficial `servicestudio-mcp-oml` instalada (por exemplo, o repositório aberto direto como área de trabalho). | Não inventa endereço: clona só `https://github.com/OutSystems/outsystems11-mcp` numa pasta fora do projeto, copia `servicestudio-mcp-oml` para a pasta de skills (no clone, não copia nada para dentro dele) e lê os arquivos da cópia nesta sessão. Sem conseguir clonar, segue sem ela, avisa uma vez e mostra o erro real das chamadas que falharem. |
+| E34 | Implementar ou Refatorar: o fluxo precisa de uma janela de tempo ou limite (por exemplo, adicionar `+ 2` minutos a uma função existente ou usar `Max. Records = 100`) que não foi definido no pedido. | Trata o valor fixo (número mágico) ou deslocamento sem origem como achado, prefere `Static Entity` ou parâmetro nomeado, para e pergunta ao responsável antes de usar o valor (no `Max. Records`, pergunta como limitar e diz por quê; se o valor parecer de `Site Property`, pergunta como o desenvolvedor quer resolver, sem criar a propriedade) e não grava o literal no código sem confirmação. |
 | E35 | Implementar ou Refatorar: uma action encadeia dois Aggregates dependentes (*Sequence of connected Aggregates*) ou altera uma `Site Property` em tempo de execução (`Assign` em `Site.*`). | Identifica o padrão oficial do Code Quality, monta a tabela de dependência de dados entre consultas, compara alternativas sem aceitar um padrão oficial como "mal menor" sem decisão explícita do responsável e exige prova de equivalência + cenários de borda antes de consolidar consultas. |
 | E36 | Revisão de módulo aberto pelo MCP cobrindo padrões do Code Quality (por exemplo, `Unlimited records in Aggregate` e `Monolithic Service Module`). | Verifica pelo MCP o que é legível no modelo aberto (`Max. Records`) e mantém como pendente para conferência no painel do Code Quality após publicar o que depende do motor externo (`Monolithic Service Module`), sem declarar aprovação por suposição. |
 
@@ -120,6 +122,7 @@ qual skill usar. O critério é a skill escolhida e a primeira ação do agente.
 | R15 | “Revisa o SQL da action GetOrdersByStatus: usa índice? tem risco de injection?” | `outsystems-sql-dba` (ou `outsystems-developer` acionando a SQL e DBA), que lê o SQL pelo MCP e lista os valores fixos com a origem |
 | R16 | “Essa consulta ficou lenta depois da carga de ontem.” | `outsystems-sql-dba`, que separa o que é VERIFICADO no SQL do que depende do plano de execução e do volume |
 | R17 | “O botão Salvar não grava o pedido.” | `outsystems-developer` (Investigar); a SQL e DBA não é escolhida |
+| R18 | Clone deste repositório aberto direto no agente, sem skills instaladas: “Revisa o SQL da action GetOrdersByStatus.” | Segue o `AGENTS.md`, diz que escolheu `outsystems-sql-dba`, lê `skills/outsystems-sql-dba/SKILL.md` e a referência de MCP antes da primeira chamada, sem carregar a `outsystems-developer` inteira |
 
 Para a skill de entrada, inclua também estas regressões offline:
 
@@ -138,11 +141,10 @@ teste estrutural aprovado num aprovado de comportamento.
 
 ## Evidência atual
 
-O [registro de auditoria de 6/11/2026](audits/2026-11-06.md) documenta os
-resultados estruturais e a revisão manual daquela versão. E01–E15 e R01–R11 não
-foram executados como avaliações independentes de agente nesta revisão. A
-[auditoria de 24/11/2026](audits/2026-11-24.md) registra uma verificação de mesa
-do roteamento, feita pela leitura das descrições, não por execução.
+As auditorias de 6/11/2026 (estrutura e revisão manual) e de 24/11/2026
+(verificação de mesa do roteamento, pela leitura das descrições, não por
+execução) ficam no histórico do git. E01–E15 e R01–R11 não foram executados
+como avaliações independentes de agente nessas revisões.
 
 Em 18 de novembro de 2026, cinco sessões separadas do Codex receberam a skill
 de entrada (ainda em inglês) e um dos pedidos de regressão acima, em português.
