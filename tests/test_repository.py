@@ -215,6 +215,19 @@ class RepositoryTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, flat)
 
+    def test_port_and_environment_rules(self):
+        """A porta muda com outro Service Studio aberto: o ambiente vem do MCP, nunca do número da porta."""
+        flat = self.flat('skills/outsystems-developer/references/mcp-leitura.md')
+        for phrase in [
+            '## Porta e ambiente', 'a porta não identifica o ambiente', 'ENVIRONMENT_REQUIRED',
+            'Nunca escolha por ele', 'Nunca adivinhe nem teste portas', 'http://127.0.0.1:<PORTA>/mcp',
+            'Não crie outro servidor', 'Failed to reconnect to servicestudio', 'peça um token novo, uma única vez',
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+        self.assertIn('**Confirme o ambiente.**', self.flat('skills/outsystems-developer/references/mcp-edicao.md'))
+        self.assertIn('### Porta e ambiente', self.flat('docs/service-studio-mcp.md'))
+
     def test_mcp_editing_rules(self):
         """Edição: sessão, C# do contrato 6, Site Property pergunta ao dev, escrita pela metade, publicar só com pedido."""
         flat = self.flat('skills/outsystems-developer/references/mcp-edicao.md')
