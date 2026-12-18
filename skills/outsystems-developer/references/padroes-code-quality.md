@@ -20,6 +20,38 @@ modelo aberto e não lê o resultado das análises publicadas. Itens marcados co
 `Code Quality (pós-publicação)` só fecham quando o desenvolvedor confere o
 painel do Code Quality depois do publish.
 
+## Regra do valor fixo (número mágico)
+
+Todo valor literal numérico ou texto comparado em expressão (condição, filtro
+de Aggregate, `Assign`, argumento, `Max. Records`, `AddMinutes`/`AddDays`,
+`Substr`, timeout ou limite), **exceto `0` e `1`**, precisa ter origem clara na
+especificação ou decisão explícita do responsável. Sem essa origem, é um
+**achado**. Vale também para `Advanced SQL`.
+
+- **Origem nomeada:** parâmetro com nome claro, `Static Entity` ou função de
+  biblioteca. Se o valor parecer de `Site Property` (muda por ambiente, é
+  segredo ou configuração), não crie nem altere a propriedade: pergunte ao
+  desenvolvedor como ele quer resolver e explique o porquê
+  ([Site Property](mcp-edicao.md#site-property)). Um comentário explicando o
+  número **não** substitui a origem.
+- **Constante, deslocamento (offset) ou limite sem decisão:** **pare e pergunte**
+  ao responsável antes de usar o valor, mostrando as opções e a recomendação.
+  Enquanto não houver resposta, não grave o valor no código e registre a
+  pendência na entrega.
+- **`Max. Records`:** pergunte ao desenvolvedor como limitar a consulta (o
+  limite de exibição da tela, outro valor ou sem limite) e diga por quê. Sem
+  limite só com decisão dele, documentada na `Description`.
+- **Pedido explícito não recebe margem por conta própria:** se o responsável
+  pediu para usar uma função ou propriedade específica (por exemplo, um limite
+  de tempo retornado por uma biblioteca), não adicione deslocamento, margem ou
+  arredondamento (como `+ 2` minutos) sem nova autorização explícita: explique
+  o risco e pergunte antes.
+- **Em revisões**, liste os valores fixos encontrados (elemento, nó ou
+  expressão, valor e origem ou pendência), cobrindo também textos fixos
+  comparados em condição/filtro, limites em propriedades do modelo (como
+  timeout de timer, `Length` e agenda) e literais em `Advanced SQL` e filtros
+  de `Aggregate`.
+
 ## Como usar numa tarefa
 
 1. **Filtre o subconjunto aplicável:** use o `moduleType` (`listOpenModules` ou
@@ -126,8 +158,8 @@ Apresente antes a prova de equivalência no caso concreto:
 
 | # | Padrão oficial | Correção recomendada | Tipo de módulo | Verificação | Como conferir |
 | --- | --- | --- | --- | --- | --- |
-| P1 | Unlimited records in Aggregate | Definir `Max. Records` no Aggregate | Todos | MCP (leitura direta) | Ler o Aggregate pelo MCP e verificar se `Max. Records` está preenchido |
-| P2 | Unlimited records in SQL query | Limitar resultados no SQL quando a regra permitir; se precisar retornar tudo, alinhar com o responsável e documentar na `Description` | Todos | MCP (leitura direta) | Ler o nó `Advanced SQL` e verificar `Max. Records` / cláusula `TOP` ou paginação |
+| P1 | Unlimited records in Aggregate | Perguntar ao desenvolvedor o limite e definir `Max. Records` no Aggregate (regra do valor fixo) | Todos | MCP (leitura direta) | Ler o Aggregate pelo MCP e verificar se `Max. Records` está preenchido |
+| P2 | Unlimited records in SQL query | Perguntar ao desenvolvedor como limitar o resultado (regra do valor fixo); se ele decidir retornar tudo, documentar na `Description` | Todos | MCP (leitura direta) | Ler o nó `Advanced SQL` e verificar `Max. Records` / cláusula `TOP` ou paginação |
 | P3 | Aggregate or SQL query inside a cycle *(probes 4.0+)* | Buscar dados antes do laço, usar join ou processar em lote | Todos | MCP (análise de fluxo) | Inspecionar o corpo de todo `For Each`, inclusive chamadas a sub-actions ou wrappers de gravação |
 | P4 | Sequence of connected Aggregates *(probes 4.0+)* | Consolidar num único Aggregate com join (com prova de equivalência) | Todos | MCP (análise de fluxo) | Montar a tabela de dependência de dados entre consultas da mesma action |
 | P5 | Query data in ViewState | Passar apenas Ids necessários e buscar no servidor | TW | Code Quality (pós-publicação) | Confirmar no painel do Code Quality após publicar |
@@ -178,11 +210,11 @@ Apresente antes a prova de equivalência no caso concreto:
 | M1 | Duplicated Code | Extrair a lógica repetida para uma action ou bloco reutilizável | Todos | Code Quality (pós-publicação) | Sem limiar público fechado; revisar trechos duplicados e confirmar no Code Quality |
 | M2 | Missing descriptions on public element or parameter | Preencher `Description` no módulo, nos elementos públicos e em todos os seus parâmetros | Todos | MCP (leitura direta) | Ler elementos públicos e parâmetros pelo MCP e conferir se `Description` está preenchida |
 | M3 | Unidentified public action managing transaction | Incluir `[commit transaction]` ou `[abort transaction]` na `Description` da action pública | Todos | MCP (análise de fluxo) | Conferir se a action pública (ou sub-action chamada por ela) chama `CommitTransaction`/`AbortTransaction` e se a `Description` declara isso |
-| M4 | Long undocumented flow | Dividir o fluxo em sub-actions coesas e documentar os blocos de regra com comentários | Todos | MCP (leitura direta) | Contar nós de lógica do fluxo e conferir comentários; lembrar que só comentar não resolve excesso de tamanho |
+| M4 | Long undocumented flow | Dividir o fluxo em sub-actions coesas (referência prática: acima de 20 nós de lógica em Server/Service Action ou 15 em Client/Screen Action, preservando a fronteira de transação) e documentar os blocos de regra com comentários | Todos | MCP (leitura direta) | Contar nós de lógica do fluxo e conferir comentários; lembrar que só comentar não resolve excesso de tamanho |
 | M5 | Too much disabled code | Remover nós e trechos desabilitados em vez de deixá-los no fluxo | Todos | MCP (leitura direta) | Procurar nós com `Enabled = False` nas actions e telas tocadas |
 | M6 | Unreachable logic | Remover ramificações inalcançáveis e revisar condições fixas (`True`/`False`) | Todos | MCP (análise de fluxo) | Conferir condições de `If`/`Switch` fixas ou caminhos sem entrada |
-| M7 | Unused Actions in Module | Remover actions não públicas sem uso após conferir referências | Todos | MCP (leitura direta) | Usar `getReferrers` (resultado vazio cobre só o módulo aberto; em action pública, conferir módulos consumidores) |
+| M7 | Unused Actions in Module | Remover actions, referências, variáveis e parâmetros sem uso após conferir referências, em todo o módulo, mesmo fora do escopo da tarefa; elemento Public só com confirmação do desenvolvedor | Todos | MCP (leitura direta) | Usar `getReferrers` (resultado vazio cobre só o módulo aberto; em action pública, conferir módulos consumidores) |
 | M8 | Unused Aggregate or SQL Query | Remover consultas cujo resultado não é utilizado no fluxo ou na tela | Todos | MCP (análise de fluxo) | Conferir se o `.List` ou `.Count` da consulta é usado em algum nó ou widget |
 | M9 | Reminder comments | Resolver a pendência e desmarcar `Is Reminder = Yes` (ou remover o lembrete) | Todos | MCP (leitura direta) | Procurar `Comment` nodes com `Is Reminder = Yes` |
 | M10 | Consuming deprecated element | Substituir o consumo pela alternativa recomendada pelo produtor | Todos | Code Quality (pós-publicação) | Conferir avisos do TrueChange e confirmar no painel do Code Quality |
-| M11 | Exposed secrets in site properties | Marcar `Is Secret = Yes` em toda `Site Property` com valor sensível (senha, token, chave) | Todos | MCP (leitura direta) | Ler `getSettings` e conferir nomes sensíveis sem `Is Secret = Yes` (nunca exibir o valor padrão) |
+| M11 | Exposed secrets in site properties | Apontar ao desenvolvedor a `Site Property` com valor sensível (senha, token, chave) sem `Is Secret = Yes` e perguntar como ele quer resolver; não alterar a propriedade por conta própria | Todos | MCP (leitura direta) | Ler `getSettings` e conferir nomes sensíveis sem `Is Secret = Yes` (nunca exibir o valor padrão) |

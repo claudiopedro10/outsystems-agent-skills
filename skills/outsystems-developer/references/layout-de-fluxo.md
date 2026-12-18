@@ -1,7 +1,148 @@
-# Layout de fluxo: código pronto
+# Layout de fluxo e comentários
 
-Código para a seção [Layout dos fluxos](../SKILL.md#layout-dos-fluxos-obrigatório-antes-do-merge)
-da skill. Rode cada trecho com `applyModelApiCode`, dentro da sessão de edição.
+Vale para todas as skills `outsystems-*`.
+
+## Regras
+
+Toda escrita que cria, religa ou move nós de uma action (Server, Client,
+Service ou Screen Action) termina com o fluxo organizado. Um fluxo logicamente
+certo, mas com nós sobrepostos ou linhas cruzando o caminho principal, **não está
+pronto**: não faça `omlMerge` com ele assim. Este arquivo vale mesmo que a skill
+oficial diga outra coisa. O código está em [Código pronto](#código-pronto).
+
+**Nunca deixe um nó sem posição.** Um nó criado sem posição cai numa posição
+padrão fixa, e não perto do nó que ele segue: pode ficar **em cima do Start** ou
+de outros nós. O "Action Flow auto arrange" do Service Studio não organiza o
+fluxo: nas versões atuais ele roda antes de salvar e só desfaz colisões
+(empilha em coluna, fora da ordem do fluxo e sem abrir os ramos); nas anteriores,
+nada dele ficava salvo. A passada e a conferência continuam obrigatórias.
+
+**Action criada nesta tarefa.** Crie todos os nós primeiro, inclusive os
+exception handlers e a cadeia deles (Assign, End próprio), e os comentários
+(trecho 4 da referência). Depois rode a **passada completa** (trecho 1) como a
+**última escrita antes do merge**, de preferência no mesmo `applyModelApiCode`
+da criação. Se outra escrita acrescentar nós depois, rode a passada de novo.
+
+A passada segue o padrão do Service Studio e do layout oficial, com os ajustes
+medidos na referência:
+- cada exception handler fica na linha do Start, duas colunas à direita do
+  fluxo;
+- uma saída antecipada do If (o False que termina num End, como uma
+  validação) fica na horizontal, na linha do If;
+- a continuação do For Each fica abaixo do corpo inteiro do laço;
+- os comentários ficam colados ao nó que explicam: à esquerda da coluna
+  principal, na mesma linha, ou acima do exception handler.
+
+**Action que já existia.** Mantenha o layout do desenvolvedor e não rode a
+passada completa sem pedido.
+- Para inserir entre dois nós, desloque uma linha para baixo os nós da linha de
+  inserção para baixo e use a vaga (receita oficial "Inserting into an existing
+  flow"). Abra a vaga e posicione o nó no mesmo `applyModelApiCode` que o cria:
+  um nó novo salvo em cima ou colado em outro faz o auto arrange empurrar os nós
+  do desenvolvedor para baixo, e eles aparecem como alterados no
+  Compare-and-Merge.
+- Para criar um exception handler, use o trecho 2 da referência. **Primeiro
+  posicione o handler** na linha do Start, duas colunas (2 × 1828) à direita do
+  nó mais à direita. Só depois crie a cadeia com `ConnectedBelow` a partir dele,
+  com End próprio. `ConnectedBelow` calcula a posição na hora da chamada: um
+  handler movido depois deixa a cadeia para trás, sobreposta ao fluxo.
+
+**Conferência antes do merge.** Rode a conferência (trecho 3 da referência,
+só leitura) e mostre os números no relatório final.
+- Fluxo criado ou reorganizado: `sobreposicoes`, `setasSubindo`,
+  `handlerNaFaixaPrincipal` e `comentariosComLinhaLonga` precisam dar zero, e
+  `comentarios` precisa chegar ao `comentariosMinimo`.
+- Fluxo existente com inserção local: `sobreposicoes` precisa dar zero, e
+  também `handlerNaFaixaPrincipal` do handler que você criou.
+- Se falhar, corrija sozinho e confira de novo antes de fazer o merge. Só
+  pergunte à pessoa quando a passada parar com nós que ela não consegue
+  posicionar.
+- `cruzamentos`, `linhaSobreNo` e `cruzamentosDeCiclo` não travam o merge, mas
+  vão para o relatório com os trechos. Não mova nós à mão para tentar zerar:
+  sem pontos de curva nos conectores, alguns fluxos não têm desenho limpo.
+  Quando um trecho continuar confuso, diga qual e sugira a refatoração (por
+  exemplo, extrair uma action), sem fazer sem pedido.
+- Diga que as coordenadas foram conferidas, mas a aparência no Service Studio
+  não foi vista por você, e peça para a pessoa conferir.
+
+## Comentários nas actions
+
+Toda action que você criar ou alterar na tarefa termina com comentários
+suficientes. Nas actions que a tarefa não tocou, não crie comentário: só avise
+se faltarem.
+
+**Quantidade mínima.** Conte os nós do caminho do Start: os que se alcançam a
+partir do Start, sem os exception handlers e sem os comentários. A conferência
+(trecho 3) devolve essa contagem em `nosCaminhoStart`.
+
+| Nós no caminho do Start | Comentários no mínimo |
+| --- | --- |
+| até 4 | 1 |
+| 5 a 10 | 3 |
+| 11 a 15 | 5 |
+| 16 a 20 | 7 |
+| mais de 20 | 10 |
+
+Os comentários que já existem contam. Complete só o que faltar; nunca apague
+nem reescreva comentário do desenvolvedor.
+
+**Onde comentar.** Ligue cada comentário ao nó que ele explica (trecho 4).
+Comente **nós da coluna principal** (a do Start) e exception handlers. Assim o
+comentário fica colado ao nó (à esquerda da coluna principal, ou acima do
+handler) e a linha dele não atravessa o fluxo. Comece pelo Start, com o objetivo
+da action. Depois siga esta ordem até chegar ao mínimo:
+1. decisões (If, Switch), explicando os ramos no próprio comentário da decisão,
+   por exemplo "Soma o valor fixo de cada tipo: hospedagem, transporte e
+   alimentação; outros tipos seguem sem valor";
+2. laços (For Each), explicando o corpo no comentário do laço;
+3. exception handlers;
+4. junções e o que vem depois delas;
+5. chamadas a outras actions, integrações e consultas;
+6. trechos com várias atribuições que fazem uma coisa só.
+
+Só ligue comentário a um nó dentro de um ramo quando a coluna principal não
+tiver nós suficientes para chegar ao mínimo. Não comente cada Assign isolado.
+
+**Como escrever.**
+- Português do Brasil, numa frase funcional no presente. Diga o que o trecho
+  faz e por quê (a regra de negócio), não a sintaxe. Por exemplo, "Recusa
+  valor zerado ou negativo antes de calcular o reembolso" em vez de "If Valor
+  > 0".
+- **Nenhuma linha passa de 50 caracteres.** Quebre entre palavras, sem cortar
+  palavra; o `Quebrar` do trecho 4 faz isso.
+- Sem nome de agente, "via MCP", nome de pessoa, dado de cliente, credencial ou
+  dado sensível.
+
+A conferência acusa `comentarios` abaixo do `comentariosMinimo` e
+`comentariosComLinhaLonga` acima de zero. Corrija antes do merge e informe no
+relatório quantos comentários a action tinha e quantos você criou.
+
+## Reorganizar um fluxo bagunçado
+
+Quando a pessoa pedir para organizar o layout de uma action (nós sobrepostos,
+ramos empilhados numa coluna, linhas cruzando), use o fluxo
+[Refatorar](../SKILL.md#refatorar). O comportamento a preservar é a lógica inteira.
+
+1. Leia a action e rode a conferência para registrar o antes.
+2. Rode a passada completa na action inteira. Ela **só muda posições**: não
+   renomeia, não apaga, não cria e não religa nós. Ela também compara as
+   ligações antes e depois e para com `LAYOUT-CHECK failed` se alguma mudar.
+   Os comentários vão para perto do nó que explicam, como na criação.
+3. Rode a conferência de novo e faça o merge só com tudo zerado. Depois, uma
+   leitura de confirmação deve mostrar as mesmas mensagens do TrueChange de
+   antes.
+4. Informe o antes e o depois da conferência e lembre que o layout manual
+   anterior foi substituído pelo padrão do Service Studio. Para várias actions,
+   faça uma por vez e confira cada uma.
+
+Limites: a Model API não tem pontos de curva nos conectores, então num fluxo
+muito denso ainda pode sobrar algum cruzamento. Comentários muito longos podem
+encostar uns nos outros na faixa de cima. Diga isso em vez de prometer um
+resultado perfeito.
+
+## Código pronto
+
+Rode cada trecho com `applyModelApiCode`, dentro da sessão de edição.
 Os tipos vão escritos por extenso, como na skill oficial, porque o sandbox do
 MCP rejeita reflexão e imports fora da Model API.
 
