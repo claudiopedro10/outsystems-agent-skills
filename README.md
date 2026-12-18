@@ -119,10 +119,11 @@ ODC.
 
 ## Documentação
 
-- [Primeiro uso e como escrever um pedido](docs/usage.md)
+- [Primeiro uso, fluxo seguro e como escrever um pedido](docs/usage.md)
 - [Conectar o MCP do Service Studio](docs/service-studio-mcp.md)
 - [Instalação e atualização por agente](docs/agents.md)
-- Exemplos: [modal que não fecha](examples/loading-and-modal.md),
+- Exemplos: [implementação segura ponta a ponta](examples/fluxo-implementacao-segura.md),
+  [modal que não fecha](examples/loading-and-modal.md),
   [ler uma Server Action pelo MCP](examples/mcp-read-server-action.md),
   [revisão de arquitetura](examples/architecture-review.md)
 - Manutenção: [estrutura das skills](docs/manutencao/skill-design.md),
