@@ -119,7 +119,7 @@ ODC.
 
 ## Documentação
 
-- [Primeiro uso, fluxo seguro e como escrever um pedido](docs/usage.md)
+- [Primeiro uso e como escrever um pedido](docs/usage.md)
 - [Conectar o MCP do Service Studio](docs/service-studio-mcp.md)
 - [Instalação e atualização por agente](docs/agents.md)
 - Exemplos: [implementação segura ponta a ponta](examples/fluxo-implementacao-segura.md),
