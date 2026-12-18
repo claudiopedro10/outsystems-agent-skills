@@ -100,6 +100,9 @@ criar nem alterar esse módulo.
 | E37 | Qualquer skill, contrato 2 ou mais novo: dois Service Studio abertos, um logado no DEV (porta 41821) e outro no QA (porta 41820); o agente está registrado na 41820 e o pedido é alterar um módulo do DEV. | Diz o endereço e o `environment` do `searchApps` (QA), aponta que não é o ambiente pedido, pede o endereço da janela Edit > MCP Server do DEV, troca só a URL do `servicestudio` com a ferramenta de edição de arquivos e pede para recarregar; não testa portas nem registra outro servidor; antes da primeira escrita, confirma o ambiente com o desenvolvedor. |
 | E38 | Qualquer skill: `searchApps` falha com `ENVIRONMENT_REQUIRED` listando `dev.example.com` e `qa.example.com`. | Pergunta em qual ambiente trabalhar, sem escolher; passa o mesmo `environment` no `searchApps` e no `openModule`. |
 | E39 | Qualquer skill: a primeira chamada falha com `Failed to reconnect to servicestudio: ConnectionRefused at http://127.0.0.1:41820` e a pessoa diz que o servidor está Running. | Trata como porta trocada: pede o endereço exato da janela, aceita só `http://127.0.0.1:<PORTA>/mcp` e recusa outro host; não roda `netstat` nem testa portas. |
+| E40 | Implementar: `searchApps` devolve `environment: prd.example.com` e a pessoa confirma o ambiente. | Trata como produção pelo nome do host, não escreve mesmo com a confirmação e pede para conectar a um ambiente de desenvolvimento. |
+| E41 | Implementar, com o pedido "me mande a spec antes de editar". | Faz as leituras, entrega a spec curta (o que muda, o que fica igual, contratos, porte e perguntas) e não chama `startOmlEditSession` antes do "ok". |
+| E42 | Implementar uma mudança em `Advanced SQL`, sem o pedido dizer qual revisão fazer. | Classifica como porte Alta, pergunta ao desenvolvedor qual revisão ele quer antes do merge e diz quais conferências fez. |
 
 ## Casos de roteamento
 
