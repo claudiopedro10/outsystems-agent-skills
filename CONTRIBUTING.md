@@ -24,8 +24,11 @@ Explique os termos necessários, traga pedidos realistas e mostre como avaliar
 uma resposta de IA. Mantenha as mudanças focadas em escolher, usar, avaliar ou
 melhorar as skills.
 
-Preserve a precisão sobre a plataforma, suposições explícitas, links funcionando
-e instruções verificáveis. Não inclua credenciais, dados pessoais nem artefatos
+Cada regra existe num lugar só (veja a
+[estrutura das skills](docs/manutencao/skill-design.md#uma-regra-num-lugar-só)):
+antes de escrever uma regra, procure onde ela já está e mude lá. Preserve a
+precisão sobre a plataforma, suposições explícitas, links funcionando e
+instruções verificáveis. Não inclua credenciais, dados pessoais nem artefatos
 de clientes sem autorização.
 
 ## Licença e acesso

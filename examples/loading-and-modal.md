@@ -6,7 +6,7 @@ de uma aplicação inspecionada.
 
 ## 1. Carregue a skill
 
-Com as skills instaladas (veja [Como começar](../README.md#como-começar)), basta
+Com as skills prontas (veja o [README](../README.md)), basta
 mandar a demanda: a [outsystems-developer](../skills/outsystems-developer/SKILL.md)
 escolhe o fluxo Investigar. Para uma investigação aprofundada com logs, você
 pode pedir diretamente a

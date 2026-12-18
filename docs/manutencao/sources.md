@@ -42,7 +42,7 @@ fornecedores nem execução de todos os exemplos.
 - [Anúncio da OutSystems UI 3.0](https://www.outsystems.com/forums/discussion/107205/announcing-outsystems-ui-3-0/)
   no fórum oficial: tema novo para O11 e ODC, tema Classic mantido para apps existentes.
 - [ODC: Use MCP servers](https://success.outsystems.com/documentation/outsystems_developer_cloud/building_apps/build_ai_powered_apps/agentic_apps_in_odc/tools_and_connectors/use_mcp_servers/): consumo de ferramentas MCP externas por apps agênticos do ODC; não é um guia para um agente de código editar aplicações ODC ou O11.
-- Regras de camada (A1–A9) e prontidão O11 -> ODC em [camadas-e-odc.md](../../skills/outsystems-architecture/references/camadas-e-odc.md) (conferidas em 03/12/2026; páginas ODC de timers e portfolios reconfirmadas em 16/12/2026):
+- Regras de camada (C1–C9) e prontidão O11 -> ODC em [camadas-e-odc.md](../../skills/outsystems-architecture/references/camadas-e-odc.md) (conferidas em 03/12/2026; páginas ODC de timers e portfolios reconfirmadas em 16/12/2026):
   [Validating your application architecture (O11)](https://success.outsystems.com/documentation/11/app_architecture/designing_the_architecture_of_your_outsystems_applications/validating_your_application_architecture/),
   [Applying the Architecture Canvas to applications (O11)](https://success.outsystems.com/Support/Enterprise_Customers/Maintenance_and_Operations/Designing_the_Architecture_of_Your_OutSystems_Applications/Application_composition/Applying_the_Architecture_Canvas_to_applications),
   [Domain Driven Design with OutSystems (O11)](https://success.outsystems.com/documentation/11/app_architecture/outsystems_domain_driven_architecture/domain_driven_design_with_outsystems/),
@@ -99,5 +99,4 @@ pelo `runQuery`. Em 16/12/2026, com o commit
 descrever o auto arrange que roda antes de salvar e o limite de 300 s do Claude Code durante
 uma revisão no Compare-and-Merge. Em 17/12/2026, com o commit
 [`599c9cb`](https://github.com/OutSystems/outsystems11-mcp/tree/599c9cb), as skills passaram a
-orientar o subconjunto de C# aceito pelo `applyModelApiCode` no contrato MCP 6. Veja as auditorias de
-[6/11](audits/2026-11-06.md) e [24/11](audits/2026-11-24.md).
+orientar o subconjunto de C# aceito pelo `applyModelApiCode` no contrato MCP 6.
