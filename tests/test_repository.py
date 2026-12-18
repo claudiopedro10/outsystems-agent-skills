@@ -167,12 +167,12 @@ class RepositoryTests(unittest.TestCase):
             errors.extend(link_errors(ROOT, path))
         self.assertEqual(errors, [])
 
-    def test_each_skill_can_be_copied_independently(self):
+    def test_skill_links_stay_inside_skills_folder(self):
+        """As skills são instaladas juntas: um link pode ir de uma skill a outra, nunca para fora de skills/."""
+        root = ROOT / 'skills'
         errors = []
-        for name in sorted(SKILLS):
-            root = ROOT / 'skills' / name
-            for path in root.rglob('*.md'):
-                errors.extend(link_errors(root, path))
+        for path in root.rglob('*.md'):
+            errors.extend(link_errors(root, path))
         self.assertEqual(errors, [])
 
     def test_mcp_configs_point_to_servicestudio(self):
@@ -200,85 +200,88 @@ class RepositoryTests(unittest.TestCase):
             self.assertEqual(set(data['mcp_servers']), {'servicestudio'})
             self.assertEqual(data['mcp_servers']['servicestudio']['url'], default_url)
 
-    def test_skills_keep_session_rules_from_official(self):
-        """Regras do oficial que evitam token repetido, chamada sem token e loop no tempo esgotado."""
-        required = [
-            'createSessionToken',
-            '**uma única vez**',
-            'Reaproveite o mesmo token',
-            'omlRefreshReferences',
-            'getRoleExceptions',
-            '"input"',
-            'MCP error -32001',
-            'Request timed out',
-            'An OML edit session is already started',
-            'Nunca descarte',
-        ]
-        for name in sorted(SKILLS):
-            text = (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
-            flat = re.sub(r'\s+', ' ', text)
-            for phrase in required:
-                with self.subTest(skill=name, phrase=phrase):
-                    self.assertIn(phrase, flat)
-
-    def test_skills_keep_audit_and_secret_rules_from_official(self):
-        """Regras do contrato 3: quem alterou via runQuery e propriedades de site secretas."""
-        required = ['LastModifiedBy', 'lastChangedBy', 'Is secret', 'Service Center', 'contrato 3']
-        for name in sorted(SKILLS):
-            flat = re.sub(r'\s+', ' ', (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8'))
-            for phrase in required:
-                with self.subTest(skill=name, phrase=phrase):
-                    self.assertIn(phrase, flat)
-
-    def test_skills_keep_csharp_subset_rule_from_official(self):
-        """Contrato 6: o applyModelApiCode rejeita C# fora do subconjunto."""
-        for name in sorted(SKILLS):
-            flat = re.sub(r'\s+', ' ', (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8'))
-            for phrase in ['contrato 6', 'restrictionErrors', '`foreach` como único laço']:
-                with self.subTest(skill=name, phrase=phrase):
-                    self.assertIn(phrase, flat)
-
-    def test_skills_install_official_skill_from_the_right_place(self):
-        """Skill oficial ausente: instalar só do repositório oficial, nunca de endereço inventado."""
-        required = ['Se a skill oficial não estiver instalada', 'https://github.com/OutSystems/outsystems11-mcp',
-                    'nunca use outro endereço nem invente um', 'do projeto e fora do repositório', 'mostre o erro real']
-        for name in sorted(SKILLS):
-            flat = re.sub(r'\s+', ' ', (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8'))
-            for phrase in required:
-                with self.subTest(skill=name, phrase=phrase):
-                    self.assertIn(phrase, flat)
-        agents = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
-        for phrase in ['9. Skill oficial ausente', 'DeepSeek Harness (dsh)', '- insert:', 'mcp__servicestudio__createSessionToken']:
-            with self.subTest(arquivo='agents.md', phrase=phrase):
-                self.assertIn(phrase, agents)
-
-    def test_developer_keeps_flow_layout_rules(self):
-        """Layout de fluxo: passada por último, handler posicionado antes da cadeia, conferência e reorganização."""
-        skill = re.sub(r'\s+', ' ', (ROOT / 'skills/outsystems-developer/SKILL.md').read_text(encoding='utf-8'))
+    def test_mcp_reading_rules_from_official(self):
+        """Regras de conexão e leitura, num lugar só: token, formato, versões, tempo esgotado e skill oficial."""
+        flat = self.flat('skills/outsystems-developer/references/mcp-leitura.md')
         for phrase in [
-            'Layout dos fluxos (obrigatório antes do merge)',
-            'references/layout-de-fluxo.md',
-            'em cima do Start',
-            'última escrita antes do merge',
-            'Primeiro posicione o handler',
-            'Reorganizar um fluxo bagunçado',
-            'só muda posições',
-            'Comentários nas actions',
-            'Nenhuma linha passa de 50 caracteres',
-            'mais de 20 | 10',
-            'à esquerda da coluna principal',
-            'explicando os ramos no próprio comentário da decisão',
+            'createSessionToken', '**uma única vez**', 'Reaproveite o mesmo token', 'omlRefreshReferences',
+            'getRoleExceptions', '"input"', 'MCP error -32001', 'Request timed out', '11.55.91',
+            'Nunca chame nem procure uma ferramenta que o servidor não anuncia', 'isReference: true',
+            'uma leitura MCP por vez', '-32602', 'LastModifiedBy', 'lastChangedBy', 'getReferrers',
+            'nunca que nada usa o elemento', 'Nunca use PowerShell', 'Se a skill oficial não estiver instalada',
+            'https://github.com/OutSystems/outsystems11-mcp', 'nunca use outro endereço nem invente um',
+            'do projeto e fora do repositório', 'mostre o erro real', 'pergunte tudo no início',
         ]:
-            with self.subTest(arquivo='SKILL.md', phrase=phrase):
-                self.assertIn(phrase, skill)
-        reference = (ROOT / 'skills/outsystems-developer/references/layout-de-fluxo.md').read_text(encoding='utf-8')
-        for phrase in ['LAYOUT-CHECK failed', 'as ligações mudaram', 'PROBE:sobreposicoes=',
-                       'handlerNaFaixaPrincipal', 'screen.ScreenActions', 'IExceptionHandlerNode',
-                       'cruzamentos=', 'comentariosMinimo', 'string Quebrar', 'CreateConnector(alvo)']:
-            with self.subTest(arquivo='layout-de-fluxo.md', phrase=phrase):
-                self.assertIn(phrase, reference)
-        usage = (ROOT / 'docs/usage.md').read_text(encoding='utf-8')
-        self.assertIn('Fluxo bagunçado: pedir para reorganizar', usage)
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+
+    def test_mcp_editing_rules(self):
+        """Edição: sessão, C# do contrato 6, Site Property pergunta ao dev, escrita pela metade, publicar só com pedido."""
+        flat = self.flat('skills/outsystems-developer/references/mcp-edicao.md')
+        for phrase in [
+            'startOmlEditSession', 'contrato 6', 'restrictionErrors', '`foreach` como único laço',
+            'contrato 3', 'Is secret', 'Service Center',
+            'Não crie, altere, apague nem marque `Site Property` por conta própria',
+            'pergunte ao desenvolvedor como ele quer resolver e explique o porquê',
+            'An OML edit session is already started', 'Nunca descarte', 'layout-de-fluxo.md',
+            'padroes-code-quality.md', 'Publique só com autorização explícita',
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+
+    def test_every_specialist_points_to_shared_rules(self):
+        """Cada especialista lê as regras comuns da outsystems-developer em vez de copiá-las."""
+        refs = '../outsystems-developer/references/'
+        for name in sorted(SKILLS - {'outsystems-developer'}):
+            text = (ROOT / 'skills' / name / 'SKILL.md').read_text(encoding='utf-8')
+            for target in ('contexto-e-entrega.md', 'mcp-leitura.md', 'mcp-edicao.md'):
+                with self.subTest(skill=name, target=target):
+                    self.assertIn(refs + target, text)
+            with self.subTest(skill=name, rule='sem cópia do MCP'):
+                self.assertNotIn('createSessionToken', text)
+            with self.subTest(skill=name, rule='saída para a developer'):
+                self.assertIn('passe para a `outsystems-developer`', text)
+
+    def test_developer_is_lean_and_routes_to_references(self):
+        skill = self.flat('skills/outsystems-developer/SKILL.md')
+        for target in ('contexto-e-entrega.md', 'mcp-leitura.md', 'mcp-edicao.md', 'layout-de-fluxo.md',
+                       'padroes-code-quality.md', 'prints-e-delegacao.md', 'bdd.md'):
+            with self.subTest(target=target):
+                self.assertIn('references/' + target, skill)
+        for name in sorted(SKILLS - {'outsystems-developer'}):
+            with self.subTest(especialista=name):
+                self.assertIn(f'`{name}` |', skill)
+        self.assertNotIn('createSessionToken', skill)
+
+    def test_flow_layout_and_comment_rules(self):
+        """Layout de fluxo: passada por último, handler antes da cadeia, conferência, comentários e reorganização."""
+        flat = self.flat('skills/outsystems-developer/references/layout-de-fluxo.md')
+        for phrase in [
+            'em cima do Start', 'última escrita antes do merge', 'Primeiro posicione o handler',
+            'Reorganizar um fluxo bagunçado', 'só muda posições', 'Comentários nas actions',
+            'Nenhuma linha passa de 50 caracteres', 'mais de 20 | 10', 'à esquerda da coluna principal',
+            'explicando os ramos no próprio comentário da decisão', 'LAYOUT-CHECK failed',
+            'as ligações mudaram', 'PROBE:sobreposicoes=', 'handlerNaFaixaPrincipal', 'screen.ScreenActions',
+            'IExceptionHandlerNode', 'cruzamentos=', 'comentariosMinimo', 'string Quebrar',
+            'CreateConnector(alvo)', 'Sem nome de agente, "via MCP"',
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+        self.assertIn('Fluxo bagunçado: pedir para reorganizar', self.flat('docs/usage.md'))
+
+    def test_fixed_value_site_property_and_max_records_ask_the_developer(self):
+        """Decisões do dono: Max. Records e Site Property são perguntas ao desenvolvedor, com o porquê."""
+        cq = self.flat('skills/outsystems-developer/references/padroes-code-quality.md')
+        for phrase in ['Regra do valor fixo (número mágico)', 'exceto `0` e `1`',
+                       'pergunte ao desenvolvedor como limitar a consulta',
+                       'não crie nem altere a propriedade: pergunte ao desenvolvedor como ele quer resolver',
+                       'mesmo fora do escopo da tarefa', 'elemento Public só com confirmação do desenvolvedor']:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, cq)
+        self.assertNotIn('Marcar `Is Secret = Yes` em toda', cq)
+        sql = self.flat('skills/outsystems-sql-dba/SKILL.md')
+        self.assertIn('pergunte ao desenvolvedor como limitar a consulta', sql)
+        self.assertIn('regra-do-valor-fixo-número-mágico', sql)
 
     def test_frontend_keeps_scope_theme_and_style_guide_rules(self):
         """Front-end: só Reactive, tema descoberto antes de estilizar, Style Guide perguntado sem citar empresas."""
@@ -286,7 +289,7 @@ class RepositoryTests(unittest.TestCase):
         skill = re.sub(r'\s+', ' ', (root / 'SKILL.md').read_text(encoding='utf-8'))
         for phrase in ['Só `Reactive` e `ReactiveLibrary` estão no escopo', 'Classic ou novo tema (3.0)',
                        'não cite nomes de empresas, clientes ou marcas', 'mesmo fluxo da `outsystems-developer`',
-                       'CSS novo vai no Style Sheet do tema do módulo', 'Não use terminal, `curl` nem scripts']:
+                       'CSS novo vai no Style Sheet do tema do módulo']:
             with self.subTest(arquivo='SKILL.md', phrase=phrase):
                 self.assertIn(phrase, skill)
         theme = re.sub(r'\s+', ' ', (root / 'references/tema-classic-e-novo.md').read_text(encoding='utf-8'))
@@ -298,8 +301,6 @@ class RepositoryTests(unittest.TestCase):
         for phrase in ['`main-content`, `sidebar`', '.app-tema-inicio { }', '`.layout.blank`', 'WCAG AA']:
             with self.subTest(arquivo='css-tema-e-acessibilidade.md', phrase=phrase):
                 self.assertIn(phrase, css)
-        developer = (ROOT / 'skills/outsystems-developer/SKILL.md').read_text(encoding='utf-8')
-        self.assertIn('`outsystems-frontend` |', developer)
 
     def test_architecture_warns_about_moving_modules_with_data(self):
         skill = (ROOT / 'skills/outsystems-architecture/SKILL.md').read_text(encoding='utf-8')
@@ -309,21 +310,64 @@ class RepositoryTests(unittest.TestCase):
         for text in ('Move to', 'Clone', 'recortar e colar', 'rollback', 'Comunidade', 'Parceiro'):
             self.assertIn(text, ref)
         self.assertIn('tabelas novas e vazias', core)
+        layers = (ROOT / 'skills/outsystems-architecture/references/camadas-e-odc.md').read_text(encoding='utf-8')
+        self.assertIn('Regras de camada (C1–C9)', layers)
+        self.assertNotRegex(layers, r'\| A[1-9] \|')
 
-    def test_always_on_block_has_session_rules(self):
-        flat = re.sub(r'\s+', ' ', (ROOT / 'docs/agents.md').read_text(encoding='utf-8'))
-        for phrase in ['createSessionToken uma única vez', 'MCP error -32001', 'sessionToken em toda chamada']:
+    def test_agents_md_routes_every_skill_and_stays_short(self):
+        """O AGENTS.md é o único arquivo sempre ativo: escolhe a skill e aponta para as regras, sem copiá-las."""
+        text = (ROOT / 'AGENTS.md').read_text(encoding='utf-8')
+        for name in sorted(SKILLS):
+            with self.subTest(skill=name):
+                self.assertIn(f'`{name}`', text)
+        flat = re.sub(r'\s+', ' ', text)
+        for phrase in ['somente pelas ferramentas MCP', 'mcp-leitura.md', 'mcp-edicao.md',
+                       'skills/<nome>/SKILL.md', 'CONTRIBUTING.md', 'Nunca publique']:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, flat)
+        self.assertLess(len(text.splitlines()), 60)
+        self.assertEqual((ROOT / 'CLAUDE.md').read_text(encoding='utf-8').strip(), '@AGENTS.md')
+        self.assertIn('AGENTS.md', (ROOT / '.github/copilot-instructions.md').read_text(encoding='utf-8'))
+
+    def test_install_doc_covers_agents(self):
+        flat = self.flat('docs/agents.md')
+        for phrase in ['Instalar em outro projeto', 'servicestudio-mcp-oml', 'serverUrl', '@AGENTS.md',
+                       'DeepSeek Harness (dsh)', '- insert:', 'mcp__servicestudio__createSessionToken',
+                       'git pull --ff-only']:
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, flat)
+        readme = self.flat('README.md')
+        self.assertIn('Instalar em outro projeto', readme)
+        self.assertIn('http://127.0.0.1:41820/mcp', readme)
+
+    def test_no_long_paragraph_is_repeated(self):
+        """Cada regra num lugar só: nenhum parágrafo longo aparece em dois arquivos ou duas vezes no mesmo."""
+        seen = {}
+        repeated = []
+        for path in self.markdown_files():
+            for paragraph in re.split(r'\n\s*\n', path.read_text(encoding='utf-8')):
+                flat = re.sub(r'\s+', ' ', paragraph).strip()
+                # A tabela "Antes de começar" das especialistas é só ponteiro e pode se repetir.
+                if len(flat) < 160 or '../outsystems-developer/references/' in flat:
+                    continue
+                if flat in seen:
+                    repeated.append(f'{path.relative_to(ROOT)} = {seen[flat]}: {flat[:70]}')
+                else:
+                    seen[flat] = path.relative_to(ROOT)
+        self.assertEqual(repeated, [])
 
     def test_claude_settings_enable_servicestudio(self):
         data = json.loads((ROOT / '.claude/settings.json').read_text(encoding='utf-8'))
         self.assertIn('servicestudio', data.get('enabledMcpjsonServers', []))
 
     @staticmethod
+    def flat(relative):
+        return re.sub(r'\s+', ' ', (ROOT / relative).read_text(encoding='utf-8'))
+
+    @staticmethod
     def markdown_files():
-        return [*ROOT.glob('*.md'), * (ROOT / 'docs').rglob('*.md'),
-                * (ROOT / 'examples').rglob('*.md'), * (ROOT / 'skills').rglob('*.md')]
+        return [*ROOT.glob('*.md'), *(ROOT / '.github').rglob('*.md'), *(ROOT / 'docs').rglob('*.md'),
+                *(ROOT / 'examples').rglob('*.md'), *(ROOT / 'skills').rglob('*.md')]
 
 
 if __name__ == '__main__':
