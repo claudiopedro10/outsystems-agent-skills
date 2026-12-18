@@ -73,6 +73,10 @@ Para o agente não travar no meio da tarefa:
 
 Estas situações parecem erro de conexão, mas não são:
 
+- **Porta trocada.** `ConnectionRefused` ou `Failed to reconnect to
+  servicestudio` quando o servidor está **Running**: o Service Studio está em
+  outra porta. Veja [porta e ambiente](#porta-e-ambiente).
+
 - **Pedido de aprovação esperando.** A primeira chamada fica parada até você
   aprovar o pedido na janela do Service Studio, que pode estar atrás de outras
   janelas.
@@ -116,9 +120,39 @@ As skills deste repositório mandam o agente **não** seguir essas partes.
 http://127.0.0.1:<PORTA>/mcp
 ```
 
-Troque `<PORTA>` pela porta que aparece no seu Service Studio. Por exemplo,
-pode aparecer `41820`, mas a porta não é fixa. Se você mudar a porta, atualize
-também a configuração do agente.
+Troque `<PORTA>` pela porta que aparece no seu Service Studio. Normalmente é
+`41820`, mas ela não é fixa: veja [porta e ambiente](#porta-e-ambiente).
+
+### Porta e ambiente
+
+Cada Service Studio aberto liga o seu próprio servidor MCP. Ele tenta a
+`41820` e, se ela estiver ocupada (outro Service Studio aberto, uma sessão que
+não fechou direito ou outro programa), usa a próxima livre, até 20 portas
+adiante (referência `mcp-design-choices.md` da skill oficial). Com dois Service
+Studio abertos, por exemplo um no DEV e outro no QA, quem abriu primeiro fica
+com a `41820`; amanhã pode ser o contrário.
+
+O agente fica ligado a **um** Service Studio por vez, pelo servidor
+`servicestudio`. Para trabalhar no outro ambiente:
+
+1. Copie o endereço da janela **Edit > MCP Server** (botão **Copy**) do Service
+   Studio logado no ambiente que você quer e mande para o agente. Ele troca
+   sozinho só a URL no arquivo de MCP dele, sem terminal.
+2. Recarregue o agente e aprove a conexão de novo no Service Studio.
+3. O agente diz em qual ambiente está (quando o servidor tem `searchApps`) e
+   pede a sua confirmação antes da primeira alteração. Na 11.55.91 a 11.55.98
+   sem `searchApps`, o MCP não informa o ambiente: confira você.
+
+Para não precisar descobrir a porta toda vez, escolha uma porta fixa para cada
+ambiente na janela **Edit > MCP Server** antes de ligar o servidor (por exemplo,
+`41820` no DEV e `41821` no QA). Mesmo assim, o agente confirma o ambiente pelo
+MCP, porque o número da porta não prova nada. No clone deste repositório, a URL
+trocada aparece no `git status` do arquivo de MCP; ela não atrapalha o
+`git pull`, a menos que o mesmo arquivo mude no repositório.
+
+Se quiser saber quem ocupa uma porta, rode você mesmo no Windows
+`netstat -ano | findstr :4182` e confira o PID no Gerenciador de Tarefas. Esse
+comando é para você, não para o agente.
 
 ## 2. Registrar o endereço no agente
 
@@ -127,7 +161,7 @@ encontram o servidor `servicestudio`. Nos outros casos, use o arquivo pronto do
 seu agente na [instalação por agente](agents.md#escolha-a-sua-configuração):
 copie o arquivo em vez de digitar ou colar o JSON, porque colar trechos do chat
 é a causa mais comum de arquivo quebrado. Se a porta no Service Studio não for
-`41820`, troque só o número na URL. Depois recarregue o agente (no VS Code:
+`41820`, troque só o número na URL, ou mande o endereço para o agente trocar. Depois recarregue o agente (no VS Code:
 **Developer: Reload Window**) e aprove o servidor `servicestudio`.
 
 - **Outros hosts com MCP (Gemini CLI, Kimi etc.):** use a configuração de

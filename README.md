@@ -14,7 +14,8 @@ Gemini, Kimi, DeepSeek e outros agentes com skills e MCP.
    todos os que a tarefa precisar. Veja as
    [versões do Service Studio](docs/service-studio-mcp.md#versão-do-servidor-o-contrato-mcp).
 2. Ligue o servidor em **Edit > MCP Server** e confira o endereço. Normalmente é
-   `http://127.0.0.1:41820/mcp`.
+   `http://127.0.0.1:41820/mcp`; com outro Service Studio aberto, a porta muda.
+   Veja [porta e ambiente](docs/service-studio-mcp.md#porta-e-ambiente).
 
 ## Opção 1: clonar e usar
 
@@ -30,8 +31,8 @@ Abra a pasta clonada no seu agente e mande a demanda. O `AGENTS.md` da raiz
   no agente e a conexão na janela do Service Studio.
 - **Codex, Antigravity e Copilot CLI** guardam o MCP numa configuração do
   usuário: faça uma vez o passo de MCP da [instalação por agente](docs/agents.md#escolha-a-sua-configuração).
-- Se a porta no Service Studio não for `41820`, troque só a URL no arquivo de
-  MCP do seu agente.
+- Se a porta no Service Studio não for `41820`, mande o endereço da janela para
+  o agente: ele troca só a URL no arquivo de MCP dele.
 - A skill oficial da OutSystems, `servicestudio-mcp-oml`, é instalada pelo
   próprio agente na primeira tarefa, a partir do
   [repositório oficial](https://github.com/OutSystems/outsystems11-mcp).

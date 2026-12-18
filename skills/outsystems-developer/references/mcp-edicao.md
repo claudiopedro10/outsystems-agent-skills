@@ -7,6 +7,11 @@ Para preparar a edição, fazer o merge e validar, siga a skill oficial
 
 ## Antes de editar
 
+- **Confirme o ambiente.** Antes da primeira escrita, diga em qual ambiente o
+  módulo está (o `environment` do `searchApps`, ou "não confirmado pelo MCP" no
+  perfil `listApps`) e peça para o desenvolvedor confirmar que é o ambiente
+  certo. Sem a confirmação, não escreva. Veja
+  [porta e ambiente](mcp-leitura.md#porta-e-ambiente).
 - Inspecione antes o fluxo afetado e os consumidores e faça a menor mudança
   justificada.
 - Em findings ou débitos técnicos (por exemplo, do AI Mentor), confirme o
