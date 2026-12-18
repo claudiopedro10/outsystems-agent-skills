@@ -6,9 +6,9 @@ a ponta, e não um teste executado em ambiente real.*
 
 ## 1. Pedido inicial (objetivo, escopo, base e ambiente)
 
-O desenvolvedor informa o módulo, o objetivo e ativa o **perfil estrito
-opcional** (spec prévia e restrição de ambiente). Merge e publicação ficam
-sempre com a pessoa, em qualquer perfil:
+O desenvolvedor informa o módulo, o objetivo, ativa o **perfil estrito
+opcional** (spec prévia e restrição de ambiente) e deixa explícito no pedido
+que vai fazer o merge e a publicação:
 
 ```text
 Plataforma: OutSystems 11 (Core)
@@ -63,16 +63,13 @@ Com o ambiente e a spec confirmados, o agente aplica no `staged` seguindo
 [MCP: edição](../skills/outsystems-developer/references/mcp-edicao.md) e
 [layout de fluxo](../skills/outsystems-developer/references/layout-de-fluxo.md).
 
-**Se acontecer timeout de escrita:** o agente para na primeira ocorrência,
-confirma se o Service Studio está livre e **verifica o estado completo** —
-tanto a `Site Property` `LimiteHorasCancelamento` quanto o fluxo inteiro de
-`CancelarPedidoRascunho` (nós, ligações e validação), pois a existência da ação
-sozinha não prova conclusão:
-
-- **completa** → segue para a revisão;
-- **comprovadamente ausente** → repete só a operação faltante após confirmação;
-- **parcial ou incerta** → para e devolve o controle sem duplicar nem descartar
-  a sessão ([escrita pela metade](../skills/outsystems-developer/references/mcp-edicao.md#escrita-pela-metade)).
+**Se acontecer timeout de escrita:** o agente para e aguarda a pessoa
+confirmar que o Service Studio está livre
+([tempo esgotado](../skills/outsystems-developer/references/mcp-leitura.md#tempo-esgotado-não-é-falha-de-conexão)
+e [escrita pela metade](../skills/outsystems-developer/references/mcp-edicao.md#escrita-pela-metade)).
+Após a confirmação, a leitura da sessão mostra que `LimiteHorasCancelamento`
+já existe, mas faltam ligações na action `CancelarPedidoRascunho`: o agente
+apresenta a diferença encontrada e para sem reaplicar.
 
 ## 5. Revisão de risco alto e retorno seguro
 

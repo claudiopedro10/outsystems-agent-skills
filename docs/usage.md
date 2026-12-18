@@ -140,11 +140,9 @@ sucesso, o de erro e a execução repetida. Veja a
 ## Fluxo seguro de trabalho
 
 Para mudanças reais em módulos OutSystems, os diagramas abaixo resumem o ciclo
-completo: onde o agente para, onde entram as revisões e quais etapas ficam
-sempre com a pessoa. Em qualquer perfil (padrão ou estrito), **merge no
-Compare-and-Merge e publicação são executados pela pessoa**; o agente prepara
-no `staged`, entrega o resumo do que conferir e faz a releitura pós-merge antes
-da publicação (regras detalhadas em
+completo: onde o agente para, onde entram as revisões e quais etapas ficam com
+a pessoa. Neste fluxo seguro, com ou sem o perfil estrito, você faz o merge e
+publica. Entre essas etapas, o agente confere o resultado do merge (detalhes em
 [MCP: edição](../skills/outsystems-developer/references/mcp-edicao.md)).
 
 ### Visão geral do fluxo
@@ -206,17 +204,16 @@ sequenceDiagram
 
 - **Só diagnóstico ou correção já existente:** encerra com os fatos
   verificados, sem abrir sessão de edição.
-- **Timeout de escrita:** para e verifica o estado real antes de decidir — se a
-  mudança já estiver **completa**, segue para revisão; se estiver
-  **comprovadamente ausente**, repete só a operação faltante após confirmação;
-  se estiver **parcial ou incerta**, para e devolve o controle (detalhes em
-  [escrita pela metade](../skills/outsystems-developer/references/mcp-edicao.md#escrita-pela-metade)).
+- **Timeout de escrita:** se a escrita ficar sem resposta, confira se o Studio
+  está livre e avise o agente. Veja
+  [tempo esgotado](../skills/outsystems-developer/references/mcp-leitura.md#tempo-esgotado-não-é-falha-de-conexão)
+  e [escrita pela metade](../skills/outsystems-developer/references/mcp-edicao.md#escrita-pela-metade).
 - **Divergência na releitura pós-merge:** para antes da publicação se algo
   divergir do aprovado ou surgir erro novo
   ([depois do merge](../skills/outsystems-developer/references/mcp-edicao.md#depois-do-merge)).
-- **Dúvida de negócio, ambiente ou valor fixo sem origem:** pausa só o trecho
-  dependente e pergunta antes de editar
-  ([antes de editar](../skills/outsystems-developer/references/mcp-edicao.md#antes-de-editar)).
+- **Dúvida de negócio, ambiente ou valor fixo sem origem:** veja
+  [perguntar e avançar](../skills/outsystems-developer/references/contexto-e-entrega.md#perguntar-e-avançar)
+  e [antes de editar](../skills/outsystems-developer/references/mcp-edicao.md#antes-de-editar).
 
 ### Revisão proporcional ao risco
 
