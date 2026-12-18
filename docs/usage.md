@@ -1,5 +1,10 @@
 # Primeiro uso
 
+**Rota rápida:** 1) [prepare o ambiente](#passo-1-preparar) → 2) teste uma
+[leitura simples sem editar](../examples/mcp-read-server-action.md) → 3) siga o
+[fluxo seguro de trabalho](#fluxo-seguro-de-trabalho) abaixo para mudanças
+reais.
+
 ## O que é uma skill?
 
 Um **prompt** é o pedido que você manda para um assistente de IA. Uma **skill**
@@ -131,6 +136,108 @@ testado em execução. Confira as mudanças no Compare and Merge antes de aceita
 Uma explicação confiante não é prova: confira em desenvolvimento o caminho de
 sucesso, o de erro e a execução repetida. Veja a
 [avaliação](manutencao/evaluation.md) para casos e limites.
+
+## Fluxo seguro de trabalho
+
+Para mudanças reais em módulos OutSystems, os diagramas abaixo resumem o ciclo
+completo: onde o agente para, onde entram as revisões e quais etapas ficam
+sempre com a pessoa. Em qualquer perfil (padrão ou estrito), **merge no
+Compare-and-Merge e publicação são executados pela pessoa**; o agente prepara
+no `staged`, entrega o resumo do que conferir e faz a releitura pós-merge antes
+da publicação (regras detalhadas em
+[MCP: edição](../skills/outsystems-developer/references/mcp-edicao.md)).
+
+### Visão geral do fluxo
+
+```mermaid
+flowchart TD
+    A["Demanda (Passo 2)"] --> B["Leitura do módulo (Passo 3)"]
+    B --> C{"Só diagnóstico ou correção já existe?"}
+    C -- "Sim" --> P1["Parar com diagnóstico e evidências"]
+    C -- "Não" --> D["Spec curta (opcional / perfil estrito)"]
+    D --> E{"Aprovação humana (Passo 4)"}
+    E -- "Ajustar escopo" --> D
+    E -- "Aprovado" --> F["Aplicar no staged em DEV (Passo 5)"]
+    F --> T{"Timeout de escrita?"}
+    T -- "Sim" --> P2["Parar e verificar estado"]
+    T -- "Não" --> G["Revisões por risco (qualidade / SQL / segurança)"]
+    G --> R{"Ajustes necessários?"}
+    R -- "Sim" --> F
+    R -- "Não" --> H1["Merge no Compare-and-Merge (humano)"]
+    H1 --> H2["Releitura pós-merge e validação (agente)"]
+    H2 --> V{"Divergência?"}
+    V -- "Sim" --> P3["Parar antes de publicar"]
+    V -- "Não" --> H3["Publish (humano)"]
+    H3 --> I["Validação pós-publish (painel Code Quality + runtime, pessoa)"]
+    I --> J["Evidência final"]
+```
+
+### Quem faz o quê (implementação autorizada, sem pendências)
+
+Este caminho começa só depois de resolver dúvidas, confirmar o alvo e decidir
+implementar. Se o pedido for só diagnóstico ou a correção já existir no módulo,
+o fluxo encerra no diagrama anterior sem abrir sessão de edição.
+
+```mermaid
+sequenceDiagram
+    participant Pessoa
+    participant Agente
+    participant Studio as Service Studio / MCP
+
+    Pessoa->>Agente: Envia demanda (módulo, objetivo, ambiente)
+    Agente->>Studio: Lê módulo aberto (só MCP)
+    Studio-->>Agente: Retorna modelo atual
+    Agente-->>Pessoa: Propõe mudança e confirma escopo
+    Pessoa->>Agente: Aprova escopo e confirma ambiente (DEV)
+    Agente->>Studio: Aplica no staged e valida modelo
+    Studio-->>Agente: Validação e leitura no staged
+    Agente-->>Pessoa: Revisão por risco e resumo do merge
+    Pessoa->>Studio: Revisa e aceita merge (Compare-and-Merge)
+    Agente->>Studio: Relê elementos e validação pós-merge
+    Studio-->>Agente: Confirma módulo após merge
+    Agente-->>Pessoa: Confirma merge sem divergência
+    Pessoa->>Studio: Publica em DEV
+    Pessoa->>Pessoa: Confere painel Code Quality e testa app
+    Pessoa-->>Agente: Informa resultado em runtime
+    Agente-->>Pessoa: Evidência final (staged, merge, publish, teste)
+```
+
+### Pontos de parada segura
+
+- **Só diagnóstico ou correção já existente:** encerra com os fatos
+  verificados, sem abrir sessão de edição.
+- **Timeout de escrita:** para e verifica o estado real antes de decidir — se a
+  mudança já estiver **completa**, segue para revisão; se estiver
+  **comprovadamente ausente**, repete só a operação faltante após confirmação;
+  se estiver **parcial ou incerta**, para e devolve o controle (detalhes em
+  [escrita pela metade](../skills/outsystems-developer/references/mcp-edicao.md#escrita-pela-metade)).
+- **Divergência na releitura pós-merge:** para antes da publicação se algo
+  divergir do aprovado ou surgir erro novo
+  ([depois do merge](../skills/outsystems-developer/references/mcp-edicao.md#depois-do-merge)).
+- **Dúvida de negócio, ambiente ou valor fixo sem origem:** pausa só o trecho
+  dependente e pergunta antes de editar
+  ([antes de editar](../skills/outsystems-developer/references/mcp-edicao.md#antes-de-editar)).
+
+### Revisão proporcional ao risco
+
+| Porte | Exemplos | Conferência recomendada antes do merge |
+| --- | --- | --- |
+| **Leve** | `Description`, `Label`, texto de comentário sem impacto em lógica | Diff no escopo esperado e validação limpa |
+| **Média** | Lógica de action, `Aggregate`, fluxo, tela ou bloco | Leve + layout, comentários, valores fixos e [padrões do Code Quality](../skills/outsystems-developer/references/padroes-code-quality.md) |
+| **Alta** | `Advanced SQL`, transação/`CommitTransaction`, timer, integração, autorização/segurança ou PII | Média + revisão dos itens aplicáveis (SQL só quando houver SQL; segurança/autorização) e conferência independente quando possível |
+
+### Perfil estrito opcional
+
+Para equipes ou demandas críticas, acrescente no pedido:
+
+- **Spec curta antes de editar:** nenhuma escrita começa antes da aprovação do
+  escopo e da diferença esperada.
+- **Separação de ambientes:** edição só em **DEV**; leitura em
+  **QA/Homologação** sem sessão de edição; **produção** nunca via agente.
+
+Para deixar a fronteira explícita já no pedido, inclua:
+`Pare no staged. Eu reviso, faço o merge e publico.` Veja tudo encadeado no
+[exemplo de implementação segura](../examples/fluxo-implementacao-segura.md).
 
 ## Fluxo bagunçado: pedir para reorganizar
 
