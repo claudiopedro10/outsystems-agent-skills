@@ -225,7 +225,12 @@ class RepositoryTests(unittest.TestCase):
         ]:
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, flat)
-        self.assertIn('**Confirme o ambiente.**', self.flat('skills/outsystems-developer/references/mcp-edicao.md'))
+        edicao = self.flat('skills/outsystems-developer/references/mcp-edicao.md')
+        for phrase in ['**Confirme o ambiente.**', '**Produção nunca.**', '`prd`, `prod`, `producao`',
+                       'Spec antes de editar, quando o desenvolvedor pedir', 'depois do "ok" dele',
+                       'pergunte sempre ao desenvolvedor', '### Porte da mudança e revisão']:
+            with self.subTest(arquivo='mcp-edicao.md', phrase=phrase):
+                self.assertIn(phrase, edicao)
         self.assertIn('### Porta e ambiente', self.flat('docs/service-studio-mcp.md'))
 
     def test_mcp_editing_rules(self):

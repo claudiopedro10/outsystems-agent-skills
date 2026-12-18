@@ -12,6 +12,15 @@ Para preparar a edição, fazer o merge e validar, siga a skill oficial
   perfil `listApps`) e peça para o desenvolvedor confirmar que é o ambiente
   certo. Sem a confirmação, não escreva. Veja
   [porta e ambiente](mcp-leitura.md#porta-e-ambiente).
+- **Produção nunca.** Se o host do ambiente tiver `prd`, `prod`, `producao`,
+  `produção` ou `production`, trate como produção: não escreva, mesmo que a
+  pessoa confirme o ambiente, e peça para ela conectar o agente a um ambiente
+  de desenvolvimento. Sem `searchApps`, vale só a confirmação acima.
+- **Spec antes de editar, quando o desenvolvedor pedir** (por exemplo, "me
+  mande a spec antes de editar"). Depois das leituras, entregue uma spec curta:
+  o que muda, o que fica igual, contratos afetados, o
+  [porte da mudança](#porte-da-mudança-e-revisão) e as perguntas em aberto. Só
+  abra a sessão de edição depois do "ok" dele.
 - Inspecione antes o fluxo afetado e os consumidores e faça a menor mudança
   justificada.
 - Em findings ou débitos técnicos (por exemplo, do AI Mentor), confirme o
@@ -62,9 +71,23 @@ porquê**. Só siga o caminho que ele escolher. Se ele pedir para você fazer:
    conferência zerada, não faça `omlMerge`.
 2. **Code Quality e valores fixos:** confira os padrões tocados pela mudança em
    [padrões do Code Quality](padroes-code-quality.md).
-3. Respeite as configurações de revisão do Service Studio e qualquer limite de
+3. **Porte e revisão:** classifique a mudança pela tabela abaixo e **pergunte
+   sempre ao desenvolvedor** qual revisão ele quer antes do merge. Faça as
+   conferências do porte escolhido e diga quais fez.
+4. Respeite as configurações de revisão do Service Studio e qualquer limite de
    merge definido pelo desenvolvedor. Lembre que a escrita pelo MCP ainda é Beta:
    a pessoa deve conferir as mudanças no Compare-and-Merge antes de aceitar.
+
+### Porte da mudança e revisão
+
+| Porte | Exemplos | Conferência antes do merge |
+| --- | --- | --- |
+| Leve | `Description`, `Label`, texto de mensagem ou comentário, sem mudar lógica | Diff só no escopo pedido e TrueChange sem erro novo |
+| Média | Lógica de action, `Aggregate`, fluxo, Screen ou Block | Leve + valores fixos, padrões do Code Quality e casos de borda |
+| Alta | `Advanced SQL`, transação (`CommitTransaction`), timer, integração, segurança ou dados pessoais | Média + revisão da skill especialista (`outsystems-sql-dba`, `outsystems-security` ou `outsystems-foundation`) |
+
+O layout e os comentários do item 1 valem em qualquer porte sempre que a escrita
+mexe em nós.
 
 ## Escrita pela metade
 
