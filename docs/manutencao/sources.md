@@ -22,14 +22,14 @@ fornecedores nem execução de todos os exemplos.
   Os arquivos de configuração deste repositório (`.mcp.json`, `.vscode/mcp.json`,
   `.cursor/mcp.json`, `.kiro/settings/mcp.json` e `mcp/`) são cópias dos oficiais,
   conferidas no commit [`599c9cb`](https://github.com/OutSystems/outsystems11-mcp/tree/599c9cb)
-  em 17 de dezembro de 2026. Ao atualizar, copie de novo e rode os testes.
+  em 19 de dezembro de 2026 (sem mudanças desde 17/12). Ao atualizar, copie de novo e rode os testes.
 - [Contratos MCP do Service Studio](https://github.com/OutSystems/outsystems11-mcp/blob/main/servicestudio-mcp-oml/reference/contracts.md):
   ferramentas de cada versão a partir da 11.55.91.
 - [OutSystems UI (repositório oficial)](https://github.com/OutSystems/outsystems-ui), licença BSD-3:
   o [guia de migração de CSS para o novo tema](https://github.com/OutSystems/outsystems-ui/blob/dev/THEME-MIGRATION-GUIDE.md)
   e o [catálogo para IA](https://github.com/OutSystems/outsystems-ui/tree/dev/docs-ai) apoiam a skill
   `outsystems-frontend` (tema Classic ou novo, variáveis, classes utilitárias e acessibilidade).
-  Conferidos no commit `f05281b` em 17/12/2026. A skill `frontend-design` desse repositório
+  Conferidos no commit `4ff0f6a` em 19/12/2026. A skill `frontend-design` desse repositório
   é uma cópia da skill genérica da Anthropic e não foi usada: as orientações dela (fontes e
   layouts fora do padrão) conflitam com o tema da OutSystems UI.
 - Referências de UI da skill oficial O11 MCP (licença MIT, commit `599c9cb`):
