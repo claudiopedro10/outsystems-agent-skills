@@ -48,13 +48,20 @@ passada completa sem pedido.
   handler movido depois deixa a cadeia para trás, sobreposta ao fluxo.
 
 **Conferência antes do merge.** Rode a conferência (trecho 3 da referência,
-só leitura) e mostre os números no relatório final.
+só leitura) com o `modo` certo: `"criado"` para action criada nesta tarefa ou
+reorganizada a pedido, `"insercao"` para inserção local numa action existente.
+A trava é a linha que o probe devolve: faça `omlMerge` só se o **último** probe
+da sessão começar com `PROBE:GATE=OK` e não houver nenhuma escrita depois dele.
+Qualquer `applyModelApiCode` depois do probe pede um probe novo. Copie a linha
+`PROBE:` inteira no relatório final. Os critérios que o `GATE` aplica:
 - Fluxo criado ou reorganizado: `sobreposicoes`, `setasSubindo`,
   `handlerNaFaixaPrincipal` e `comentariosComLinhaLonga` precisam dar zero, e
   `comentarios` precisa chegar ao `comentariosMinimo`.
 - Fluxo existente com inserção local: `sobreposicoes` precisa dar zero, e
-  também `handlerNaFaixaPrincipal` do handler que você criou.
-- Se falhar, corrija sozinho e confira de novo antes de fazer o merge. Só
+  também `handlerNaFaixaPrincipal` do handler que você criou. O probe não sabe
+  qual handler é novo: confira esse item você mesmo e diga no relatório.
+- Com `GATE=BLOQUEADO[...]`, corrija sozinho o que está entre colchetes e rode
+  o probe de novo antes de fazer o merge. Só
   pergunte à pessoa quando a passada parar com nós que ela não consegue
   posicionar.
 - `cruzamentos`, `linhaSobreNo` e `cruzamentosDeCiclo` não travam o merge, mas
@@ -128,7 +135,9 @@ ramos empilhados numa coluna, linhas cruzando), use o fluxo
    renomeia, não apaga, não cria e não religa nós. Ela também compara as
    ligações antes e depois e para com `LAYOUT-CHECK failed` se alguma mudar.
    Os comentários vão para perto do nó que explicam, como na criação.
-3. Rode a conferência de novo e faça o merge só com tudo zerado. Depois, uma
+3. Rode a conferência de novo (`modo = "criado"`) e faça o merge só com
+   `GATE=OK`. No passo 1, o `GATE=BLOQUEADO` é esperado: é o registro do antes.
+   Depois, uma
    leitura de confirmação deve mostrar as mesmas mensagens do TrueChange de
    antes.
 4. Informe o antes e o depois da conferência e lembre que o layout manual
@@ -152,7 +161,9 @@ MCP rejeita reflexão e imports fora da Model API.
 envie como estão: no trecho 1, parta do `examples/LayoutActionFlow.cs` atual da
 skill oficial (já reescrito para o subconjunto, sem os ajustes desta
 referência); nos trechos 3 e 4, reescreva com `foreach`, uma `List` como pilha e
-os helpers em linha, mantendo as mesmas conferências e regras de posição. O
+os helpers em linha, mantendo as mesmas conferências e regras de posição. No
+trecho 3, mantenha também a variável `modo` e o cálculo do `GATE`: sem eles a
+trava some. O
 trecho 2 não usa essas construções. Até o contrato 5, os trechos rodam como
 estão.
 
@@ -459,7 +470,10 @@ eSpace => {
 
 Rode antes do `omlMerge`, na mesma sessão de edição. O trecho termina com o
 throw-probe da skill oficial, então não altera nada e devolve os números em
-`exceptionMessage`:
+`exceptionMessage`. A mensagem começa com `PROBE:GATE=OK` ou
+`PROBE:GATE=BLOQUEADO[...]`, com o que falhou entre colchetes, pelo critério da
+tabela no fim deste trecho. No código, troque a linha da action e ajuste o
+`modo`. O que cada número mede:
 
 - `sobreposicoes`: dois nós de fluxo a menos de meia coluna (914) na horizontal
   e a menos de meia linha (685) na vertical se cobrem na tela. A comparação é
@@ -480,6 +494,7 @@ throw-probe da skill oficial, então não altera nada e devolve os números em
 ```csharp
 eSpace => {
     var nodes = eSpace.ServerActions.Named("NomeDaAction").Nodes.ToList();   // troque pela action
+    var modo = "criado";   // "criado" (nova ou reorganizada a pedido) ou "insercao" (existente, inserção local)
     var flow = nodes.Where(n => !(n is OutSystems.Model.Logic.Nodes.ICommentNode)).ToList();
     string L(OutSystems.Model.Logic.Nodes.IActionNode n) => n.GetType().Name + "@" + n.HorizontalPosition + "," + n.VerticalPosition;
 
@@ -549,7 +564,17 @@ eSpace => {
     var comments = nodes.OfType<OutSystems.Model.Logic.Nodes.ICommentNode>().ToList();
     int longLines = comments.Count(c => (c.Text ?? "").Split('\n').Any(l => l.TrimEnd('\r').Length > 50));
 
-    throw new Exception("PROBE:sobreposicoes=" + overlaps.Count + " [" + string.Join(",", overlaps)
+    // 6) Trava: o veredito que libera o merge, pela tabela abaixo.
+    var bloqueios = new List<string>();
+    if (modo != "criado" && modo != "insercao") bloqueios.Add("modoInvalido");
+    if (overlaps.Count > 0) bloqueios.Add("sobreposicoes");
+    if (modo == "criado" && upward.Count > 0) bloqueios.Add("setasSubindo");
+    if (modo == "criado" && handlerInMain.Count > 0) bloqueios.Add("handlerNaFaixaPrincipal");
+    if (longLines > 0) bloqueios.Add("comentariosComLinhaLonga");
+    if (comments.Count < minComments) bloqueios.Add("comentariosAbaixoDe" + minComments);
+    var gate = bloqueios.Count == 0 ? "OK" : "BLOQUEADO[" + string.Join(",", bloqueios) + "]";
+
+    throw new Exception("PROBE:GATE=" + gate + ";sobreposicoes=" + overlaps.Count + " [" + string.Join(",", overlaps)
         + "];setasSubindo=" + upward.Count + " [" + string.Join(",", upward)
         + "];handlerNaFaixaPrincipal=" + handlerInMain.Count + " [" + string.Join(",", handlerInMain)
         + "];cruzamentos=" + crossings.Count + " [" + string.Join(",", crossings)

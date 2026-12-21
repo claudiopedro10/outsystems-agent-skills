@@ -67,8 +67,9 @@ porquê**. Só siga o caminho que ele escolher. Se ele pedir para você fazer:
 ## Antes do merge
 
 1. **Layout e comentários:** toda escrita que cria, religa ou move nós de uma
-   action segue [layout de fluxo e comentários](layout-de-fluxo.md). Sem a
-   conferência zerada, não faça `omlMerge`.
+   action segue [layout de fluxo e comentários](layout-de-fluxo.md). Sem
+   `PROBE:GATE=OK` no último probe da conferência, sem escrita depois dele,
+   não faça `omlMerge`.
 2. **Code Quality e valores fixos:** confira os padrões tocados pela mudança em
    [padrões do Code Quality](padroes-code-quality.md).
 3. **Porte e revisão:** classifique a mudança pela tabela abaixo e **pergunte

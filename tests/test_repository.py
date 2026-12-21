@@ -241,7 +241,7 @@ class RepositoryTests(unittest.TestCase):
             'contrato 3', 'Is secret', 'Service Center',
             'Não crie, altere, apague nem marque `Site Property` por conta própria',
             'pergunte ao desenvolvedor como ele quer resolver e explique o porquê',
-            'An OML edit session is already started', 'Nunca descarte', 'layout-de-fluxo.md',
+            'An OML edit session is already started', 'Nunca descarte', 'layout-de-fluxo.md', 'PROBE:GATE=OK',
             'padroes-code-quality.md', 'Publique só com autorização explícita',
         ]:
             with self.subTest(phrase=phrase):
@@ -279,7 +279,8 @@ class RepositoryTests(unittest.TestCase):
             'Reorganizar um fluxo bagunçado', 'só muda posições', 'Comentários nas actions',
             'Nenhuma linha passa de 50 caracteres', 'mais de 20 | 10', 'à esquerda da coluna principal',
             'explicando os ramos no próprio comentário da decisão', 'LAYOUT-CHECK failed',
-            'as ligações mudaram', 'PROBE:sobreposicoes=', 'handlerNaFaixaPrincipal', 'screen.ScreenActions',
+            'as ligações mudaram', 'PROBE:GATE=', ';sobreposicoes=', 'GATE=BLOQUEADO', 'var modo = "criado"',
+            'nenhuma escrita depois dele', 'handlerNaFaixaPrincipal', 'screen.ScreenActions',
             'IExceptionHandlerNode', 'cruzamentos=', 'comentariosMinimo', 'string Quebrar',
             'CreateConnector(alvo)', 'Sem nome de agente, "via MCP"',
         ]:
