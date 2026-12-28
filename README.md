@@ -122,6 +122,7 @@ ODC.
 - [Primeiro uso e como escrever um pedido](docs/usage.md)
 - [Conectar o MCP do Service Studio](docs/service-studio-mcp.md)
 - [Instalação e atualização por agente](docs/agents.md)
+- [Papéis de agentes e mapa de leitura (opcional)](docs/papeis-de-agentes.md)
 - Exemplos: [implementação segura ponta a ponta](examples/fluxo-implementacao-segura.md),
   [modal que não fecha](examples/loading-and-modal.md),
   [ler uma Server Action pelo MCP](examples/mcp-read-server-action.md),
