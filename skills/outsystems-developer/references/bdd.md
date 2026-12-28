@@ -33,8 +33,6 @@ não prova sucesso em execução. Sem automação, entregue os cenários e a
 verificação possível, com a lacuna restante. Guarde artefatos do projeto só no
 espaço de trabalho autorizado.
 
-Se o projeto usar o DevMode, siga as convenções dele para a implementação e
-reaproveite o seu contexto de BDD e as evidências. Mantenha os cenários de
-aceitação curtos e proporcionais à tarefa.
+Mantenha os cenários de aceitação curtos e proporcionais à tarefa.
 
 Fontes: [Cucumber BDD](https://cucumber.io/docs/bdd/), [Gherkin](https://cucumber.io/docs/gherkin/reference/), [OutSystems component testing](https://success.outsystems.com/documentation/11/testing_apps/component_testing/), [BDDFramework O11](https://www.outsystems.com/forge/component-overview/1201/bddframework-o11).
