@@ -33,6 +33,42 @@ não prova sucesso em execução. Sem automação, entregue os cenários e a
 verificação possível, com a lacuna restante. Guarde artefatos do projeto só no
 espaço de trabalho autorizado.
 
-Mantenha os cenários de aceitação curtos e proporcionais à tarefa.
+## Cenários no BDDFramework (O11)
+
+Escreva o Gherkin na própria suíte: título no `BDDScenario` e o texto de Dado,
+Quando e Então em cada `BDDStep`. Por exemplo:
+
+```gherkin
+Cenário: Adicionar produto ao carrinho
+  Dado que existe um carrinho vazio
+  E que o produto "Caneca" está disponível
+  Quando adiciono o produto ao carrinho
+  Então o carrinho tem 1 item
+```
+
+- Um comportamento e um só Quando por cenário; se precisar de outro, divida.
+  Prefira de 3 a 5 passos, proporcionais à tarefa.
+- Cada cenário fica num Web Block próprio. A lógica do passo fica na Screen
+  Action dele e as asserções, no Então.
+- Prepare e limpe dados com `SetupOrTeardownStep` e termine a tela de testes
+  com `FinalResult`.
+
+### Origem dos cenários: Excel ou direto na suíte
+
+Se o pedido não disser, pergunte ao desenvolvedor qual das duas usar e se ele já
+tem uma planilha:
+
+- **Direto na suíte:** poucos casos, ou casos com passos diferentes.
+- **Excel:** os mesmos passos com muitos dados, uma linha por caso.
+  - Com planilha do desenvolvedor: siga o modelo dela, sem mudar colunas.
+  - Sem planilha: crie uma, com identificador, descrição, entradas e resultado
+    esperado, e mostre as colunas antes de montar a suíte.
+
+Guarde a planilha em Resources da aplicação de teste. Se as ferramentas
+disponíveis não conseguirem incluir o arquivo, entregue-o e peça ao
+desenvolvedor para importar. Leia com Excel To Record List, numa Structure com
+as mesmas colunas, e repita o Web Block do cenário para cada linha, com os
+valores por parâmetro. Não coloque dados reais de pessoas ou de clientes na
+planilha.
 
 Fontes: [Cucumber BDD](https://cucumber.io/docs/bdd/), [Gherkin](https://cucumber.io/docs/gherkin/reference/), [OutSystems component testing](https://success.outsystems.com/documentation/11/testing_apps/component_testing/), [BDDFramework O11](https://www.outsystems.com/forge/component-overview/1201/bddframework-o11).
