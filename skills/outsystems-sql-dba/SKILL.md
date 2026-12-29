@@ -64,6 +64,41 @@ abaixo e registre cada item como atendido, achado ou não verificado.
    Literal só com origem registrada, citada no comentário.
 4. Description da consulta e dos parâmetros preenchidas; Test Values com
    dados fictícios.
+5. Comentários seguros em Advanced SQL (O11): há ocorrência real de quebra
+   de consulta com apóstrofo (`'`) dentro de comentário. Como medida
+   preventiva e conservadora (não um levantamento completo do parser), adote
+   as restrições abaixo:
+   - Use apenas comentário de bloco (`/* ... */`); nunca comentário de linha
+     com `--`.
+   - No conteúdo entre os delimitadores, use só letras ASCII sem acento
+     (`A-Z`, `a-z`), números (`0-9`), espaço, quebra de linha e
+     `. , : ( ) - _`. Não use apóstrofo (`'`), aspas (`"`), acentos, outros
+     caracteres especiais nem as sequências `--`, `/*` e `*/` dentro do
+     bloco.
+   - Cite entidades e atributos sem `{ }` e `[ ]` (por exemplo,
+     `entidade Order` ou `Order_Item`) e parâmetros sem `@` (por exemplo,
+     `o parametro MinAmount`, nunca `@MinAmount`).
+   - Comentário novo ou alterado fora dessas regras é achado; não exija
+     reescrever SQL antigo só por isso.
+
+   Exemplo errado (`--`, apóstrofo, `@` e acento):
+
+   ```sql
+   -- Pedidos com valor >= @MinAmount
+   /* Não incluir valor abaixo do mínimo (como '0') */
+   SELECT {Order}.[Id]
+   FROM {Order}
+   WHERE {Order}.[Amount] >= @MinAmount
+   ```
+
+   Exemplo certo:
+
+   ```sql
+   /* Pedidos com valor maior ou igual ao parametro MinAmount. */
+   SELECT {Order}.[Id]
+   FROM {Order}
+   WHERE {Order}.[Amount] >= @MinAmount
+   ```
 
 ### 3. Desempenho (SQL Server)
 
@@ -109,7 +144,7 @@ Descreva o resultado esperado da consulta com dados concretos: conjunto vazio, u
 
 Relatório de revisão com a contagem por bloco e os achados:
 
-`Estrutura x/7 · Documentação x/4 · Performance x/10 · Segurança x/4`
+`Estrutura x/7 · Documentação x/5 · Performance x/10 · Segurança x/4`
 
 | Linha | Problema | Correção | Status |
 | --- | --- | --- | --- |
