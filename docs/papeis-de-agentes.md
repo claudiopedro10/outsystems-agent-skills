@@ -49,6 +49,21 @@ pedido e as evidências, e isso também custa. O teste sugere este arranjo:
   seguintes da mesma tarefa, ele pode revisar só o que mudou. Reler todas as
   evidências a cada rodada pode custar mais do que manter a conversa.
 
+### Coordenação e teto de rodadas (sugestão)
+
+Quando a tarefa usa mais de um agente, duas práticas ajudam a reduzir
+retrabalho e estouro de contexto:
+
+- **Coordenador separado da análise técnica:** quando um agente apenas
+  orquestra os papéis (escopo, delegação e consolidação), evite fazer a
+  análise técnica, a escrita de SQL ou a montagem de testes na conversa do
+  coordenador. Concentrar esse trabalho na coordenação infla o contexto dela e
+  contorna as skills especialistas carregadas nos papéis de análise.
+- **Teto de rodadas de revisão:** recomenda-se um teto prático de até 2
+  rodadas entre autor e revisor por artefato para evitar ciclos longos; se
+  ainda houver pendência, junte os pontos em aberto e decida com o
+  desenvolvedor.
+
 ## Mapa de leitura por tipo de tarefa
 
 O mapa diz o que ler antes de começar, conforme o tipo de tarefa. Além dele,
@@ -74,13 +89,18 @@ e atualize este mapa.
 
 - **Neste repositório:** [contexto, evidências e entrega](../skills/outsystems-developer/references/contexto-e-entrega.md)
   e, antes da primeira chamada MCP, [MCP: conexão e leitura](../skills/outsystems-developer/references/mcp-leitura.md).
+  No papel de investigação ou análise de incidente, carregue só o mínimo:
+  `outsystems-troubleshooting`, a skill especialista do ponto investigado
+  quando precisar (por exemplo, `outsystems-sql-dba` quando houver SQL) e as
+  referências acima.
 - **Skill oficial:** "0. Contract check, session token and argument envelope",
   "0.1 Choosing the module: `eSpaceName`, opening and closing",
   "2. Reading before writing", "4.1 Module style support" e "9. Security caveat".
   Na seção 2, leia junto
   [MCP: conexão e leitura](../skills/outsystems-developer/references/mcp-leitura.md);
   o `AGENTS.md` diz qual vale em conflito.
-- **Não precisa:** MCP: edição, layout de fluxo e as seções de escrita da skill
+- **Não precisa:** MCP: edição, layout de fluxo, padrões do Code Quality
+  (deixe para revisão ou implementação) e as seções de escrita da skill
   oficial.
 
 ### Revisar: conferir uma spec, uma mudança ou um SQL, sem alterar o módulo
