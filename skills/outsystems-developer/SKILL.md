@@ -43,6 +43,7 @@ skill. Leia só o que a tarefa precisa:
 | A mudança envolve produtor e consumidor (como CS e UI), ou uma dependência nova | [vários módulos](references/varios-modulos.md) |
 | O pedido traz print, ou você vai delegar | [prints e delegação](references/prints-e-delegacao.md) |
 | A tarefa pede cenários ou testes | [BDD](references/bdd.md) |
+| O pedido é a nota de code review do ticket | [nota de code review](references/nota-code-review.md) |
 
 ## Investigar
 
