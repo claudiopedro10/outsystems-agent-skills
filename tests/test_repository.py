@@ -263,7 +263,8 @@ class RepositoryTests(unittest.TestCase):
     def test_developer_is_lean_and_routes_to_references(self):
         skill = self.flat('skills/outsystems-developer/SKILL.md')
         for target in ('contexto-e-entrega.md', 'mcp-leitura.md', 'mcp-edicao.md', 'layout-de-fluxo.md',
-                       'padroes-code-quality.md', 'prints-e-delegacao.md', 'bdd.md'):
+                       'padroes-code-quality.md', 'prints-e-delegacao.md', 'bdd.md',
+                       'varios-modulos.md'):
             with self.subTest(target=target):
                 self.assertIn('references/' + target, skill)
         for name in sorted(SKILLS - {'outsystems-developer'}):
