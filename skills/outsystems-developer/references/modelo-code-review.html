@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Code review · TICKET</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f5;--card:#fff;--tx:#1d1d1b;--mu:#5f5f5a;--ln:#d9d9d4;--ac:#15528a;--ok:#0a6b50}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--card:#20201f;--tx:#ecece8;--mu:#a3a39d;--ln:#3a3a37;--ac:#8dcaff;--ok:#75e6cc}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{font-size:20px;margin:0}#ticket{color:var(--mu);font-size:14px;margin-top:2px}
+section{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:16px 20px;margin:14px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2{font-size:16px;margin:0}
+ul,ol{margin:6px 0 6px 0;padding-left:22px}li{margin:3px 0}
+.blk>ul,.blk>ol{padding-left:18px}
+code{font:13px/1.4 ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--ln) 45%,transparent);padding:1px 4px;border-radius:4px}
+.t{color:var(--mu)}
+button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--ac);color:var(--ac);background:transparent;border-radius:8px;padding:6px 14px}
+button.main{background:var(--ac);color:var(--card)}button:hover{filter:brightness(1.1)}
+button.done{border-color:var(--ok);color:var(--ok)}button.main.done{background:var(--ok);color:var(--card)}
+button.fail{border-color:#c0392b;color:#c0392b}button.main.fail{background:#c0392b;color:#fff}
+</style></head><body><main>
+<header><div><h1>Code review</h1><div id="ticket">TICKET (all related tickets, comma separated)</div></div>
+<button class="main" data-copy="all" data-done="Copied" data-fail="Copy failed, select and Ctrl+C">Copy all</button></header>
+
+<section class="blk" data-title="For code review:"><div class="hd"><h2>For code review</h2><button data-copy="0" data-done="Copied" data-fail="Copy failed, select and Ctrl+C">Copy</button></div>
+<!-- Replace only the example items in both sections. Rules: nota-code-review.md -->
+<ul>
+ <li>ModuleName<ul>
+  <li><span class="t">Server Action</span> ActionName (new): Short business description.<ul>
+   <li><span class="t">Advanced SQL</span> QueryName (new): Relevant rule only.</li></ul></li>
+  <li><span class="t">Screen</span> ScreenName (changed): Short business description.</li>
+ </ul></li>
+</ul></section>
+
+<section class="blk" data-title="How to validate:"><div class="hd"><h2>How to validate</h2><button data-copy="1" data-done="Copied" data-fail="Copy failed, select and Ctrl+C">Copy</button></div>
+<ol>
+ <li>Open Menu &gt; Screen, do the operation. Expect the result.</li>
+ <li>Second step.</li>
+</ol>
+<ul>
+ <li>Site Properties / Timers:<ul>
+  <li>PropertyName = value to set.</li>
+  <li>TimerName: run or enable.</li></ul></li>
+</ul></section>
+</main>
+<script>
+/* Copies the sections as bullet text (plain) and as a list (rich text). Only the data above changes per ticket. */
+var MARKS=['\u2022','\u25CB','\u00A7','\u25A1'];
+function own(li){var s='';li.childNodes.forEach(function(n){if(n.nodeType===3||!/^(UL|OL)$/.test(n.nodeName))s+=n.textContent;});return s.replace(/\s+/g,' ').trim();}
+function lines(list,d,out){var i=0;Array.prototype.forEach.call(list.children,function(li){if(li.nodeName!=='LI')return;i++;
+ var m=list.nodeName==='OL'?i+'.':MARKS[Math.min(d,3)];out.push('    '.repeat(d)+m+' '+own(li));
+ Array.prototype.forEach.call(li.children,function(c){if(/^(UL|OL)$/.test(c.nodeName))lines(c,d+1,out);});});}
+var blks=document.querySelectorAll('.blk');
+function sect(b,out,html){out.push(MARKS[0]+' '+b.dataset.title);var h='';
+ Array.prototype.forEach.call(b.children,function(c){if(/^(UL|OL)$/.test(c.nodeName)){lines(c,1,out);h+=c.outerHTML;}});
+ html.push('<li>'+b.dataset.title+h+'</li>');}
+function build(which){var out=[],html=[];
+ if(which==='all'){out.push(document.getElementById('ticket').textContent,'');blks.forEach(function(b){sect(b,out,html);});}
+ else sect(blks[+which],out,html);
+ var head=which==='all'?'<p>'+document.getElementById('ticket').textContent+'</p>':'';
+ return{t:out.join('\r\n'),h:head+'<ul>'+html.join('')+'</ul>'};}
+function fallback(t){var a=document.createElement('textarea'),ok=false;a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy');}catch(e){ok=false;}a.remove();return ok;}
+/* Feedback texts come from data-done and data-fail on each button, so they can be translated without touching the script. */
+function show(btn,ok){if(!btn.dataset.label)btn.dataset.label=btn.textContent;clearTimeout(btn.timer);btn.classList.remove('done','fail');
+ btn.textContent=ok?btn.dataset.done:btn.dataset.fail;btn.classList.add(ok?'done':'fail');
+ btn.timer=setTimeout(function(){btn.textContent=btn.dataset.label;btn.classList.remove('done','fail');},ok?1600:5000);}
+document.querySelectorAll('button[data-copy]').forEach(function(btn){btn.addEventListener('click',function(){
+ var r=build(btn.dataset.copy);
+ function ok(){show(btn,true);}
+ function retry(){show(btn,fallback(r.t));}
+ try{
+  if(navigator.clipboard&&window.ClipboardItem)navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([r.t],{type:'text/plain'}),'text/html':new Blob([r.h],{type:'text/html'})})]).then(ok,retry);
+  else if(navigator.clipboard)navigator.clipboard.writeText(r.t).then(ok,retry);
+  else retry();
+ }catch(e){retry();}
+});});
+</script></body></html>
