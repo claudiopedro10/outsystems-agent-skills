@@ -40,6 +40,7 @@ skill. Leia só o que a tarefa precisa:
 | Sempre, antes de começar | [contexto, evidências e entrega](references/contexto-e-entrega.md) |
 | Antes da primeira chamada MCP | [MCP: conexão e leitura](references/mcp-leitura.md) |
 | Antes de alterar o módulo | [MCP: edição](references/mcp-edicao.md), que leva a [layout de fluxo e comentários](references/layout-de-fluxo.md) e aos [padrões do Code Quality](references/padroes-code-quality.md) |
+| A mudança envolve produtor e consumidor (como CS e UI), ou uma dependência nova | [vários módulos](references/varios-modulos.md) |
 | O pedido traz print, ou você vai delegar | [prints e delegação](references/prints-e-delegacao.md) |
 | A tarefa pede cenários ou testes | [BDD](references/bdd.md) |
 
